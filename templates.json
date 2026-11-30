@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-24",
+  "updated": "2026-11-29",
   "categories": {
     "coaching": "Coaching & Experts",
     "creators": "Creators & Knowledge",
@@ -10,7 +10,7 @@
     "health": "Health & Wellness",
     "agencies": "Marketing, Tech & Agencies"
   },
-  "count": 188,
+  "count": 206,
   "templates": [
     {
       "id": "fieldwork-ai",
@@ -4147,6 +4147,384 @@
       "thumbnail": "thumbnails/routewise.jpg",
       "html": "templates/routewise.html",
       "canvasUrl": "https://claude.ai/artifact/VBwEyzT7UkrcJnqmvz2S7z#artboard-travel-consultant-3"
+    },
+    {
+      "id": "odile-marrow",
+      "name": "Odile Marrow",
+      "niche": "Model & Portfolio",
+      "category": "creators",
+      "categoryName": "Creators & Knowledge",
+      "palette": "Ivory, Burgundy & Brass",
+      "colors": {
+        "background": "#F4F0E6",
+        "primary": "#751E29",
+        "accent": "#C38C37"
+      },
+      "style": "Light",
+      "headlineType": "Serif",
+      "headlineFont": "Bodoni Moda",
+      "colorFamily": "Red & pink",
+      "hue": 351,
+      "edition": "library",
+      "thumbnail": "thumbnails/odile-marrow.jpg",
+      "html": "templates/odile-marrow.html"
+    },
+    {
+      "id": "pia-solene",
+      "name": "Pia Solène",
+      "niche": "Model & Portfolio",
+      "category": "creators",
+      "categoryName": "Creators & Knowledge",
+      "palette": "Cream, Coral & Gold",
+      "colors": {
+        "background": "#FEF5E6",
+        "primary": "#E94A2F",
+        "accent": "#FADC7D"
+      },
+      "style": "Light",
+      "headlineType": "Sans",
+      "headlineFont": "Bricolage Grotesque",
+      "colorFamily": "Brown & orange",
+      "hue": 9,
+      "edition": "library",
+      "thumbnail": "thumbnails/pia-solene.jpg",
+      "html": "templates/pia-solene.html"
+    },
+    {
+      "id": "vanta-rae",
+      "name": "Vanta Rae",
+      "niche": "Model & Portfolio",
+      "category": "creators",
+      "categoryName": "Creators & Knowledge",
+      "palette": "Frost, Lime & Red",
+      "colors": {
+        "background": "#F4F5F9",
+        "primary": "#4F8700",
+        "accent": "#EE362F"
+      },
+      "style": "Light",
+      "headlineType": "Sans",
+      "headlineFont": "Unbounded",
+      "colorFamily": "Green",
+      "hue": 85,
+      "edition": "library",
+      "thumbnail": "thumbnails/vanta-rae.jpg",
+      "html": "templates/vanta-rae.html"
+    },
+    {
+      "id": "grainline-workshop",
+      "name": "Grainline Workshop",
+      "niche": "YouTube Creators",
+      "category": "creators",
+      "categoryName": "Creators & Knowledge",
+      "palette": "Linen, Forest & Ochre",
+      "colors": {
+        "background": "#F6EFE1",
+        "primary": "#264B38",
+        "accent": "#D6963B"
+      },
+      "style": "Light",
+      "headlineType": "Serif",
+      "headlineFont": "Fraunces",
+      "colorFamily": "Green",
+      "hue": 149,
+      "edition": "library",
+      "thumbnail": "thumbnails/grainline-workshop.jpg",
+      "html": "templates/grainline-workshop.html"
+    },
+    {
+      "id": "patchbay-nights",
+      "name": "Patchbay Nights",
+      "niche": "YouTube Creators",
+      "category": "creators",
+      "categoryName": "Creators & Knowledge",
+      "palette": "Steel, Lime & Orange",
+      "colors": {
+        "background": "#EFF2F5",
+        "primary": "#578C00",
+        "accent": "#E34B00"
+      },
+      "style": "Light",
+      "headlineType": "Sans",
+      "headlineFont": "Space Grotesk",
+      "colorFamily": "Green",
+      "hue": 82,
+      "edition": "library",
+      "thumbnail": "thumbnails/patchbay-nights.jpg",
+      "html": "templates/patchbay-nights.html"
+    },
+    {
+      "id": "second-helping",
+      "name": "Second Helping",
+      "niche": "YouTube Creators",
+      "category": "creators",
+      "categoryName": "Creators & Knowledge",
+      "palette": "Custard, Tomato & Marigold",
+      "colors": {
+        "background": "#FEF5DF",
+        "primary": "#E54533",
+        "accent": "#F7CC4B"
+      },
+      "style": "Light",
+      "headlineType": "Sans",
+      "headlineFont": "Bricolage Grotesque",
+      "colorFamily": "Red & pink",
+      "hue": 6,
+      "edition": "library",
+      "thumbnail": "thumbnails/second-helping.jpg",
+      "html": "templates/second-helping.html"
+    },
+    {
+      "id": "blackplate-barbell",
+      "name": "Blackplate Barbell",
+      "niche": "Fitness Coaches & Personal Trainers",
+      "category": "coaching",
+      "categoryName": "Coaching & Experts",
+      "palette": "Black, Acid Yellow & Red",
+      "colors": {
+        "background": "#0E0D0B",
+        "primary": "#F4D916",
+        "accent": "#F53F2D"
+      },
+      "style": "Dark",
+      "headlineType": "Sans",
+      "headlineFont": "Anton",
+      "colorFamily": "Brown & orange",
+      "hue": 53,
+      "edition": "library",
+      "thumbnail": "thumbnails/blackplate-barbell.jpg",
+      "html": "templates/blackplate-barbell.html"
+    },
+    {
+      "id": "hazel-and-hinge",
+      "name": "Hazel & Hinge",
+      "niche": "Fitness Coaches & Personal Trainers",
+      "category": "coaching",
+      "categoryName": "Coaching & Experts",
+      "palette": "Oat, Forest & Terracotta",
+      "colors": {
+        "background": "#FBF5E8",
+        "primary": "#123226",
+        "accent": "#BA4E25"
+      },
+      "style": "Light",
+      "headlineType": "Serif",
+      "headlineFont": "Fraunces",
+      "colorFamily": "Green",
+      "hue": 157,
+      "edition": "library",
+      "thumbnail": "thumbnails/hazel-and-hinge.jpg",
+      "html": "templates/hazel-and-hinge.html"
+    },
+    {
+      "id": "northpace-endurance-lab",
+      "name": "Northpace Endurance Lab",
+      "niche": "Fitness Coaches & Personal Trainers",
+      "category": "coaching",
+      "categoryName": "Coaching & Experts",
+      "palette": "Cloud, Cobalt & Mint",
+      "colors": {
+        "background": "#F0F4F7",
+        "primary": "#0A54DD",
+        "accent": "#77EFBF"
+      },
+      "style": "Light",
+      "headlineType": "Sans",
+      "headlineFont": "Bricolage Grotesque",
+      "colorFamily": "Blue",
+      "hue": 218,
+      "edition": "library",
+      "thumbnail": "thumbnails/northpace-endurance-lab.jpg",
+      "html": "templates/northpace-endurance-lab.html"
+    },
+    {
+      "id": "butter-hours",
+      "name": "Butter Hours",
+      "niche": "Podcasters",
+      "category": "creators",
+      "categoryName": "Creators & Knowledge",
+      "palette": "Buttercream, Tomato & Olive",
+      "colors": {
+        "background": "#F7F0DE",
+        "primary": "#DA4528",
+        "accent": "#445423"
+      },
+      "style": "Light",
+      "headlineType": "Serif",
+      "headlineFont": "Fraunces",
+      "colorFamily": "Red & pink",
+      "hue": 10,
+      "edition": "library",
+      "thumbnail": "thumbnails/butter-hours.jpg",
+      "html": "templates/butter-hours.html"
+    },
+    {
+      "id": "cold-harbor-files",
+      "name": "Cold Harbor Files",
+      "niche": "Podcasters",
+      "category": "creators",
+      "categoryName": "Creators & Knowledge",
+      "palette": "Parchment, Rust & Sea",
+      "colors": {
+        "background": "#F2EEE3",
+        "primary": "#C8321E",
+        "accent": "#285E6A"
+      },
+      "style": "Light",
+      "headlineType": "Serif",
+      "headlineFont": "Newsreader",
+      "colorFamily": "Red & pink",
+      "hue": 7,
+      "edition": "library",
+      "thumbnail": "thumbnails/cold-harbor-files.jpg",
+      "html": "templates/cold-harbor-files.html"
+    },
+    {
+      "id": "side-quest-radio",
+      "name": "Side Quest Radio",
+      "niche": "Podcasters",
+      "category": "creators",
+      "categoryName": "Creators & Knowledge",
+      "palette": "Paper, Electric Blue & Lime",
+      "colors": {
+        "background": "#F2F0E7",
+        "primary": "#252AF4",
+        "accent": "#CCF541"
+      },
+      "style": "Light",
+      "headlineType": "Sans",
+      "headlineFont": "Unbounded",
+      "colorFamily": "Blue",
+      "hue": 238,
+      "edition": "library",
+      "thumbnail": "thumbnails/side-quest-radio.jpg",
+      "html": "templates/side-quest-radio.html"
+    },
+    {
+      "id": "nico-halvorsen",
+      "name": "Nico Halvorsen",
+      "niche": "Authors & Writers",
+      "category": "creators",
+      "categoryName": "Creators & Knowledge",
+      "palette": "Paper, Cobalt & Lime",
+      "colors": {
+        "background": "#F4F1EA",
+        "primary": "#2447F9",
+        "accent": "#C8F169"
+      },
+      "style": "Light",
+      "headlineType": "Sans",
+      "headlineFont": "Bricolage Grotesque",
+      "colorFamily": "Blue",
+      "hue": 230,
+      "edition": "library",
+      "thumbnail": "thumbnails/nico-halvorsen.jpg",
+      "html": "templates/nico-halvorsen.html"
+    },
+    {
+      "id": "vera-kessling",
+      "name": "Vera Kessling",
+      "niche": "Authors & Writers",
+      "category": "creators",
+      "categoryName": "Creators & Knowledge",
+      "palette": "Stone, Oxblood & Brass",
+      "colors": {
+        "background": "#ECE7DC",
+        "primary": "#D23225",
+        "accent": "#8A6A05"
+      },
+      "style": "Light",
+      "headlineType": "Sans",
+      "headlineFont": "Big Shoulders Display",
+      "colorFamily": "Red & pink",
+      "hue": 4,
+      "edition": "library",
+      "thumbnail": "thumbnails/vera-kessling.jpg",
+      "html": "templates/vera-kessling.html"
+    },
+    {
+      "id": "wren-ashdown",
+      "name": "Wren Ashdown",
+      "niche": "Authors & Writers",
+      "category": "creators",
+      "categoryName": "Creators & Knowledge",
+      "palette": "Parchment, Moss & Terracotta",
+      "colors": {
+        "background": "#F3EEE3",
+        "primary": "#3F5A45",
+        "accent": "#B4552F"
+      },
+      "style": "Light",
+      "headlineType": "Serif",
+      "headlineFont": "Fraunces",
+      "colorFamily": "Green",
+      "hue": 133,
+      "edition": "library",
+      "thumbnail": "thumbnails/wren-ashdown.jpg",
+      "html": "templates/wren-ashdown.html"
+    },
+    {
+      "id": "hollis-ward-keynotes",
+      "name": "Hollis Ward Keynotes",
+      "niche": "Public Speakers",
+      "category": "creators",
+      "categoryName": "Creators & Knowledge",
+      "palette": "Ivory, Burgundy & Brass",
+      "colors": {
+        "background": "#F6EFE3",
+        "primary": "#7F1F2C",
+        "accent": "#BC9041"
+      },
+      "style": "Light",
+      "headlineType": "Serif",
+      "headlineFont": "Fraunces",
+      "colorFamily": "Red & pink",
+      "hue": 351,
+      "edition": "library",
+      "thumbnail": "thumbnails/hollis-ward-keynotes.jpg",
+      "html": "templates/hollis-ward-keynotes.html"
+    },
+    {
+      "id": "signal-north",
+      "name": "Signal North",
+      "niche": "Public Speakers",
+      "category": "creators",
+      "categoryName": "Creators & Knowledge",
+      "palette": "Charcoal, Lime & Cyan",
+      "colors": {
+        "background": "#0B0E11",
+        "primary": "#C0F447",
+        "accent": "#5ED9E6"
+      },
+      "style": "Dark",
+      "headlineType": "Sans",
+      "headlineFont": "Space Grotesk",
+      "colorFamily": "Green",
+      "hue": 78,
+      "edition": "library",
+      "thumbnail": "thumbnails/signal-north.jpg",
+      "html": "templates/signal-north.html"
+    },
+    {
+      "id": "slow-tide",
+      "name": "Slow Tide",
+      "niche": "Public Speakers",
+      "category": "creators",
+      "categoryName": "Creators & Knowledge",
+      "palette": "Sand, Forest & Peach",
+      "colors": {
+        "background": "#F8EFE2",
+        "primary": "#22392A",
+        "accent": "#F5CBAA"
+      },
+      "style": "Light",
+      "headlineType": "Serif",
+      "headlineFont": "Young Serif",
+      "colorFamily": "Green",
+      "hue": 140,
+      "edition": "library",
+      "thumbnail": "thumbnails/slow-tide.jpg",
+      "html": "templates/slow-tide.html"
     }
   ]
 }
