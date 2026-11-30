@@ -9,7 +9,7 @@ directory (the theme-filter portal) reads `templates.json` from this repo.
 | --- | --- |
 | `templates.json` | One record per template: name, niche, category, palette, colors, fonts and file paths |
 | `thumbnails/<id>.jpg` | 800 x 500 screenshot of the top of each template, rendered at 1440 px wide |
-| `templates/<id>.html` | The template as one standalone HTML page |
+| `templates/<id>.html` | Standalone original template or an accurately labeled capture of a published multi-page demo |
 
 Files are named by template name. `Crowned by Kenya` is `crowned-by-kenya`.
 A redesigned version of a template keeps the name and adds `-redesign`.
@@ -51,5 +51,8 @@ on its private canvas and only works for the canvas owner.
 
 ## Placeholders
 
-Brand names are stand-ins. Photos are labeled shapes. Prices, credentials and
-testimonials are in [BRACKETS] for the business owner to fill in.
+Brand names are fictional stand-ins. Older original template files use labeled photo shapes; the newer published demo captures use original illustrative photography. Sample prices, credentials, statistics and testimonials are placeholders for the business owner to verify or replace. The public preview captures do not expose private project source code, live customer data or connected forms.
+
+## November 29, 2026 Slate additions
+
+Eighteen published model, creator, fitness coach, podcast, author and speaker sites were added. Each catalog thumbnail is an actual homepage capture resized to 800 × 500. Their standalone HTML files are explicitly labeled snapshots and link to the verified public multi-page examples. They are not a source-code export. The existing 188 entries remain unchanged, for 206 unique catalog records.
