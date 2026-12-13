@@ -1,0 +1,54 @@
+/* EDIT: Hollis Dental Studio theme. Every color and font for the site AND the dashboard
+   lives in this file. Swap the values below to rebrand. Fonts are self-hosted in
+   /public/fonts (SIL Open Font License, see the *-license.txt files there). */
+
+@font-face {
+  font-family: "Gloock";
+  src: url(/fonts/gloock-latin-400-normal.woff2) format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito Sans Variable";
+  src: url(/fonts/nunito-sans-latin-wght-normal.woff2) format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito Sans Variable";
+  src: url(/fonts/nunito-sans-latin-wght-italic.woff2) format("woff2");
+  font-weight: 200 1000;
+  font-style: italic;
+  font-display: swap;
+}
+
+.site-hollis,
+.dash-hollis {
+  /* Palette */
+  --porcelain: #faf8f4; /* page background */
+  --paper: #fffefb; /* the appointment card and inputs */
+  --sage: #8fa58c; /* accents, rules, the tear-line notches */
+  --sage-soft: #e4ebe2; /* soft sage panels */
+  --sage-line: #c5d2c3; /* rules drawn on sage panels */
+  --sage-deep: #56704f; /* sage dark enough for focus rings and small marks */
+  --spruce: #23372f; /* text, buttons, the dark closing band */
+  --spruce-soft: #4b5e55; /* secondary text (AA on porcelain, sage-soft and sand) */
+  --sand: #e6d8c3; /* the appointment-card stub, warm panels */
+  --sand-soft: #f2eadd;
+  --clay: #9a4a32; /* emergency notes only (AA on porcelain and sand) */
+  --line: rgba(35, 55, 47, 0.14); /* hairline rules */
+  --line-strong: rgba(35, 55, 47, 0.3);
+  --focus: #56704f;
+
+  /* Type */
+  --font-display: "Gloock", "Iowan Old Style", Georgia, serif;
+  --font-text: "Nunito Sans Variable", "Nunito Sans", "Avenir Next", "Segoe UI", sans-serif;
+
+  /* Shape: everything is softly rounded, like a paper card */
+  --r-xl: 32px;
+  --r-lg: 24px;
+  --r-md: 16px;
+  --r-input: 14px;
+}

@@ -1,0 +1,1052 @@
+/* Hollis Dental Studio site. Colors and fonts come from theme.css.
+   Layout system: one wide frame, a left-weighted asymmetric grid, big quiet type,
+   soft sage panels, and the perforated appointment card at the end of each service page. */
+
+.site-hollis {
+  background: var(--porcelain);
+  color: var(--spruce);
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.site-hollis *,
+.site-hollis *::before,
+.site-hollis *::after {
+  box-sizing: border-box;
+}
+.site-hollis :where(h1, h2, h3, p, ol, ul, dl, dd, figure, fieldset) {
+  margin: 0;
+  padding: 0;
+}
+.site-hollis :where(ol, ul) {
+  list-style: none;
+}
+.site-hollis fieldset {
+  border: 0;
+  min-width: 0;
+}
+.site-hollis img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.site-hollis a {
+  color: inherit;
+}
+.site-hollis :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.site-hollis main:focus {
+  outline: none;
+}
+
+.site-hollis .frame {
+  width: min(100% - 2.5rem, 1240px);
+  margin-inline: auto;
+}
+
+.site-hollis .skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 50;
+  background: var(--spruce);
+  color: var(--porcelain);
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  text-decoration: none;
+}
+.site-hollis .skip:focus {
+  top: 1rem;
+}
+
+/* Type */
+.site-hollis .kicker,
+.site-hollis .panel-kicker {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--spruce-soft);
+}
+.site-hollis .kicker {
+  margin-bottom: 1.25rem;
+}
+.site-hollis .h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.7vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.012em;
+  max-width: 19ch;
+  text-wrap: balance;
+}
+
+/* Buttons */
+.site-hollis .btn-solid,
+.site-hollis .btn-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 750;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.site-hollis .btn-solid {
+  background: var(--spruce);
+  color: var(--porcelain);
+  border: 0;
+}
+.site-hollis .btn-solid:hover {
+  background: #31493f;
+}
+.site-hollis .btn-solid:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.site-hollis .btn-line {
+  background: transparent;
+  color: var(--spruce);
+  border: 1.5px solid var(--spruce);
+}
+.site-hollis .btn-line:hover {
+  background: var(--sage-soft);
+}
+
+/* Placeholder blocks for content only the practice can supply */
+.site-hollis .placeholder {
+  margin-top: 2rem;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--r-md);
+  padding: 1.25rem 1.4rem;
+  color: var(--spruce-soft);
+  font-size: 0.975rem;
+}
+.site-hollis .ph-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+/* ---------- Header ---------- */
+.site-hollis .hd {
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 20;
+  background: var(--porcelain);
+}
+.site-hollis .hd-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 5rem;
+  gap: 1rem;
+}
+.site-hollis .wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+.site-hollis .wm-name {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1;
+}
+.site-hollis .wm-sub {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--spruce-soft);
+}
+.site-hollis .hd-toggle {
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--spruce);
+  background: var(--sage-soft);
+  border: 0;
+  border-radius: 999px;
+  padding: 0.6rem 1.1rem;
+  cursor: pointer;
+}
+.site-hollis .hd-nav {
+  display: none;
+}
+.site-hollis .hd-nav.is-open {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  top: calc(100% + 0.5rem);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 0.75rem;
+  box-shadow: 0 24px 40px -28px rgba(35, 55, 47, 0.45);
+}
+.site-hollis .hd-nav a {
+  text-decoration: none;
+  font-weight: 650;
+  padding: 0.8rem 1rem;
+  border-radius: var(--r-md);
+}
+.site-hollis .hd-nav a:hover {
+  background: var(--sage-soft);
+}
+.site-hollis .hd-phone {
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 900px) {
+  .site-hollis .hd-toggle {
+    display: none;
+  }
+  .site-hollis .hd-nav,
+  .site-hollis .hd-nav.is-open {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.25rem;
+    position: static;
+    background: none;
+    border: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+  .site-hollis .hd-nav a {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.975rem;
+  }
+  .site-hollis .hd-nav .hd-phone {
+    margin-left: 0.75rem;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 0.55rem 1.15rem;
+  }
+}
+
+/* ---------- Hero ---------- */
+.site-hollis .hero {
+  padding-top: clamp(3rem, 8vw, 6.5rem);
+}
+.site-hollis .hero-h {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.7rem, 7.4vw, 6.9rem);
+  line-height: 1.01;
+  letter-spacing: -0.018em;
+  max-width: 15ch;
+  text-wrap: balance;
+}
+.site-hollis .hero-under {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: clamp(2rem, 4vw, 3.25rem);
+  justify-items: start;
+}
+.site-hollis .hero-lede {
+  font-size: clamp(1.125rem, 1.6vw, 1.3rem);
+  line-height: 1.6;
+  max-width: 40ch;
+  color: var(--spruce-soft);
+}
+@media (min-width: 900px) {
+  .site-hollis .hero-under {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    margin-left: 33%;
+  }
+}
+.site-hollis .hero-photo-wrap {
+  position: relative;
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+.site-hollis .hero-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 20% 50%;
+  border-radius: var(--r-xl);
+}
+.site-hollis .hero-panel {
+  position: relative;
+  margin: -3.5rem 0.75rem 0 auto;
+  width: min(100% - 1.5rem, 22rem);
+  background: var(--sage-soft);
+  border-radius: var(--r-lg);
+  padding: 1.5rem 1.6rem 1.4rem;
+}
+.site-hollis .hero-panel ul {
+  margin-top: 0.85rem;
+}
+.site-hollis .hero-panel li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--sage-line);
+  font-size: 0.95rem;
+}
+.site-hollis .hero-panel li span:last-child {
+  text-align: right;
+  color: var(--spruce-soft);
+}
+@media (min-width: 760px) {
+  .site-hollis .hero-photo img {
+    aspect-ratio: 16 / 9;
+    max-height: 680px;
+  }
+  .site-hollis .hero-panel {
+    position: absolute;
+    right: clamp(1.5rem, 4vw, 3.5rem);
+    bottom: clamp(-3.5rem, -4vw, -2rem);
+    margin: 0;
+  }
+}
+
+/* ---------- Service index ---------- */
+.site-hollis .svc-index {
+  padding-top: clamp(6rem, 12vw, 10rem);
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+}
+.site-hollis .sec-intro {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.site-hollis .svc-list {
+  border-bottom: 1px solid var(--line);
+}
+.site-hollis .svc-list li {
+  border-top: 1px solid var(--line);
+}
+.site-hollis .svc-row {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  gap: 0.35rem 1rem;
+  padding: 1.6rem 0.25rem;
+  text-decoration: none;
+  border-radius: var(--r-lg);
+  transition:
+    background-color 0.25s ease,
+    padding 0.25s ease;
+}
+.site-hollis .svc-n {
+  grid-row: span 3;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--sage-deep);
+  padding-top: 0.55rem;
+}
+.site-hollis .svc-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.4vw, 2.85rem);
+  line-height: 1.1;
+}
+.site-hollis .svc-lede {
+  color: var(--spruce-soft);
+  max-width: 44ch;
+}
+.site-hollis .svc-go {
+  font-size: 0.9rem;
+  font-weight: 750;
+  margin-top: 0.4rem;
+  text-decoration: underline;
+  text-decoration-color: var(--sage);
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 2px;
+}
+.site-hollis .svc-row:hover {
+  background: var(--sage-soft);
+  padding-inline: 1.25rem;
+}
+.site-hollis .svc-list li.is-urgent .svc-row {
+  background: var(--sand-soft);
+  margin-block: 0.75rem;
+  padding-inline: 1.25rem;
+}
+.site-hollis .svc-list li.is-urgent .svc-row:hover {
+  background: var(--sand);
+}
+.site-hollis .svc-list li.is-urgent .svc-go {
+  color: var(--clay);
+  text-decoration-color: var(--clay);
+}
+@media (min-width: 900px) {
+  .site-hollis .svc-row {
+    grid-template-columns: 4rem minmax(0, 1.15fr) minmax(0, 1fr) 9rem;
+    align-items: center;
+    gap: 2rem;
+    padding-block: 2rem;
+  }
+  .site-hollis .svc-n {
+    grid-row: auto;
+    padding-top: 0;
+  }
+  .site-hollis .svc-go {
+    margin-top: 0;
+    justify-self: end;
+  }
+}
+.site-hollis .svc-call {
+  margin-top: 1.75rem;
+  color: var(--spruce-soft);
+}
+.site-hollis .svc-call a {
+  font-weight: 800;
+  color: var(--clay);
+  white-space: nowrap;
+}
+
+/* ---------- First visit ---------- */
+.site-hollis .first-grid {
+  background: var(--sage-soft);
+  border-radius: var(--r-xl);
+  padding: clamp(2rem, 6vw, 5rem) clamp(1.4rem, 5vw, 5rem);
+  display: grid;
+  gap: 2.5rem;
+}
+.site-hollis .first-aside {
+  margin-top: 1.5rem;
+  color: var(--spruce-soft);
+  max-width: 30ch;
+}
+.site-hollis .first-steps li {
+  display: grid;
+  grid-template-columns: 3.25rem 1fr;
+  gap: 1.1rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--sage-line);
+}
+.site-hollis .first-steps li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.site-hollis .first-n {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--sage-deep);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1;
+}
+.site-hollis .first-steps h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.6rem;
+  line-height: 1.15;
+  margin: 0.35rem 0 0.4rem;
+}
+.site-hollis .first-steps p {
+  color: var(--spruce-soft);
+  max-width: 48ch;
+}
+@media (min-width: 900px) {
+  .site-hollis .first-grid {
+    grid-template-columns: 5fr 7fr;
+    gap: 4rem;
+  }
+}
+
+/* ---------- Studio ---------- */
+.site-hollis .studio {
+  padding-block: clamp(5rem, 10vw, 9rem);
+}
+.site-hollis .studio-grid {
+  display: grid;
+  gap: 2.5rem;
+}
+.site-hollis .studio-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--r-xl);
+}
+.site-hollis .studio-copy p:not(.kicker) {
+  margin-top: 1.25rem;
+  max-width: 46ch;
+}
+.site-hollis .studio-copy .h2 {
+  margin-bottom: 0.5rem;
+}
+@media (min-width: 900px) {
+  .site-hollis .studio-grid {
+    grid-template-columns: 5fr 6fr;
+    gap: clamp(3rem, 7vw, 7rem);
+    align-items: center;
+  }
+}
+
+/* ---------- Questions ---------- */
+.site-hollis .questions {
+  padding-bottom: clamp(5rem, 10vw, 9rem);
+}
+.site-hollis .q-grid {
+  display: grid;
+  gap: 3rem;
+}
+.site-hollis .q-list {
+  margin-top: 2.25rem;
+  border-bottom: 1px solid var(--line);
+}
+.site-hollis .q-list details {
+  border-top: 1px solid var(--line);
+}
+.site-hollis .q-list summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  font-weight: 750;
+  font-size: 1.125rem;
+}
+.site-hollis .q-list summary::-webkit-details-marker {
+  display: none;
+}
+.site-hollis .q-list summary::after {
+  content: "";
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--spruce), var(--spruce)) center / 12px 1.5px no-repeat,
+    linear-gradient(var(--spruce), var(--spruce)) center / 1.5px 12px no-repeat,
+    var(--sage-soft);
+}
+.site-hollis .q-list details[open] summary::after {
+  background:
+    linear-gradient(var(--spruce), var(--spruce)) center / 12px 1.5px no-repeat,
+    var(--sage-soft);
+}
+.site-hollis .q-list details p {
+  padding: 0 3rem 1.4rem 0;
+  color: var(--spruce-soft);
+  max-width: 56ch;
+}
+.site-hollis .q-photo img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--r-xl) var(--r-xl) var(--r-xl) 120px;
+}
+@media (min-width: 900px) {
+  .site-hollis .q-grid {
+    grid-template-columns: 7fr 5fr;
+    gap: clamp(3rem, 7vw, 7rem);
+    align-items: start;
+  }
+  .site-hollis .q-photo {
+    margin-top: 5rem;
+  }
+}
+
+/* ---------- Visit (closing band) ---------- */
+.site-hollis .visit {
+  background: var(--spruce);
+  color: var(--porcelain);
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+  padding-block: clamp(4rem, 9vw, 7.5rem) clamp(3rem, 6vw, 5rem);
+}
+.site-hollis .visit-grid {
+  display: grid;
+  gap: 2.5rem;
+}
+.site-hollis .visit-h {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 6.2vw, 5.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  max-width: 10ch;
+}
+.site-hollis .visit-list {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+}
+.site-hollis .visit-list dt {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sage-soft);
+  opacity: 0.85;
+  margin-bottom: 0.35rem;
+}
+.site-hollis .visit-list dd {
+  font-size: 1.125rem;
+}
+.site-hollis .visit-list a {
+  text-decoration-color: var(--sage);
+  text-underline-offset: 0.25em;
+}
+.site-hollis .visit-hour {
+  display: block;
+}
+.site-hollis .visit :focus-visible,
+.site-hollis .ft :focus-visible {
+  outline-color: var(--sage-soft);
+}
+@media (min-width: 760px) {
+  .site-hollis .visit-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 1000px) {
+  .site-hollis .visit-grid {
+    grid-template-columns: 5fr 7fr;
+    align-items: end;
+  }
+}
+
+/* ---------- Footer ---------- */
+.site-hollis .ft {
+  background: var(--spruce);
+  color: var(--sage-soft);
+  font-size: 0.9rem;
+}
+.site-hollis .ft-in {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  padding-block: 1.75rem 2.25rem;
+  border-top: 1px solid rgba(228, 235, 226, 0.2);
+}
+.site-hollis .ft-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--porcelain);
+}
+.site-hollis .ft-staff {
+  margin-left: auto;
+}
+
+/* ---------- Service page ---------- */
+.site-hollis .sp {
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+}
+.site-hollis .sp-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--spruce-soft);
+}
+.site-hollis .sp-crumbs a {
+  font-weight: 700;
+  color: var(--spruce);
+  text-decoration-color: var(--sage);
+  text-underline-offset: 0.25em;
+}
+.site-hollis .sp-head {
+  padding-top: clamp(2.5rem, 6vw, 5rem);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--line);
+}
+.site-hollis .sp-h {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3rem, 8.6vw, 7.75rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  max-width: 12ch;
+}
+.site-hollis .sp-h:focus {
+  outline: none;
+}
+.site-hollis .sp-lede {
+  margin-top: 1.5rem;
+  font-size: clamp(1.2rem, 1.9vw, 1.5rem);
+  line-height: 1.45;
+  max-width: 34ch;
+  color: var(--spruce-soft);
+}
+@media (min-width: 900px) {
+  .site-hollis .sp-lede {
+    margin-left: 33%;
+  }
+}
+.site-hollis .sp-urgent {
+  margin-top: 2rem;
+  background: var(--sand);
+  border-radius: var(--r-md);
+  padding: 1.1rem 1.4rem;
+  font-size: 1.1rem;
+}
+.site-hollis .sp-urgent strong {
+  color: var(--clay);
+}
+.site-hollis .sp-urgent a {
+  font-weight: 800;
+  white-space: nowrap;
+}
+.site-hollis .sp-grid {
+  display: grid;
+  gap: 3rem;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+.site-hollis .sp-body p {
+  font-size: 1.2rem;
+  line-height: 1.65;
+  max-width: 44ch;
+}
+.site-hollis .sp-body p + p {
+  margin-top: 1.2rem;
+}
+.site-hollis .sp-note {
+  margin-top: 2.25rem;
+  background: var(--sage-soft);
+  border-radius: var(--r-lg);
+  padding: 1.4rem 1.6rem;
+  max-width: 34rem;
+}
+.site-hollis .sp-note p {
+  margin-top: 0.5rem;
+  font-size: 1.1rem;
+}
+.site-hollis .sp-h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.75rem;
+  margin-bottom: 1rem;
+}
+.site-hollis .sp-expect dl > div {
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+.site-hollis .sp-expect dt {
+  font-weight: 750;
+}
+.site-hollis .sp-expect dd {
+  color: var(--spruce-soft);
+}
+@media (min-width: 900px) {
+  .site-hollis .sp-grid {
+    grid-template-columns: 7fr 5fr;
+    gap: clamp(3rem, 7vw, 6rem);
+  }
+}
+.site-hollis .sp-others {
+  margin-top: clamp(3.5rem, 7vw, 5.5rem);
+}
+.site-hollis .sp-others ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.site-hollis .sp-others a {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 650;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 0.6rem 1.15rem;
+}
+.site-hollis .sp-others a:hover {
+  background: var(--sage-soft);
+  border-color: var(--sage);
+}
+
+/* ---------- The appointment card (signature detail) ---------- */
+.site-hollis .apcard {
+  /* drop-shadow follows the notched outline that the mask cuts below */
+  filter: drop-shadow(0 0 1px rgba(35, 55, 47, 0.28)) drop-shadow(0 22px 28px rgba(35, 55, 47, 0.1));
+}
+.site-hollis .ac-sheet {
+  --notch: 15px;
+  --stub-h: 16.5rem;
+  display: grid;
+  grid-template-rows: var(--stub-h) 0 auto;
+  background: var(--paper);
+  border-radius: var(--r-xl);
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 0 var(--stub-h), #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% var(--stub-h), #0000 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at 0 var(--stub-h), #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% var(--stub-h), #0000 98%, #000) right / 51% 100% no-repeat;
+}
+.site-hollis .ac-stub {
+  background: var(--sand);
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+  padding: 1.4rem 1.5rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.site-hollis .ac-stub-kicker {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--spruce-soft);
+}
+.site-hollis .ac-stub-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.2;
+  margin-top: 0.15rem;
+}
+.site-hollis .ac-stub-lines {
+  margin-top: 0.6rem;
+  display: grid;
+  gap: 0.1rem;
+}
+.site-hollis .ac-stub-lines > div {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.site-hollis .ac-stub-lines dt {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--spruce-soft);
+}
+.site-hollis .ac-stub-lines dd {
+  font-weight: 700;
+  font-size: 0.95rem;
+  border-bottom: 1px solid rgba(35, 55, 47, 0.28);
+  padding: 0.15rem 0 0.1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 1.75em;
+}
+.site-hollis .ac-stub-foot {
+  margin-top: auto;
+  padding-top: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--spruce-soft);
+}
+.site-hollis .apcard.is-done .ac-stub-foot {
+  align-self: flex-start;
+  background: var(--spruce);
+  color: var(--porcelain);
+  border-radius: 999px;
+  padding: 0.3rem 0.85rem;
+  margin-top: auto;
+}
+.site-hollis .ac-tear {
+  height: 0;
+  margin-inline: calc(var(--notch) + 6px);
+  border-top: 2px dashed var(--sage);
+}
+.site-hollis .ac-main {
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+.site-hollis .ac-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  line-height: 1.1;
+}
+.site-hollis .ac-intro {
+  margin-top: 0.5rem;
+  color: var(--spruce-soft);
+}
+.site-hollis .ac-form {
+  display: grid;
+  gap: 1.25rem;
+}
+.site-hollis .ac-intro {
+  margin-bottom: 0.25rem;
+}
+.site-hollis .ac-pair {
+  display: grid;
+  gap: 1.25rem;
+}
+.site-hollis .ac-field {
+  display: grid;
+  gap: 0.4rem;
+}
+.site-hollis .ac-field > label,
+.site-hollis .ac-field > legend {
+  font-weight: 750;
+  font-size: 0.975rem;
+  padding: 0;
+}
+.site-hollis .ac-field > legend {
+  margin-bottom: 0.55rem;
+}
+.site-hollis .ac-opt {
+  font-weight: 500;
+  color: var(--spruce-soft);
+  margin-left: 0.25rem;
+}
+.site-hollis .ac-field :is(input, select, textarea) {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--spruce);
+  background: var(--porcelain);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-input);
+  padding: 0.8rem 1rem;
+  min-height: 3.25rem;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.site-hollis .ac-field textarea {
+  resize: vertical;
+  min-height: 6rem;
+}
+.site-hollis .ac-field ::placeholder {
+  color: #6f7f77;
+}
+.site-hollis .ac-field :is(input, select, textarea):focus {
+  outline: none;
+  border-color: var(--sage-deep);
+  box-shadow: 0 0 0 3px rgba(143, 165, 140, 0.45);
+}
+.site-hollis .ac-field [aria-invalid="true"] {
+  border-color: var(--clay);
+}
+.site-hollis .ac-error {
+  color: var(--clay);
+  font-size: 0.925rem;
+  font-weight: 650;
+}
+.site-hollis .ac-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.site-hollis .ac-choice {
+  position: relative;
+}
+.site-hollis .ac-choice input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.site-hollis .ac-choice span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-strong);
+  font-weight: 650;
+  background: var(--porcelain);
+}
+.site-hollis .ac-choice input:checked + span {
+  background: var(--spruce);
+  border-color: var(--spruce);
+  color: var(--porcelain);
+}
+.site-hollis .ac-choice input:focus-visible + span {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.site-hollis .ac-fail {
+  color: var(--clay);
+  font-weight: 700;
+}
+.site-hollis .ac-submit {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+  margin-top: 0.4rem;
+}
+.site-hollis .ac-fine {
+  font-size: 0.9rem;
+  color: var(--spruce-soft);
+}
+.site-hollis .ac-done {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  max-width: 44ch;
+}
+.site-hollis .ac-done p {
+  font-size: 1.1rem;
+}
+.site-hollis .ac-done .ac-done-small {
+  font-size: 0.975rem;
+  color: var(--spruce-soft);
+}
+@media (min-width: 640px) {
+  .site-hollis .ac-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 860px) {
+  .site-hollis .ac-sheet {
+    --stub-w: 300px;
+    grid-template-rows: none;
+    grid-template-columns: var(--stub-w) 0 minmax(0, 1fr);
+    -webkit-mask:
+      radial-gradient(circle var(--notch) at var(--stub-w) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at var(--stub-w) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+    mask:
+      radial-gradient(circle var(--notch) at var(--stub-w) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at var(--stub-w) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  }
+  .site-hollis .ac-stub {
+    border-radius: var(--r-xl) 0 0 var(--r-xl);
+    padding: 2rem 1.75rem;
+  }
+  .site-hollis .ac-stub-name {
+    font-size: 1.6rem;
+  }
+  .site-hollis .ac-stub-lines {
+    margin-top: 2rem;
+    gap: 0.9rem;
+  }
+  .site-hollis .ac-stub-lines > div {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+  .site-hollis .ac-stub-lines dd {
+    font-size: 1.05rem;
+  }
+  .site-hollis .ac-tear {
+    height: auto;
+    width: 0;
+    margin: calc(var(--notch) + 6px) 0;
+    border-top: 0;
+    border-left: 2px dashed var(--sage);
+  }
+  .site-hollis .ac-main {
+    padding: 3rem clamp(2rem, 4vw, 3.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-hollis *,
+  .site-hollis *::before,
+  .site-hollis *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

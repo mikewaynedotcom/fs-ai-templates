@@ -1,0 +1,52 @@
+/* EDIT: rebrand here. Every color and font used by the site and the dashboard lives in this file. */
+@font-face {
+  font-family: "Archivo";
+  src: url(/fonts/archivo-latin-standard-normal.woff2) format("woff2-variations"), url(/fonts/archivo-latin-standard-normal.woff2) format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Caslon Text";
+  src: url(/fonts/libre-caslon-text-latin-400-normal.woff2) format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Caslon Text";
+  src: url(/fonts/libre-caslon-text-latin-400-italic.woff2) format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Caslon Text";
+  src: url(/fonts/libre-caslon-text-latin-700-normal.woff2) format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+.sk-site,
+.sk-dash {
+  /* Palette: the three route colors on an off-white page */
+  --navy: #14213d; /* primary, text, enamel plates */
+  --navy-2: #22345c; /* navy, one step lighter for hovers */
+  --mustard: #e3a72f; /* a route color; fills and lines, navy text on top */
+  --mustard-soft: #f3dfae; /* quiet mustard wash */
+  --brick: #b5452e; /* a route color; passes AA as text on the page */
+  --brick-deep: #8f3220; /* errors and small brick text */
+  --paper: #f7f4ec; /* page */
+  --paper-2: #ede7d8; /* quiet panels */
+  --card: #fdfbf6; /* form surfaces */
+  --ink: #14213d; /* text */
+  --ink-soft: #4b536a; /* secondary text, AA on the page */
+  --line: rgba(20, 33, 61, 0.18);
+
+  /* Type: Archivo for signage (condensed widths), Libre Caslon Text for reading */
+  --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Libre Caslon Text", "Georgia", "Times New Roman", serif;
+  --condensed: 72%; /* font-stretch for enamel-sign lettering */
+}
