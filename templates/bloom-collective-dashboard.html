@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- EDIT: page title -->
+<title>Members overview · Bloom Collective</title>
+<meta name="claude:search" content="A calm business dashboard template shown with sample data for a membership business. A solid blue headline card shows monthly revenue with a line or bar chart, three metric cards sit beside it, and below are a filterable list of members to check on, revenue by plan as a split bar, and three short notes. Light and dark themes.">
+<style>@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&family=DM+Sans:opsz,wght@9..40,100..1000&family=Caveat:wght@400..700&family=IBM+Plex+Mono:wght@500&family=Inter:wght@100..900&display=swap");/* ============================================================
+CALM DASHBOARD TEMPLATE
+Rebrand here: colors and the font live in :root.
+Dark mode follows the system, or data-theme="dark" on <html>.
+============================================================ */
+:root{
+color-scheme:light dark;
+--accent:#3b5bdb;            /* headline card, links, active tab */
+--accent-ink:#ffffff;        /* text on the headline card */
+--bg:light-dark(#f5f6f9,#000000);
+--card:light-dark(#ffffff,#0a0a0b);
+--ink:light-dark(#161a27,#f2f3f6);
+--quiet:light-dark(#5f677a,#9aa1b1);
+--line:light-dark(#e3e6ec,#1f2126);
+--soft:light-dark(#f2f4f9,#141518);
+--good:light-dark(#0a7553,#5ad3a3);
+--good-bg:light-dark(#e2f6ee,#0f2a20);
+--bad:light-dark(#c2412a,#ff8a73);
+--bad-bg:light-dark(#ffece8,#2e1410);
+--warn:light-dark(#8a5304,#f5c069);
+--warn-bg:light-dark(#fff3d6,#2b2010);
+--font:Inter,system-ui,sans-serif;
+--gap:20px;
+--pad:24px;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body,h1,h2,h3,p,dl,dd{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--font);letter-spacing:-.016em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+[hidden]{display:none!important}
+svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.symbols,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit;letter-spacing:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+:focus-visible{outline:3px solid #8ea2ff;outline-offset:2px}
+.wrap{width:min(92%,1240px);margin-inline:auto}
+/* Header */
+.top{background:var(--card);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;height:68px;gap:44px}
+.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:720;letter-spacing:-.045em}
+.logo{width:32px;height:32px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:17px;font-weight:760}
+.top nav{display:flex;gap:30px;align-self:stretch}
+.top nav a{display:flex;align-items:center;gap:8px;position:relative;font-weight:530;color:var(--quiet)}
+.top nav a:hover,.top nav [aria-current]{color:var(--accent)}
+.top nav [aria-current]{font-weight:620}
+.top nav [aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--accent)}
+/* Page heading */
+.heading{display:flex;align-items:center;gap:22px;padding:32px 0 24px}
+h1{font-size:30px;font-weight:660;line-height:1.2;letter-spacing:-.045em}
+h2{font-size:17px;font-weight:640;line-height:1.35;letter-spacing:-.03em}
+h3{font-size:15px;font-weight:620;letter-spacing:-.025em}
+.date{margin-left:auto;display:flex;align-items:center;gap:8px;font-weight:500;color:var(--quiet)}
+.primary{height:40px;padding:0 16px;border-radius:9px;background:var(--ink);color:var(--bg);font-weight:560}
+.primary:hover{opacity:.88}
+.primary.small{height:34px;font-size:13px}
+.ghost{height:34px;padding:0 11px;border:1px solid var(--line);border-radius:8px;font-size:13px;font-weight:520;background:var(--card)}
+.ghost:hover,.icon:hover{background:var(--soft)}
+.ghost.on{color:var(--accent);border-color:var(--accent)}
+.link{color:var(--accent);font-weight:600}
+.icon{width:34px;height:34px;border-radius:8px}
+/* Layout */
+.grid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);gap:var(--gap)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px var(--pad)}
+/* Headline card: flat accent, no gradient */
+.trend{background:var(--accent);color:var(--accent-ink);border:0;padding:24px 26px 18px;display:flex;flex-direction:column;min-height:390px}
+.trend-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.trend h2{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:520;opacity:.92}
+.info{opacity:.7;border-radius:50%}
+.info:hover{opacity:1}
+.info svg{width:16px;height:16px}
+.big{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:4px;font-size:13px}
+.big strong{font-size:42px;font-weight:620;letter-spacing:-.05em;line-height:1.15;margin-right:4px}
+.trend .delta{background:#ffffff26;color:var(--accent-ink)}
+.trend-tools{display:flex;gap:10px}
+.seg,.range{display:flex;align-items:center;height:34px;border:1px solid #ffffff55;border-radius:8px}
+.seg{padding:2px}
+.seg button{width:32px;height:28px;border-radius:6px;color:var(--accent-ink)}
+.seg [aria-pressed=true]{background:var(--accent-ink);color:var(--accent)}
+.range{position:relative}
+.range select{appearance:none;background:transparent;border:0;height:100%;padding:0 30px 0 11px;font-size:13px;font-weight:520;color:var(--accent-ink);cursor:pointer}
+.range option{color:#161a27;background:#fff}
+.range svg{position:absolute;right:9px;width:15px;pointer-events:none}
+.chart{flex:1;position:relative;margin-top:20px;min-height:220px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;stroke:none}
+.chart text{fill:currentColor;font:12px var(--font);opacity:.85}
+.pt .tip{visibility:hidden}
+.pt.on .tip{visibility:visible}
+.pt.on .dot{r:6}
+.tip text{fill:#161a27;opacity:1;font-weight:620}
+/* Metric cards */
+.metrics{display:grid;grid-template-rows:repeat(3,1fr);gap:14px}
+.metric{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px var(--pad)}
+.metric h2{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:520;color:var(--quiet)}
+.metric strong{display:block;font-size:30px;font-weight:630;letter-spacing:-.045em;line-height:1.2;margin:4px 0 6px}
+.metric p{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--quiet)}
+.metric .art{width:30%;max-width:104px;height:auto;stroke:none}
+.delta{display:inline-flex;align-items:center;gap:2px;padding:2px 7px;border-radius:6px;background:var(--good-bg);color:var(--good);font-size:12px;font-weight:600}
+.delta svg{width:13px;height:13px;stroke-width:2.4}
+.delta.bad{background:var(--bad-bg);color:var(--bad)}
+.count{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:6px;background:var(--soft);color:var(--quiet);font-size:13px;font-weight:550;vertical-align:2px}
+/* Members table */
+.members{align-self:start}
+.filters{position:relative}
+#filter-box{position:absolute;right:0;top:40px;z-index:4;width:232px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 12px 36px #0d1a4a22}
+#filter-box label{display:block;font-size:13px;font-weight:540}
+#filter-box select{display:block;width:100%;margin:5px 0 14px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:16px}
+.row{display:flex;justify-content:space-between;align-items:center}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:13.5px;white-space:nowrap}
+th,td{padding:0 10px}
+th{height:38px;background:var(--soft);color:var(--quiet);font-size:12.5px;font-weight:520;border-block:1px solid var(--line)}
+td{height:64px;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{padding-left:var(--pad)}
+td:last-child{padding-right:var(--pad);text-align:right;color:var(--quiet);width:40px}
+tbody tr{cursor:pointer}
+tbody tr+tr{border-top:1px solid var(--line)}
+tbody tr:hover{background:var(--soft)}
+.who{display:flex;align-items:center;gap:11px;font-weight:570}
+.who small{display:block;font-size:12px;font-weight:430;color:var(--quiet)}
+.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:650;color:#fff;flex:none}
+.why{white-space:normal;max-width:26ch;color:var(--quiet)}
+.status{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:540}
+.status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.risk{background:var(--bad-bg);color:var(--bad)}
+.watch{background:var(--warn-bg);color:var(--warn)}
+.ready{background:var(--good-bg);color:var(--good)}
+.empty{padding:36px 12px;text-align:center;color:var(--quiet)}
+/* Plans */
+.plans{display:flex;flex-direction:column;grid-column:2;grid-row:2}
+.stack{display:flex;gap:4px;height:28px;margin:0 var(--pad) 8px;border-radius:7px;overflow:hidden}
+.stack span{background:var(--tint)}
+#plan-rows{padding:0 var(--pad);flex:1}
+.plan{display:flex;align-items:center;gap:12px;min-height:68px;font-weight:540}
+.plan+.plan{border-top:1px solid var(--line)}
+.plan-name{margin-right:auto;display:flex;align-items:center;gap:10px}
+.plan-name::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--tint)}
+.plan-name small{display:block;font-weight:430;color:var(--quiet);font-size:12px}
+.plan .share{width:48px;text-align:right;color:var(--quiet);font-weight:440}
+.callout{margin:8px var(--pad) 20px;padding:12px 15px;border-radius:10px;background:var(--soft);color:var(--quiet);font-size:13px;line-height:1.6}
+.callout b{color:var(--ink);font-weight:620}
+/* Notes */
+.notes{grid-column:1/-1;padding:0 var(--pad) var(--pad)}
+.notes .sec-head{padding-inline:0}
+.note-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.note-list article+article{padding-left:24px;border-left:1px solid var(--line)}
+.note-list p,.dialog-body p{margin-top:6px;color:var(--quiet);line-height:1.6}
+.sample{margin:18px 0 40px;font-size:12.5px;color:var(--quiet)}
+/* Dialog and toast */
+dialog{width:min(440px,92vw);padding:0;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 24px 80px #0b153a3d}
+dialog::backdrop{background:#0b0d1666}
+.dialog-body{padding:0 var(--pad) var(--pad)}
+.dialog-body dl div{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.dialog-body dt{color:var(--quiet)}
+.dialog-body dd{font-weight:580}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:9;padding:11px 16px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:540}
+/* Tablet */
+@media (max-width:960px){
+.grid{grid-template-columns:minmax(0,1fr)}
+.plans{grid-column:1;grid-row:auto}
+.metrics{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none}
+.metric .art{display:none}
+.trend{min-height:340px}
+.top-in{gap:28px}
+}
+/* Phone */
+@media (max-width:640px){
+:root{--pad:16px;--gap:12px}
+.top-in{flex-wrap:wrap;height:auto;padding-top:12px;gap:0}
+.top nav{order:3;width:100%;height:46px;justify-content:space-between}
+.heading{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:20px 0 16px}
+h1{font-size:24px}
+.date{margin:0;font-size:13px}
+.primary#export{grid-column:2;grid-row:1/3;height:38px}
+.trend{padding:18px 16px 12px;min-height:300px}
+.trend-head{flex-direction:column}
+.big strong{font-size:34px}
+.metrics{grid-template-columns:minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.metric{border:0;border-radius:0;padding:14px var(--pad)}
+.metric+.metric{border-top:1px solid var(--line)}
+.metric strong{font-size:24px}
+.note-list{grid-template-columns:minmax(0,1fr);gap:16px}
+.note-list article+article{padding:16px 0 0;border-left:0;border-top:1px solid var(--line)}
+.why{display:none}
+table{font-size:12.5px}
+td,th{padding-inline:6px}
+td:nth-child(3),th:nth-child(3){display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.6 3.6 0 0 1 0 7M18.5 14.5a6 6 0 0 1 3 5.5"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5-9-4.5Zm-9 9 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-caret" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.5v.5"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+<symbol id="i-line" viewBox="0 0 24 24"><path d="m3 17 6-7 5 4 7-9M3 21h18"/></symbol>
+<symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20v-7m7 7V5m7 15V9" stroke-width="3"/></symbol>
+</svg>
+<header class="top">
+<div class="wrap top-in">
+<!-- EDIT: brand -->
+<a class="brand" href="#"><span class="logo" aria-hidden="true">B</span>Bloom Collective</a>
+<nav aria-label="Main">
+<a href="#" aria-current="page"><svg><use href="#i-grid"/></svg>Overview</a>
+<a href="#members"><svg><use href="#i-users"/></svg>Members</a>
+<a href="#plans"><svg><use href="#i-layers"/></svg>Plans</a>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<div class="heading">
+<h1>Members overview</h1>
+<span class="date"><svg><use href="#i-cal"/></svg><span id="period"></span></span>
+<button class="primary" id="export"><svg><use href="#i-down"/></svg>Export</button>
+</div>
+<div class="grid">
+<section class="trend card" aria-labelledby="trend-title">
+<div class="trend-head">
+<div>
+<h2 id="trend-title">Monthly revenue <button class="info" data-info="revenue" aria-label="About monthly revenue"><svg><use href="#i-info"/></svg></button></h2>
+<p class="big"><strong id="mrr"></strong><span class="delta" id="mrr-delta"></span><span id="mrr-vs"></span></p>
+</div>
+<div class="trend-tools">
+<div class="seg" role="group" aria-label="Chart type">
+<button data-type="line" aria-pressed="true" aria-label="Line chart"><svg><use href="#i-line"/></svg></button>
+<button data-type="bar" aria-pressed="false" aria-label="Bar chart"><svg><use href="#i-bars"/></svg></button>
+</div>
+<label class="range"><span class="sr">Months shown</span>
+<select id="range"><option value="7">7 months</option><option value="6">6 months</option><option value="3">3 months</option></select>
+<svg><use href="#i-caret"/></svg>
+</label>
+</div>
+</div>
+<div class="chart" id="chart"></div>
+</section>
+<div class="metrics" id="metrics"></div>
+<section class="members card" id="members" aria-labelledby="members-title">
+<div class="sec-head">
+<h2 id="members-title">Members to check on <span class="count" id="count"></span></h2>
+<div class="filters">
+<button class="ghost" id="filter-btn" aria-expanded="false" aria-controls="filter-box"><svg><use href="#i-filter"/></svg><span>Filter</span></button>
+<form id="filter-box" hidden>
+<label>Status<select name="status"><option value="">All statuses</option><option>At risk</option><option>Ready to upgrade</option><option>Watch</option></select></label>
+<label>Plan<select name="plan"><option value="">All plans</option><option>Monthly</option><option>Annual</option><option>VIP</option></select></label>
+<div class="row"><button type="reset" class="link">Reset</button><button type="submit" class="primary small">Done</button></div>
+</form>
+</div>
+</div>
+<div class="scroll">
+<table>
+<thead><tr><th>Member</th><th>Monthly</th><th>Renews</th><th class="why">Why</th><th>Status</th><th aria-label="Open"></th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+<p class="empty" id="empty" hidden>No members match these filters. <button class="link" id="clear">Clear filters</button></p>
+</section>
+<section class="plans card" id="plans" aria-labelledby="plans-title">
+<div class="sec-head"><h2 id="plans-title">Revenue by plan</h2></div>
+<div class="stack" id="stack" aria-hidden="true"></div>
+<div id="plan-rows"></div>
+<p class="callout" id="plan-note"></p>
+</section>
+<section class="notes card" aria-labelledby="notes-title">
+<div class="sec-head"><h2 id="notes-title">This month’s notes</h2></div>
+<div class="note-list" id="notes"></div>
+</section>
+</div>
+<p class="sample">Sample data. Replace it in dashboard.js.</p>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title">
+<div class="sec-head"><h2 id="dialog-title"></h2><button class="icon" id="close" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+<div class="dialog-body" id="dialog-body"></div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>function initDashboard(signal) {
+const on = (t, e, f, o = {}) => t.addEventListener(e, f, { ...o, signal });
+/* ============================================================
+DATA: replace these lists with your own numbers.
+Money is whole dollars. Months are in order, oldest first.
+============================================================ */
+const period = 'November 2026';
+const months = [
+['May', 31200], ['Jun', 33800], ['Jul', 35100], ['Aug', 37900],
+['Sep', 39400], ['Oct', 41250], ['Nov', 45600]
+];
+const metrics = [
+{ label: 'Active members', value: '1,482', delta: '+64', good: true, after: 'vs Oct', art: 'people' },
+{ label: 'Cancellation rate', value: '3.6%', delta: '+0.8 pp', good: false, after: 'vs Oct', art: 'door', info: 'cancel' },
+{ label: 'Course completion', value: '71%', delta: '+5%', good: true, after: 'of members who started', art: 'cap', info: 'complete' }
+];
+const plans = [
+{ name: 'Monthly', price: '$29 / month', members: 914, revenue: 26506, tint: '#3b5bdb' },
+{ name: 'Annual', price: '$290 / year', members: 468, revenue: 11310, tint: '#5cc8a8' },
+{ name: 'VIP', price: '$79 / month', members: 100, revenue: 7900, tint: '#f39b63' }
+];
+const members = [
+{ name: 'Dana Whitfield', plan: 'VIP', monthly: 79, renews: 'Dec 18', status: 'At risk', why: 'Has not logged in for 24 days.', color: '#7a4fd6' },
+{ name: 'Keisha Morgan', plan: 'Monthly', monthly: 29, renews: 'Dec 20', status: 'Ready to upgrade', why: 'Finished every course module this month.', color: '#1f9d7a' },
+{ name: 'Priya Natarajan', plan: 'Annual', monthly: 24, renews: 'Dec 22', status: 'Watch', why: 'Card on file expires before renewal.', color: '#d9772b' },
+{ name: 'Lauren Brooks', plan: 'Monthly', monthly: 29, renews: 'Dec 27', status: 'At risk', why: 'Asked how to pause her membership.', color: '#c2412a' },
+{ name: 'Tasha Greene', plan: 'VIP', monthly: 79, renews: 'Jan 3', status: 'Ready to upgrade', why: 'Booked three extra coaching calls.', color: '#3b5bdb' },
+{ name: 'Mei Lin', plan: 'Annual', monthly: 24, renews: 'Jan 9', status: 'Watch', why: 'Completion dropped after week two.', color: '#0f7c8c' }
+];
+const notes = [
+{ title: 'Renewals coming up', text: '23 annual members renew in the next 30 days. Five of them have not opened the last two emails.' },
+{ title: 'Week two drop-off', text: 'Most cancellations happen in the second week, right after the first live call.' },
+{ title: 'VIP coaching', text: 'Members who book a coaching call stay about twice as long as members who don’t.' }
+];
+const definitions = {
+revenue: 'Money members paid this month for their plans, with annual plans counted as one twelfth per month.',
+cancel: 'Members who cancelled this month, divided by members at the start of the month.',
+complete: 'Members who finished the course they started, out of everyone who started one.'
+};
+/* ============================================================
+Everything below draws the page from the data above.
+============================================================ */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = n => '$' + Math.round(n).toLocaleString('en-US');
+const icon = n => `<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
+/* Headline */
+const last = months[months.length - 1][1], prior = months[months.length - 2][1];
+const change = (last - prior) / prior * 100;
+$('#period').textContent = period;
+$('#mrr').textContent = money(last);
+$('#mrr-delta').innerHTML = (change >= 0 ? icon('up') : '') + Math.abs(change).toFixed(1) + '%';
+$('#mrr-vs').textContent = 'vs ' + months[months.length - 2][0];
+/* Metric cards with small flat drawings */
+const arts = {
+people: '<circle cx="40" cy="34" r="13" fill="var(--accent)"/><path d="M16 78a24 24 0 0 1 48 0z" fill="var(--accent)"/><circle cx="74" cy="40" r="10" fill="#9fb0f2"/><path d="M56 80a18 18 0 0 1 36 0z" fill="#9fb0f2"/>',
+door: '<rect x="22" y="14" width="40" height="66" rx="3" fill="#ffd2c4"/><path d="M30 20 54 14v66l-24-6z" fill="#e06a4f"/><circle cx="48" cy="48" r="3" fill="#fff"/><path d="M70 47h20m-7-7 7 7-7 7" stroke="#e06a4f" stroke-width="4" stroke-linecap="round" fill="none"/>',
+cap: '<path d="M50 20 92 38 50 56 8 38z" fill="#5cc8a8"/><path d="M26 47v18c0 7 48 7 48 0V47L50 58z" fill="#2c9b7c"/><path d="M84 41v22" stroke="#2c9b7c" stroke-width="4" stroke-linecap="round"/><circle cx="84" cy="66" r="5" fill="#2c9b7c"/>'
+};
+$('#metrics').innerHTML = metrics.map(m => `
+<section class="metric card">
+<div>
+<h2>${esc(m.label)}${m.info ? ` <button class="info" data-info="${m.info}" aria-label="About ${esc(m.label.toLowerCase())}">${icon('info')}</button>` : ''}</h2>
+<strong>${esc(m.value)}</strong>
+<p><span class="delta${m.good ? '' : ' bad'}">${esc(m.delta)}</span>${esc(m.after)}</p>
+</div>
+<svg class="art" viewBox="0 0 100 90" aria-hidden="true">${arts[m.art] || ''}</svg>
+</section>`).join('');
+/* Chart: drawn at the size of its box, redrawn on resize */
+const chart = $('#chart'), range = $('#range');
+let type = 'line';
+function draw() {
+const w = chart.clientWidth, h = chart.clientHeight;
+if (!w || !h) return;
+const data = months.slice(-Number(range.value));
+const values = data.map(d => d[1]);
+const lo = Math.floor(Math.min(...values) * 0.9 / 5000) * 5000;
+const hi = Math.ceil(Math.max(...values) * 1.05 / 5000) * 5000;
+const left = 46, right = 14, top = 30, bottom = h - 26;
+const x = i => data.length === 1 ? (left + w - right) / 2 : left + i * (w - left - right) / (data.length - 1);
+const y = v => bottom - (v - lo) / (hi - lo) * (bottom - top);
+const ticks = Array.from({ length: 4 }, (_, i) => lo + i * (hi - lo) / 3);
+const grid = ticks.map(t => `<line x1="${left}" x2="${w - right}" y1="${y(t)}" y2="${y(t)}" stroke="currentColor" stroke-opacity=".2"/><text x="${left - 10}" y="${y(t) + 4}" text-anchor="end">$${Math.round(t / 1000)}k</text>`).join('');
+const bw = Math.min(34, (w - left - right) / data.length * 0.5);
+const xb = i => left + bw / 2 + i * (w - left - right - bw) / Math.max(1, data.length - 1);
+const px = type === 'bar' ? xb : x;
+const path = data.map((d, i) => `${i ? 'L' : 'M'}${x(i)} ${y(d[1])}`).join('');
+const area = `${path}L${x(data.length - 1)} ${bottom}L${x(0)} ${bottom}Z`;
+const shapes = type === 'bar'
+? data.map((d, i) => `<rect x="${xb(i) - bw / 2}" y="${y(d[1])}" width="${bw}" height="${bottom - y(d[1])}" rx="5" fill="currentColor" fill-opacity="${i === data.length - 1 ? 1 : .45}"/>`).join('')
+: `<path d="${area}" fill="currentColor" fill-opacity=".12"/><path d="${path}" stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round"/>`;
+const points = data.map((d, i) => {
+const cx = px(i), cy = y(d[1]);
+const tx = Math.min(Math.max(cx - 42, 0), w - 84);
+return `<g class="pt${i === data.length - 1 ? ' on' : ''}" tabindex="0" aria-label="${d[0]}: ${money(d[1])}">
+<rect x="${cx - 22}" y="0" width="44" height="${h}" fill="transparent"/>
+${type === 'line' ? `<circle class="dot" cx="${cx}" cy="${cy}" r="4" fill="var(--accent-ink)" stroke="var(--accent)" stroke-width="2"/>` : ''}
+<g class="tip"><rect x="${tx}" y="${cy - 40}" width="84" height="28" rx="7" fill="#fff"/><text x="${tx + 42}" y="${cy - 21}" text-anchor="middle">${money(d[1])}</text></g>
+<text x="${cx}" y="${h - 4}" text-anchor="middle">${d[0]}</text>
+</g>`;
+}).join('');
+chart.innerHTML = `<svg role="img" aria-label="Monthly revenue by month">${grid}${shapes}${points}</svg>`;
+const pts = [...chart.querySelectorAll('.pt')];
+const pick = p => pts.forEach(q => q.classList.toggle('on', q === p));
+pts.forEach(p => { p.onpointerenter = p.onfocus = () => pick(p); });
+chart.querySelector('svg').onpointerleave = () => pick(pts[pts.length - 1]);
+}
+const ro = new ResizeObserver(draw);
+ro.observe(chart);
+range.onchange = draw;
+$$('[data-type]').forEach(b => b.onclick = () => {
+type = b.dataset.type;
+$$('[data-type]').forEach(o => o.setAttribute('aria-pressed', o === b));
+draw();
+});
+/* Plans */
+const total = plans.reduce((s, p) => s + p.revenue, 0);
+const totalMembers = plans.reduce((s, p) => s + p.members, 0);
+$('#stack').innerHTML = plans.map(p => `<span style="--tint:${esc(p.tint)};width:${p.revenue / total * 100}%"></span>`).join('');
+$('#plan-rows').innerHTML = plans.map(p => `
+<div class="plan" style="--tint:${esc(p.tint)}">
+<span class="plan-name"><span>${esc(p.name)}<small>${p.members.toLocaleString('en-US')} members · ${esc(p.price)}</small></span></span>
+<span>${money(p.revenue)}</span>
+<span class="share">${Math.round(p.revenue / total * 100)}%</span>
+</div>`).join('');
+const top = plans.reduce((a, b) => b.revenue > a.revenue ? b : a);
+$('#plan-note').innerHTML = `${esc(top.name)} members are <b>${Math.round(top.members / totalMembers * 100)}%</b> of the membership and bring in <b>${Math.round(top.revenue / total * 100)}%</b> of monthly revenue.`;
+/* Notes */
+$('#notes').innerHTML = notes.map(n => `<article><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p></article>`).join('');
+/* Dialog */
+const dialog = $('#dialog');
+function open(title, html) {
+$('#dialog-title').textContent = title;
+$('#dialog-body').innerHTML = html;
+if (!dialog.open) dialog.showModal();
+}
+$('#close').onclick = () => dialog.close();
+dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
+on(document, 'click', e => {
+const b = e.target.closest('[data-info]');
+if (b) open(b.parentElement.textContent.trim(), `<p>${esc(definitions[b.dataset.info] || '')}</p>`);
+});
+/* Members table with filters */
+const cls = { 'At risk': 'risk', 'Ready to upgrade': 'ready', 'Watch': 'watch' };
+const tag = s => `<span class="status ${cls[s] || 'watch'}">${esc(s)}</span>`;
+const initials = n => n.split(' ').map(w => w[0]).slice(0, 2).join('');
+const form = $('#filter-box'), fbtn = $('#filter-btn');
+let shown = members;
+function render() {
+const st = form.elements.status.value, pl = form.elements.plan.value;
+shown = members.filter(m => (!st || m.status === st) && (!pl || m.plan === pl));
+const n = (st ? 1 : 0) + (pl ? 1 : 0);
+fbtn.classList.toggle('on', n > 0);
+fbtn.querySelector('span').textContent = n ? `Filter (${n})` : 'Filter';
+$('#count').textContent = shown.length;
+$('#empty').hidden = shown.length > 0;
+$('#rows').innerHTML = shown.map((m, i) => `
+<tr data-i="${i}" tabindex="0">
+<td><span class="who"><span class="avatar" style="background:${esc(m.color)}">${esc(initials(m.name))}</span><span>${esc(m.name)}<small>${esc(m.plan)}</small></span></span></td>
+<td>${money(m.monthly)}</td>
+<td>${esc(m.renews)}</td>
+<td class="why">${esc(m.why)}</td>
+<td>${tag(m.status)}</td>
+<td>${icon('next')}</td>
+</tr>`).join('');
+}
+const showMember = m => open(m.name, `${tag(m.status)}<dl>
+<div><dt>Plan</dt><dd>${esc(m.plan)}</dd></div>
+<div><dt>Monthly value</dt><dd>${money(m.monthly)}</dd></div>
+<div><dt>Renews</dt><dd>${esc(m.renews)}</dd></div>
+</dl><p>${esc(m.why)}</p>`);
+$('#rows').onclick = e => { const tr = e.target.closest('tr'); if (tr) showMember(shown[tr.dataset.i]); };
+$('#rows').onkeydown = e => { const tr = e.target.closest('tr'); if (tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); showMember(shown[tr.dataset.i]); } };
+const toggle = on => { form.hidden = !on; fbtn.setAttribute('aria-expanded', on); };
+fbtn.onclick = () => toggle(form.hidden);
+form.onchange = render;
+form.onreset = () => setTimeout(render);
+form.onsubmit = e => { e.preventDefault(); toggle(false); fbtn.focus(); };
+$('#clear').onclick = () => form.reset();
+on(document, 'click', e => { if (!e.target.closest('.filters')) toggle(false); });
+on(document, 'keydown', e => { if (e.key === 'Escape') toggle(false); });
+render();
+/* Export: copies the members list as CSV text */
+const toast = $('#toast');
+$('#export').onclick = async () => {
+const csv = ['Member,Plan,Monthly,Renews,Status,Why', ...members.map(m => [m.name, m.plan, m.monthly, m.renews, m.status, m.why].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','))].join('\n');
+let msg = 'Members list copied as CSV';
+try { await navigator.clipboard.writeText(csv); } catch { msg = 'Copy is blocked here. Try it in your own browser.'; }
+toast.textContent = msg;
+toast.hidden = false;
+clearTimeout(toast.t);
+toast.t = setTimeout(() => { toast.hidden = true; }, 2600);
+};
+return () => ro.disconnect();
+}
+initDashboard();
+</script>
+</body>
+</html>
