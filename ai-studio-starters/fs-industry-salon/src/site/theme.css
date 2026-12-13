@@ -1,0 +1,70 @@
+/*
+ * EDIT: rebrand here. Every color and font used by the site and the dashboard
+ * lives in this file. Change the variables below and both pages follow.
+ *
+ * Fonts are self-hosted from /public/fonts (SIL Open Font License 1.1):
+ *   Cormorant (display, italics for service names) and Jost (text).
+ */
+
+@font-face {
+  font-family: "Cormorant";
+  src: url(/fonts/cormorant-latin-400-normal.woff2) format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant";
+  src: url(/fonts/cormorant-latin-500-normal.woff2) format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant";
+  src: url(/fonts/cormorant-latin-300-italic.woff2) format("woff2");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant";
+  src: url(/fonts/cormorant-latin-400-italic.woff2) format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant";
+  src: url(/fonts/cormorant-latin-500-italic.woff2) format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Jost";
+  src: url(/fonts/jost-latin-wght-normal.woff2) format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Palette */
+  --oriel-oxblood: #4a1622; /* headlines, buttons, the price list */
+  --oriel-oxblood-deep: #35101a; /* hover on oxblood */
+  --oriel-champagne: #eadbc8; /* warm panels */
+  --oriel-paper: #faf4ee; /* page background, the appointment card */
+  --oriel-blush: #f3d6d0; /* soft panels, selected states */
+  --oriel-ink: #1e1214; /* body text */
+  --oriel-ink-soft: #5b4547; /* secondary text (AA on paper and blush) */
+  --oriel-gold: #b08d57; /* hairlines and small rules only, never body text */
+  --oriel-gold-text: #7a5c2e; /* gold-toned text that still passes AA */
+  --oriel-line: rgba(74, 22, 34, 0.18); /* quiet dividers */
+  --oriel-focus: #8a2a3d;
+  --oriel-alert: #9b1c1c;
+
+  /* Type */
+  --oriel-display: "Cormorant", "Cormorant Garamond", Garamond, "Times New Roman", serif;
+  --oriel-text: "Jost", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+}

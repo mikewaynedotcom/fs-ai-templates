@@ -1,0 +1,751 @@
+/* Larkspur Auto Care · staff dashboard. Colors and fonts come from src/site/theme.css. */
+
+.dk {
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 15.5px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.dk *,
+.dk *::before,
+.dk *::after {
+  box-sizing: border-box;
+}
+.dk :focus-visible {
+  outline: var(--focus);
+  outline-offset: 2px;
+}
+.dk button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.dk a {
+  color: var(--cobalt);
+  text-underline-offset: 3px;
+}
+.dk-mono {
+  font-family: var(--mono);
+}
+.dk-loading {
+  padding: 48px var(--gutter);
+  font-family: var(--mono);
+}
+
+/* ---------- Top bar ---------- */
+.dk-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px var(--gutter);
+  border-bottom: 1px solid var(--rule);
+}
+.dk-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+.dk-brand-word {
+  font-family: var(--display);
+  font-stretch: var(--display-stretch);
+  font-weight: var(--display-weight);
+  font-size: 21px;
+  text-transform: uppercase;
+  color: var(--cobalt);
+  margin: 0;
+  line-height: 1;
+}
+.dk-brand-sub {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--oil-text);
+}
+.dk-top-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.dk-sample {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px dashed var(--oil);
+  padding: 3px 8px;
+  color: var(--oil-text);
+}
+.dk-link {
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  font-size: 14px !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--ink);
+}
+.dk-error {
+  margin: 0;
+  padding: 12px var(--gutter);
+  background: var(--paper-2);
+  border-left: 3px solid var(--signal);
+  color: var(--signal-text);
+}
+
+.dk-main {
+  padding: 0 var(--gutter) 96px;
+}
+
+/* ---------- The one big number ---------- */
+.dk-hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px clamp(20px, 3vw, 48px);
+  padding: clamp(36px, 5vw, 64px) 0 clamp(28px, 3vw, 40px);
+  border-bottom: 2px solid var(--cobalt);
+}
+.dk-big {
+  margin: 0;
+  font-family: var(--display);
+  font-stretch: 125%;
+  font-weight: 860;
+  font-size: clamp(96px, 13vw, 196px);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: var(--cobalt);
+  font-variant-numeric: tabular-nums;
+}
+.dk-big-copy {
+  padding-bottom: 6px;
+}
+.dk-big-label {
+  margin: 0;
+  font-family: var(--display);
+  font-stretch: 115%;
+  font-weight: 760;
+  font-size: clamp(22px, 2.3vw, 34px);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  max-width: 15ch;
+}
+.dk-big-sub {
+  margin: 10px 0 0;
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--oil-text);
+}
+.dk-quiet {
+  display: flex;
+  gap: 26px;
+  margin: 0;
+  padding-bottom: 8px;
+}
+.dk-quiet div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.dk-quiet dt {
+  font-size: 12.5px;
+  color: var(--oil-text);
+}
+.dk-quiet dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.1;
+}
+
+/* ---------- Section heads ---------- */
+.dk-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  margin: clamp(36px, 4vw, 56px) 0 16px;
+}
+.dk-section-head h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-stretch: 118%;
+  font-weight: 780;
+  font-size: clamp(22px, 2vw, 28px);
+  letter-spacing: -0.01em;
+}
+.dk-section-head p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--oil-text);
+}
+.dk-empty {
+  font-family: var(--mono);
+  color: var(--oil-text);
+  padding: 22px 0;
+  border-top: 1px solid var(--rule);
+}
+
+/* ---------- Call-back tickets ---------- */
+.dk-tickets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1.5px solid var(--ink);
+}
+.dk-ticket {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr) 220px;
+  gap: 8px 28px;
+  align-items: start;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px dashed var(--rule-strong);
+  padding: 18px 12px 18px 0;
+  transition: background 0.12s;
+}
+.dk-ticket:hover {
+  background: var(--sheet);
+}
+.dk-t-time {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--mono);
+  font-size: 14px;
+}
+.dk-t-when {
+  font-weight: 700;
+}
+.dk-t-no {
+  color: var(--oil-text);
+  font-size: 13px;
+}
+.dk-t-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.dk-t-name {
+  font-weight: 700;
+  font-size: 17px;
+}
+.dk-t-car {
+  font-family: var(--mono);
+  font-size: 15.5px;
+  color: var(--cobalt);
+}
+.dk-t-svc {
+  font-size: 14px;
+  color: var(--oil-text);
+}
+.dk-t-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 13.5px;
+}
+.dk-t-due {
+  font-family: var(--mono);
+  color: var(--signal-text);
+}
+.dk-t-drop {
+  color: var(--oil-text);
+}
+
+/* Status chips: square, printed-looking */
+.dk-status {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border: 1.3px solid currentColor;
+  white-space: nowrap;
+}
+.dk-status-new {
+  color: var(--signal-text);
+}
+.dk-status-called,
+.dk-status-appointment,
+.dk-status-estimate,
+.dk-status-in-shop {
+  color: var(--cobalt);
+}
+.dk-status-in-shop {
+  background: var(--cobalt);
+  color: var(--paper);
+  border-color: var(--cobalt);
+}
+.dk-status-done {
+  color: var(--oil-text);
+}
+
+/* ---------- Tabs + table ---------- */
+.dk-tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--rule);
+  scrollbar-width: thin;
+}
+.dk-tab {
+  background: transparent;
+  border: 0;
+  border-bottom: 2.5px solid transparent;
+  padding: 10px 12px;
+  white-space: nowrap;
+  font-size: 14.5px !important;
+  color: var(--oil-text) !important;
+}
+.dk-tab span {
+  font-family: var(--mono);
+  font-size: 13px;
+  margin-left: 4px;
+}
+.dk-tab[aria-selected="true"] {
+  color: var(--ink) !important;
+  border-bottom-color: var(--cobalt);
+  font-weight: 700 !important;
+}
+.dk-table {
+  overflow-x: auto;
+}
+.dk-table table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+.dk-table th {
+  text-align: left;
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--oil-text);
+  padding: 14px 12px 8px 0;
+  border-bottom: 1.5px solid var(--ink);
+}
+.dk-table td {
+  padding: 12px 12px 12px 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle;
+  font-size: 14.5px;
+}
+.dk-table td.dk-mono {
+  font-size: 13.5px;
+}
+.dk-rowlink {
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  font-weight: 650 !important;
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 4px;
+  text-align: left;
+}
+.dk-rowlink:hover {
+  color: var(--cobalt) !important;
+}
+
+/* ---------- Drawer ---------- */
+.dk-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: var(--scrim);
+  display: flex;
+  justify-content: flex-end;
+}
+.dk-drawer {
+  width: min(580px, 100%);
+  height: 100%;
+  overflow-y: auto;
+  background: var(--sheet);
+  border-left: 2px solid var(--cobalt);
+  animation: dk-in 0.2s ease-out;
+}
+@keyframes dk-in {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dk-drawer {
+    animation: none;
+  }
+}
+.dk-d-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 26px 16px;
+  background: var(--sheet);
+  border-bottom: 2px solid var(--cobalt);
+}
+.dk-d-no {
+  margin: 0 0 4px;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cobalt);
+}
+.dk-d-name {
+  margin: 0;
+  font-family: var(--display);
+  font-stretch: 118%;
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+.dk-d-when {
+  margin: 6px 0 0;
+  font-family: var(--mono);
+  font-size: 13.5px;
+  color: var(--oil-text);
+}
+.dk-close {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 1.5px solid var(--ink);
+}
+.dk-close svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.dk-d-body {
+  padding: 22px 26px 40px;
+}
+
+/* Vehicle line, ruled like the top of a repair order */
+.dk-vehicle {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr 1.3fr 1.2fr;
+  border-top: 1.5px solid var(--cobalt);
+  border-left: 1.5px solid var(--cobalt);
+}
+.dk-vehicle div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px 10px;
+  border-right: 1.5px solid var(--cobalt);
+  border-bottom: 1.5px solid var(--cobalt);
+  min-width: 0;
+}
+.dk-vehicle span {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--oil-text);
+}
+.dk-vehicle strong {
+  font-family: var(--mono);
+  font-size: 18px;
+  color: var(--cobalt);
+  overflow-wrap: anywhere;
+}
+.dk-d-block {
+  margin-top: 24px;
+}
+.dk-d-block h3,
+.dk-steps legend,
+.dk-field label,
+.dk-facts dt {
+  margin: 0 0 8px;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--oil-text);
+}
+.dk-svc {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.dk-svc li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.dk-svc li::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--ink);
+  background: var(--cobalt);
+  box-shadow: inset 0 0 0 2.5px var(--sheet);
+}
+.dk-symptoms {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 16px;
+  line-height: 28px;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 27px, var(--rule) 27px 28px);
+  padding-bottom: 1px;
+}
+.dk-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 20px;
+  margin: 26px 0 0;
+  padding: 18px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.dk-facts dt {
+  margin-bottom: 2px;
+}
+.dk-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.dk-d-form {
+  margin-top: 24px;
+}
+.dk-steps {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.dk-steps legend {
+  padding: 0;
+}
+.dk-steps-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.dk-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 10px;
+  text-align: left;
+  font-size: 14px !important;
+  background: transparent;
+  border: 1.3px solid var(--rule-strong);
+}
+.dk-step-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--oil-text);
+}
+.dk-step[aria-pressed="true"] {
+  background: var(--cobalt);
+  border-color: var(--cobalt);
+  color: var(--paper) !important;
+  font-weight: 700 !important;
+}
+.dk-step[aria-pressed="true"] .dk-step-no {
+  color: var(--paper);
+}
+.dk-field {
+  display: flex;
+  flex-direction: column;
+  margin-top: 22px;
+}
+.dk-field-date {
+  max-width: 240px;
+}
+.dk-field input,
+.dk-field textarea,
+.dk-lock input {
+  font-family: var(--mono);
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1.3px solid var(--rule-strong);
+  border-radius: 0;
+  padding: 10px 12px;
+  min-height: 44px;
+}
+.dk-field textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+.dk-d-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 22px;
+}
+.dk-save {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--cobalt);
+  color: var(--paper) !important;
+  font-weight: 700 !important;
+}
+.dk-save:hover {
+  background: var(--cobalt-deep);
+}
+.dk-save:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.dk-saved {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--cobalt);
+}
+
+/* ---------- Locked ---------- */
+.dk-locked {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.dk-lock {
+  width: min(400px, 100%);
+  display: flex;
+  flex-direction: column;
+  background: var(--sheet);
+  border-top: 3px solid var(--cobalt);
+  padding: 32px 28px;
+}
+.dk-lock h1 {
+  margin: 14px 0 6px;
+  font-family: var(--display);
+  font-stretch: 118%;
+  font-weight: 800;
+  font-size: 30px;
+}
+.dk-lock p {
+  margin: 0 0 20px;
+}
+.dk-lock label {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.dk-pass-wrap {
+  position: relative;
+  margin-bottom: 16px;
+}
+.dk-pass-wrap input {
+  width: 100%;
+  padding-right: 52px;
+}
+.dk-eye {
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+}
+.dk-eye svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dk-pass-err {
+  margin: -6px 0 14px !important;
+  font-size: 14px;
+  color: var(--signal-text);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .dk-hero {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .dk-quiet {
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+  }
+  .dk-ticket {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .dk-t-time {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    gap: 14px;
+  }
+  .dk-t-side {
+    align-items: flex-end;
+    text-align: right;
+  }
+}
+@media (max-width: 560px) {
+  .dk-hero {
+    grid-template-columns: 1fr;
+  }
+  .dk-big {
+    font-size: 104px;
+  }
+  .dk-ticket {
+    grid-template-columns: 1fr;
+  }
+  .dk-t-side {
+    align-items: flex-start;
+    text-align: left;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+  .dk-vehicle {
+    grid-template-columns: 1fr 1fr;
+  }
+  .dk-facts {
+    grid-template-columns: 1fr;
+  }
+  .dk-steps-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .dk-d-head,
+  .dk-d-body {
+    padding-inline: 18px;
+  }
+  .dk-top-right {
+    gap: 12px;
+  }
+}

@@ -1,0 +1,64 @@
+/* ==========================================================================
+   Larkspur Auto Care · theme
+   EDIT: rebrand here. Every color and font used by the site and the
+   dashboard comes from these variables.
+   Fonts: Archivo (SIL OFL 1.1) and Courier Prime (SIL OFL 1.1), self-hosted
+   from /public/fonts. Licenses sit next to the files.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Archivo Var";
+  src: url(/fonts/archivo-latin-standard-normal.woff2) format("woff2-variations");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Courier Prime";
+  src: url(/fonts/courier-prime-latin-400-normal.woff2) format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Courier Prime";
+  src: url(/fonts/courier-prime-latin-700-normal.woff2) format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+.lk-theme {
+  /* Palette */
+  --cobalt: #2547a8; /* main brand ink: headings, form rules, buttons */
+  --cobalt-deep: #1b3680; /* hover and pressed */
+  --cobalt-wash: #e3e6ee; /* faint cobalt tint on warm paper */
+  --paper: #f5f3ee; /* warm white page */
+  --paper-2: #ebe7de; /* carbon sheet underneath, panels */
+  --sheet: #fbfaf7; /* the top sheet of the repair order */
+  --ink: #151515; /* tire black: body text */
+  --oil: #8a8c8e; /* oil gray: rules and quiet labels (decorative only) */
+  --oil-text: #5d5f61; /* oil gray darkened for readable small text (AA) */
+  --oil-light: #b9bbbc; /* light gray for small text on tire black */
+  --on-dark-muted: rgba(245, 243, 238, 0.82);
+  --on-dark-rule: rgba(245, 243, 238, 0.18);
+  --on-dark-carbon: rgba(245, 243, 238, 0.22);
+  --scrim: rgba(21, 21, 21, 0.38); /* behind the dashboard drawer */
+  --signal: #e8622c; /* signal orange: tiny accents only */
+  --signal-text: #b8431a; /* orange dark enough for small text */
+  --rule: rgba(21, 21, 21, 0.16);
+  --rule-strong: rgba(21, 21, 21, 0.55);
+  --carbon: rgba(37, 71, 168, 0.28); /* the offset copy behind headings */
+
+  /* Type */
+  --display: "Archivo Var", "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --text: "Archivo Var", "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Courier Prime", "Courier New", Courier, monospace;
+  --display-stretch: 125%; /* Archivo expanded width */
+  --display-weight: 820;
+
+  /* Layout */
+  --gutter: max(5vw, calc((100vw - 1360px) / 2));
+  --focus: 3px solid var(--cobalt);
+}

@@ -1,0 +1,669 @@
+/* Ondine front desk dashboard. Colors and fonts come from src/site/theme.css. */
+
+.dash-ondine {
+  min-height: 100vh;
+  background: var(--milk);
+  color: var(--spruce);
+  font-family: var(--font-text);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.dash-ondine *,
+.dash-ondine *::before,
+.dash-ondine *::after {
+  box-sizing: border-box;
+}
+.dash-ondine h1,
+.dash-ondine h2,
+.dash-ondine p,
+.dash-ondine dl,
+.dash-ondine dd,
+.dash-ondine ul,
+.dash-ondine blockquote,
+.dash-ondine fieldset {
+  margin: 0;
+  padding: 0;
+}
+.dash-ondine ul {
+  list-style: none;
+}
+.dash-ondine fieldset {
+  border: 0;
+}
+.dash-ondine button,
+.dash-ondine input,
+.dash-ondine textarea {
+  font: inherit;
+  color: inherit;
+}
+.dash-ondine button {
+  cursor: pointer;
+}
+.dash-ondine :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Header */
+.dash-ondine .dh {
+  border-bottom: 1px solid var(--line);
+  background: var(--milk);
+}
+.dash-ondine .dh-in,
+.dash-ondine .dm {
+  width: min(100% - 2.5rem, 1120px);
+  margin-inline: auto;
+}
+.dash-ondine .dh-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 64px;
+}
+.dash-ondine .dh-mark {
+  font-family: var(--font-display);
+  font-weight: 850;
+  font-size: 1.35rem;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+  color: var(--spruce);
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+.dash-ondine .dh-mark span {
+  font-family: var(--font-text);
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--spruce-soft);
+}
+.dash-ondine .dh-demo {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.85rem;
+}
+.dash-ondine .demo-tag {
+  border: 1px dashed var(--line-strong);
+  border-radius: 3px;
+  padding: 0.15rem 0.5rem;
+  color: var(--spruce-soft);
+}
+.dash-ondine .link-btn {
+  background: none;
+  border: 0;
+  padding: 0.3rem 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--spruce);
+}
+
+.dash-ondine .dm {
+  padding: clamp(2rem, 1rem + 3vw, 3.5rem) 0 5rem;
+}
+.dash-ondine .dm-error {
+  background: var(--sand);
+  border-left: 3px solid var(--coral);
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Big number */
+.dash-ondine .big {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.5rem clamp(1.5rem, 1rem + 2vw, 3rem);
+  align-items: center;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--line);
+}
+.dash-ondine .big-num {
+  position: relative;
+  padding-bottom: 0.6rem;
+}
+.dash-ondine .big-n {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 850;
+  font-size: clamp(5rem, 3rem + 7vw, 8.5rem);
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.dash-ondine .big-arc {
+  position: absolute;
+  left: -4%;
+  bottom: -0.2rem;
+  width: 108%;
+  height: 18px;
+  overflow: visible;
+}
+.dash-ondine .big-arc path,
+.dash-ondine .lock-arc path {
+  fill: none;
+  stroke: var(--coral);
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.dash-ondine .big-copy h1 {
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.1rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.5rem;
+}
+.dash-ondine .big-copy p {
+  color: var(--spruce-soft);
+  max-width: 52ch;
+}
+.dash-ondine .quiet-row {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.5rem;
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--spruce-soft);
+}
+.dash-ondine .quiet-row div {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+.dash-ondine .quiet-row dd {
+  font-weight: 700;
+  color: var(--spruce);
+}
+.dash-ondine .quiet-row dd.is-hot {
+  color: var(--coral-ink);
+}
+
+/* List */
+.dash-ondine .lst {
+  padding-top: 2.5rem;
+}
+.dash-ondine .lst-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1rem;
+}
+.dash-ondine .lst-head h2 {
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+.dash-ondine .lst-head p {
+  font-size: 0.9rem;
+  color: var(--spruce-soft);
+}
+.dash-ondine .tabs {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  margin-bottom: 0.5rem;
+  scrollbar-width: thin;
+}
+.dash-ondine .tab {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.dash-ondine .tab:hover {
+  background: var(--sage);
+}
+.dash-ondine .tab[aria-selected="true"] {
+  background: var(--spruce);
+  border-color: var(--spruce);
+  color: var(--milk);
+}
+.dash-ondine .tab-n {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+  font-weight: 500;
+}
+.dash-ondine .empty {
+  padding: 3rem 0;
+  color: var(--spruce-soft);
+  border-top: 1px solid var(--line);
+}
+
+.dash-ondine .rows {
+  border-top: 1px solid var(--line);
+}
+.dash-ondine .rows li {
+  border-bottom: 1px solid var(--line);
+}
+.dash-ondine .row {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr) 11rem 13rem;
+  gap: 1rem 1.5rem;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  padding: 1.05rem 0.75rem;
+  background: none;
+  border: 0;
+  transition: background-color 0.15s;
+}
+.dash-ondine .row:hover {
+  background: color-mix(in srgb, var(--sage) 55%, var(--milk));
+}
+.dash-ondine .row small {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--spruce-soft);
+}
+.dash-ondine .row-wait strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.dash-ondine .row-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.7rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.dash-ondine .row-what {
+  display: block;
+  color: var(--spruce-soft);
+  font-size: 0.92rem;
+}
+.dash-ondine .row-when {
+  font-size: 0.92rem;
+}
+.dash-ondine .row-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+}
+.dash-ondine .flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--coral-ink);
+}
+.dash-ondine .flag::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--coral);
+}
+.dash-ondine .pill {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+}
+.dash-ondine .pill.st-new {
+  background: var(--spruce);
+  border-color: var(--spruce);
+  color: var(--milk);
+}
+.dash-ondine .pill.st-called,
+.dash-ondine .pill.st-voicemail {
+  background: var(--sand);
+  border-color: var(--sand);
+}
+.dash-ondine .pill.st-booked {
+  background: var(--sage);
+  border-color: var(--sage-deep);
+}
+.dash-ondine .pill.st-not_booked {
+  color: var(--spruce-soft);
+}
+
+/* Drawer */
+.dash-ondine .dw-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: flex-end;
+}
+.dash-ondine .dw-scrim {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(30, 59, 54, 0.35);
+  cursor: default;
+}
+.dash-ondine .dw {
+  position: relative;
+  width: min(100%, 520px);
+  height: 100%;
+  overflow-y: auto;
+  background: var(--milk);
+  border-left: 1px solid var(--line);
+  padding: 1.75rem clamp(1.25rem, 1rem + 1.5vw, 2.25rem) 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  animation: dw-in 0.25s ease both;
+}
+.dash-ondine .dw:focus {
+  outline: none;
+}
+@keyframes dw-in {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dash-ondine .dw {
+    animation: none;
+  }
+}
+.dash-ondine .dw-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.dash-ondine .dw-top h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.9rem;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-top: 0.2rem;
+}
+.dash-ondine .dw-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.2rem;
+  margin-top: 0.4rem;
+  font-weight: 700;
+}
+.dash-ondine .dw-contact a {
+  color: var(--spruce);
+  text-underline-offset: 3px;
+}
+.dash-ondine .dw-close {
+  flex: none;
+  min-height: 40px;
+  padding: 0 0.95rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.dash-ondine .dw-facts > div {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+.dash-ondine .dw-facts dt {
+  color: var(--spruce-soft);
+}
+.dash-ondine .dw-msg {
+  background: var(--sand);
+  padding: 1rem 1.1rem;
+  border-radius: 2px 18px 2px 2px;
+  font-size: 0.98rem;
+}
+.dash-ondine .dw-msg span,
+.dash-ondine .dw-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--spruce-soft);
+  margin-bottom: 0.45rem;
+}
+.dash-ondine .dw-script {
+  border-left: 2px solid var(--spruce);
+  padding-left: 1rem;
+}
+.dash-ondine .dw-script p {
+  font-size: 0.98rem;
+}
+.dash-ondine .seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.dash-ondine .seg-btn {
+  min-height: 40px;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.dash-ondine .seg-btn:hover {
+  background: var(--sage);
+}
+.dash-ondine .seg-btn[aria-pressed="true"] {
+  background: var(--spruce);
+  border-color: var(--spruce);
+  color: var(--milk);
+}
+.dash-ondine .dw-book {
+  background: var(--sage);
+  padding: 1.15rem 1.2rem 1.3rem;
+  border-radius: 2px 22px 2px 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.dash-ondine .dw-book .dw-label {
+  margin-bottom: 0;
+  color: var(--spruce);
+}
+.dash-ondine .dw-help {
+  font-size: 0.9rem;
+  color: var(--spruce-soft);
+}
+.dash-ondine .dw-book-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 0.75rem;
+}
+.dash-ondine .dw-book-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.dash-ondine input,
+.dash-ondine textarea {
+  width: 100%;
+  font-size: 16px;
+  background: #fff;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-input);
+  padding: 0.6rem 0.75rem;
+  min-height: 46px;
+}
+.dash-ondine textarea {
+  resize: vertical;
+}
+.dash-ondine .dw-done {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.dash-ondine .dw-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.dash-ondine .dw-field {
+  display: flex;
+  flex-direction: column;
+}
+.dash-ondine .dw-field input {
+  max-width: 14rem;
+}
+.dash-ondine .btn-dark,
+.dash-ondine .btn-line {
+  align-self: flex-start;
+  min-height: 46px;
+  padding: 0 1.3rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: 1.5px solid var(--spruce);
+}
+.dash-ondine .btn-dark {
+  background: var(--spruce);
+  color: var(--milk);
+}
+.dash-ondine .btn-dark:hover {
+  background: #2b4e48;
+}
+.dash-ondine .btn-dark:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.dash-ondine .btn-line {
+  background: transparent;
+}
+.dash-ondine .btn-line:hover {
+  background: var(--sage);
+}
+.dash-ondine .dw-saved {
+  min-height: 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--spruce-soft);
+}
+
+/* Passcode screen */
+.dash-ondine.lock {
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: var(--sage);
+}
+.dash-ondine .lock-card {
+  width: min(100%, 380px);
+  background: var(--milk);
+  padding: 2.25rem 2rem 2rem;
+  border-radius: 2px 36px 2px 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.dash-ondine .lock-arc {
+  width: 90px;
+  height: 14px;
+  overflow: visible;
+  margin-bottom: 0.75rem;
+}
+.dash-ondine .lock-card label {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.dash-ondine .pw {
+  position: relative;
+}
+.dash-ondine .pw input {
+  padding-right: 3rem;
+}
+.dash-ondine .pw-eye {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  color: var(--spruce-soft);
+}
+.dash-ondine .pw-eye svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dash-ondine .lock-err {
+  color: var(--coral-ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.dash-ondine .lock-card .btn-dark {
+  margin-top: 0.5rem;
+  align-self: stretch;
+}
+
+/* Narrow screens */
+@media (max-width: 860px) {
+  .dash-ondine .row {
+    grid-template-columns: 5rem minmax(0, 1fr);
+    padding: 1rem 0.25rem;
+  }
+  .dash-ondine .row-when,
+  .dash-ondine .row-status {
+    grid-column: 2;
+  }
+  .dash-ondine .row-status {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+  }
+  .dash-ondine .row-when small {
+    display: inline;
+    margin-right: 0.4rem;
+  }
+}
+@media (max-width: 560px) {
+  .dash-ondine .big {
+    grid-template-columns: 1fr;
+  }
+  .dash-ondine .dh-mark span {
+    display: none;
+  }
+  .dash-ondine .dw-book-row {
+    grid-template-columns: 1fr;
+  }
+}

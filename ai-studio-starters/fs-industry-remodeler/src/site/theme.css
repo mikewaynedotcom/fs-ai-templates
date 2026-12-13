@@ -1,0 +1,63 @@
+/*
+ * THEME — the one file to edit when rebranding (colors + fonts).
+ * Shared by the public site (.site-hb) and the staff dashboard (.dash-hb).
+ */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url(/fonts/bricolage-grotesque-latin-standard-normal.woff2) format("woff2-variations");
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url(/fonts/newsreader-latin-standard-normal.woff2) format("woff2-variations");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url(/fonts/newsreader-latin-standard-italic.woff2) format("woff2-variations");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Kalam";
+  src: url(/fonts/kalam-latin-400-normal.woff2) format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.site-hb,
+.dash-hb {
+  /* Palette */
+  --plaster: #f2ede4;
+  --plaster-deep: #e9e2d5;
+  --paper: #f8f5ef;
+  --graphite: #23211f;
+  --graphite-soft: #57524b;
+  --terracotta: #b4532a;
+  --terracotta-ink: #96421f; /* terracotta dark enough for small text */
+  --oak: #c9a36b;
+  --hairline: rgba(35, 33, 31, 0.18);
+  --hairline-strong: rgba(35, 33, 31, 0.42);
+  --rule: rgba(35, 33, 31, 0.06); /* the faint 12-column rules */
+  --on-accent: #fff9f2;
+  --ok: #3f6b3a;
+  --focus: #b4532a;
+
+  /* Type */
+  --font-display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --font-text: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-hand: "Kalam", "Comic Sans MS", cursive;
+
+  /* Sheet geometry */
+  --sheet-max: 1320px;
+  --pad: clamp(18px, 4vw, 48px);
+  --gap: clamp(12px, 1.6vw, 24px);
+}

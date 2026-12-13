@@ -1,0 +1,57 @@
+/* EDIT: Ondine Dental Studio theme. Every color and font for the site AND the dashboard
+   lives in this file. Swap the values below to rebrand. Fonts are self-hosted in
+   /public/fonts (SIL Open Font License, see the *-license.txt files there). */
+
+@font-face {
+  font-family: "Epilogue Variable";
+  src: url(/fonts/epilogue-latin-wght-normal.woff2) format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Karla Variable";
+  src: url(/fonts/karla-latin-wght-normal.woff2) format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Karla Variable";
+  src: url(/fonts/karla-latin-wght-italic.woff2) format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Reenie Beanie";
+  src: url(/fonts/reenie-beanie-latin-400-normal.woff2) format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.site-ondine,
+.dash-ondine {
+  /* Palette */
+  --sage: #dce5da; /* soft sage: calm panels */
+  --sage-deep: #c6d3c3; /* sage, one step darker for rules on sage */
+  --milk: #fbfaf7; /* page background */
+  --spruce: #1e3b36; /* text, buttons, dark bands */
+  --spruce-soft: #3f5a55; /* secondary text (AA on milk and sage) */
+  --coral: #e07a5f; /* accent: smile arcs, emergency marks. Lines and dots only */
+  --coral-ink: #a8452c; /* coral dark enough for small text (AA on milk) */
+  --sand: #eadfcf; /* warm panels */
+  --line: rgba(30, 59, 54, 0.16); /* hairline rules */
+  --line-strong: rgba(30, 59, 54, 0.32);
+  --focus: #e07a5f;
+
+  /* Type */
+  --font-display: "Epilogue Variable", "Epilogue", "Helvetica Neue", Arial, sans-serif;
+  --font-text: "Karla Variable", "Karla", "Helvetica Neue", Arial, sans-serif;
+  --font-hand: "Reenie Beanie", "Bradley Hand", "Segoe Print", cursive;
+
+  /* Shape */
+  --crop: 44px; /* soft photo crop radius (used on one or two corners only) */
+  --r-input: 6px;
+}

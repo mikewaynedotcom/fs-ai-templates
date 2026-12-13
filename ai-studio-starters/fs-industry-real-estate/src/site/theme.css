@@ -1,0 +1,44 @@
+/* EDIT: rebrand here. Every color and font used by the site and the dashboard lives in this file. */
+@font-face {
+  font-family: "Gloock";
+  src: url(/fonts/gloock-latin-400-normal.woff2) format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url(/fonts/instrument-sans-latin-wght-normal.woff2) format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url(/fonts/instrument-sans-latin-wght-italic.woff2) format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+.lv-site,
+.lv-dash {
+  /* Palette */
+  --forest: #1f3a2e; /* deep forest: primary, dark bands */
+  --forest-2: #2b4a3c; /* forest, one step lighter for hovers */
+  --ivory: #f6f1e7; /* page */
+  --ivory-2: #fbf8f1; /* paper inside frames */
+  --brass: #b48a3c; /* hairlines and frames only (not small text) */
+  --brass-deep: #73551f; /* brass for small text, passes AA on ivory */
+  --brass-light: #d2b276; /* brass for text on forest, passes AA */
+  --stone: #d9d2c3; /* rules, quiet fills */
+  --stone-2: #ebe5d8; /* softer quiet fill */
+  --ink: #141714; /* text */
+  --ink-soft: #4a4f49; /* secondary text, AA on ivory */
+  --alert: #8c2f1e; /* form errors */
+  --line: rgba(20, 23, 20, 0.16);
+
+  /* Type */
+  --display: "Gloock", "Georgia", "Times New Roman", serif;
+  --text: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+}

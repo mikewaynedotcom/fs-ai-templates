@@ -1,0 +1,52 @@
+/* EDIT: every color and font for the site and the dashboard lives here.
+   Rebrand = change these variables (and src/brand.ts). */
+@font-face {
+  font-family: "Young Serif";
+  src: url(/fonts/young-serif-latin-400-normal.woff2) format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url(/fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Caveat";
+  src: url(/fonts/caveat-latin-500-normal.woff2) format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+.site-halsey,
+.dash-halsey {
+  /* Palette: brownstone facade */
+  --brownstone: #6b3a2a;
+  --brownstone-deep: #552d20;
+  --limestone: #e9e2d3;
+  --limestone-deep: #d9cfbb;
+  --iron: #1c1b19;
+  --ivy: #4f6a3c;
+  --ivy-deep: #3e5430;
+  --warm-white: #faf7f1;
+
+  /* Roles */
+  --paper: var(--warm-white);
+  --ink: var(--iron);
+  --ink-soft: #4a4640;
+  --ink-quiet: #6b655c;
+  --rule: rgba(28, 27, 25, 0.18);
+  --rule-strong: rgba(28, 27, 25, 0.55);
+  --accent: var(--brownstone);
+  --danger: #9b2c1c;
+  --focus: #2f5d8a;
+
+  /* Type */
+  --font-display: "Young Serif", Georgia, "Times New Roman", serif;
+  --font-text: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-hand: "Caveat", "Bradley Hand", cursive;
+}
