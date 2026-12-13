@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-29",
+  "updated": "2026-12-13",
   "categories": {
     "coaching": "Coaching & Experts",
     "creators": "Creators & Knowledge",
@@ -10,7 +10,7 @@
     "health": "Health & Wellness",
     "agencies": "Marketing, Tech & Agencies"
   },
-  "count": 206,
+  "count": 209,
   "templates": [
     {
       "id": "fieldwork-ai",
@@ -4525,6 +4525,75 @@
       "edition": "library",
       "thumbnail": "thumbnails/slow-tide.jpg",
       "html": "templates/slow-tide.html"
+    },
+    {
+      "id": "wildflower-planner-co",
+      "name": "Wildflower Planner Co.",
+      "niche": "Digital Product Shops",
+      "category": "creators",
+      "categoryName": "Creators & Knowledge",
+      "palette": "Blush, Cocoa & Tomato",
+      "colors": {
+        "background": "#FFFAF0",
+        "primary": "#481610",
+        "accent": "#C73016"
+      },
+      "style": "Light",
+      "headlineType": "Serif",
+      "headlineFont": "Fraunces",
+      "colorFamily": "Pink",
+      "hue": 6,
+      "edition": "unslop",
+      "format": "Website",
+      "thumbnail": "thumbnails/wildflower-planner-co.jpg",
+      "html": "templates/wildflower-planner-co.html",
+      "aiStudioStarter": "ai-studio-starters/fs-template-warm-website"
+    },
+    {
+      "id": "tendwell-pitch-deck",
+      "name": "Tendwell Pitch Deck",
+      "niche": "Startup Pitch Decks",
+      "category": "professional",
+      "categoryName": "Professional & Financial",
+      "palette": "Forest, Paper & Ember",
+      "colors": {
+        "background": "#F8F2E6",
+        "primary": "#123D33",
+        "accent": "#E4522B"
+      },
+      "style": "Light",
+      "headlineType": "Serif",
+      "headlineFont": "Fraunces",
+      "colorFamily": "Green",
+      "hue": 160,
+      "edition": "unslop",
+      "format": "Pitch deck",
+      "thumbnail": "thumbnails/tendwell-pitch-deck.jpg",
+      "html": "templates/tendwell-pitch-deck.html",
+      "aiStudioStarter": "ai-studio-starters/fs-template-pitch-deck"
+    },
+    {
+      "id": "bloom-collective-dashboard",
+      "name": "Bloom Collective Dashboard",
+      "niche": "Membership Dashboards",
+      "category": "agencies",
+      "categoryName": "Marketing, Tech & Agencies",
+      "palette": "Cobalt, Mist & Mint",
+      "colors": {
+        "background": "#F5F6F9",
+        "primary": "#161A27",
+        "accent": "#3B5BDB"
+      },
+      "style": "Light",
+      "headlineType": "Sans",
+      "headlineFont": "Inter",
+      "colorFamily": "Blue",
+      "hue": 228,
+      "edition": "unslop",
+      "format": "Dashboard",
+      "thumbnail": "thumbnails/bloom-collective-dashboard.jpg",
+      "html": "templates/bloom-collective-dashboard.html",
+      "aiStudioStarter": "ai-studio-starters/fs-template-dashboard"
     }
   ]
 }

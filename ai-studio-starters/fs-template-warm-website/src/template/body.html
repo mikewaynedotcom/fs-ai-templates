@@ -1,0 +1,169 @@
+<div id="top"></div>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Zm3 2V7a4 4 0 0 1 8 0v3"/></symbol>
+</svg>
+
+<header class="bar">
+  <div class="wrap nav">
+    <button class="toggle" aria-controls="links" aria-expanded="false" aria-label="Open menu"><svg class="icon"><use href="#menu"/></svg></button>
+    <!-- EDIT: brand name -->
+    <a class="logo" href="#top">Wildflower</a>
+    <nav id="links" aria-label="Main">
+      <a href="#shop">Shop</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="pill dark" href="#pricing"><svg class="icon"><use href="#bag"/></svg>Get started</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO: headline, one line of support, one button, one quiet link. -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="copy">
+        <h1>Your week,<br>on one page.</h1>
+        <p>Printable planners and checklists for women with full plates. Print it on Sunday. Walk into Monday with a plan.</p>
+        <div class="actions">
+          <a class="pill" href="#shop">Shop the planners <svg class="icon"><use href="#arrow"/></svg></a>
+          <a class="link" href="#how">See how it works</a>
+        </div>
+      </div>
+
+      <!-- IMAGE SLOT: hero picture. Swap the <svg class="art"> for
+           <img class="art" src="your-photo.webp" alt="Describe the photo"> -->
+      <div class="stage">
+        <svg class="art" viewBox="0 0 760 620" role="img" aria-label="Illustration of a printed weekly planner with a pencil, a cup of coffee and a sticky note">
+          <circle cx="672" cy="532" r="74" fill="#f4aea6"/>
+          <rect x="186" y="90" width="430" height="500" rx="18" fill="#f4aea6" transform="rotate(-5 400 340)"/>
+          <g transform="rotate(-5 400 340) translate(-12 -14)">
+            <rect x="186" y="90" width="430" height="500" rx="18" fill="var(--paper)"/>
+            <g fill="var(--hero)">
+              <circle cx="236" cy="90" r="9"/><circle cx="286" cy="90" r="9"/><circle cx="336" cy="90" r="9"/><circle cx="386" cy="90" r="9"/><circle cx="436" cy="90" r="9"/><circle cx="486" cy="90" r="9"/><circle cx="536" cy="90" r="9"/><circle cx="586" cy="90" r="9"/>
+            </g>
+            <text x="226" y="166" class="svg-title">This week</text>
+            <text x="578" y="162" class="svg-small" text-anchor="end">Dec 14 – 20</text>
+            <g class="svg-small">
+              <text x="226" y="222">Mon</text><text x="226" y="272">Tue</text><text x="226" y="322">Wed</text><text x="226" y="372">Thu</text><text x="226" y="422">Fri</text><text x="226" y="472">Sat</text><text x="226" y="522">Sun</text>
+            </g>
+            <g stroke="var(--line)" stroke-width="2">
+              <path d="M226 192h350M226 242h350M226 292h350M226 342h350M226 392h350M226 442h350M226 492h350M226 542h350"/>
+            </g>
+            <g fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round">
+              <rect x="290" y="206" width="20" height="20" rx="4"/><rect x="290" y="256" width="20" height="20" rx="4"/><rect x="290" y="306" width="20" height="20" rx="4"/><rect x="290" y="356" width="20" height="20" rx="4"/><rect x="290" y="406" width="20" height="20" rx="4"/>
+            </g>
+            <g fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m286 214 9 10 20-24M286 264l9 10 20-24M286 314l9 10 20-24"/>
+            </g>
+            <g class="svg-hand">
+              <text x="326" y="224">Dentist at 9:30</text>
+              <text x="326" y="274">Meal prep, double batch</text>
+              <text x="326" y="324">Pay the water bill</text>
+              <text x="326" y="374">Pick up the dry cleaning</text>
+              <text x="326" y="424">Book club, 7 pm</text>
+              <text x="286" y="474">Farmers market</text>
+              <text x="286" y="524">Rest. Truly.</text>
+            </g>
+          </g>
+          <g transform="rotate(-9 110 220)">
+            <rect x="30" y="150" width="168" height="150" fill="var(--highlight)"/>
+            <text x="48" y="206" class="svg-hand big">Call Aunt</text>
+            <text x="48" y="246" class="svg-hand big">Rose back</text>
+          </g>
+          <g transform="rotate(-38 520 430) translate(-40 -50)">
+            <rect x="420" y="452" width="270" height="30" rx="4" fill="var(--accent)"/>
+            <rect x="420" y="452" width="34" height="30" fill="#e7b9a8"/>
+            <path d="M690 452l46 15-46 15z" fill="#f2d3b5"/>
+            <path d="M722 462l14 5-14 5z" fill="var(--ink)"/>
+          </g>
+          <circle cx="660" cy="520" r="62" fill="var(--paper)"/>
+          <circle cx="660" cy="520" r="40" fill="var(--accent)"/>
+          <circle cx="660" cy="520" r="31" fill="#7a2a1a"/>
+          <path d="M650 508q12-9 18 5" fill="none" stroke="#c8846a" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+
+        <!-- EDIT: offer seal. Delete the whole <a class="seal"> if you have no offer. -->
+        <a class="seal" href="#pricing" aria-label="Free starter page. See pricing.">
+          <svg aria-hidden="true" viewBox="0 0 100 100"><path d="M50 2l7 9 11-5 3 11 12 1-2 12 10 7-7 9 6 10-11 5 1 12-12-1-4 11-10-6-9 8-7-10-11 4-3-12-12-1 3-11-10-7 8-9-5-11 11-4-1-12 12 1 4-11 10 6z"/></svg>
+          <strong>Free</strong><span>starter<br>page</span>
+        </a>
+
+        <!-- EDIT: handwritten callout naming what is in the picture -->
+        <p class="callout" aria-hidden="true">The Sunday<br>Reset kit
+          <svg viewBox="0 0 100 70"><path d="M4 60Q58 72 84 10M66 18l18-10 6 22"/></svg>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS: cards are built from the list in site.js -->
+  <section class="wrap shop" id="shop" aria-label="Planners">
+    <div class="head">
+      <h2>Pick your planner</h2>
+      <div class="controls">
+        <button class="link" id="all" aria-expanded="false" aria-controls="cards">View all</button>
+        <button class="round prev" aria-label="Previous planners"><svg class="icon"><use href="#arrow"/></svg></button>
+        <button class="round next" aria-label="Next planners"><svg class="icon"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="cards" id="cards" tabindex="0" aria-label="Planner list, scroll sideways"></div>
+  </section>
+
+  <!-- HOW IT WORKS: three steps with hand-drawn sketches -->
+  <section class="how" id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol>
+        <li>
+          <svg class="sketch" viewBox="0 0 120 100" aria-hidden="true"><path d="M18 22h84v52H18zM10 82h100l-6 8H16zM60 32v28m-11-11 11 11 11-11M44 66h32"/></svg>
+          <h3>Download it tonight</h3>
+          <p>Your planner arrives by email the moment you check out. Save it once and print it every week.</p>
+        </li>
+        <li>
+          <svg class="sketch" viewBox="0 0 120 100" aria-hidden="true"><path d="M26 40h68v34H26zM36 40V14h48v26M36 62h48v28H36zM44 72h32m-32 9h22M84 50h4"/></svg>
+          <h3>Print on Sunday</h3>
+          <p>Letter or A4, color or black and white. Each page is designed to look good on a home printer.</p>
+        </li>
+        <li>
+          <svg class="sketch" viewBox="0 0 120 100" aria-hidden="true"><path d="M14 26h20v20H14zM14 62h20v20H14zM44 36h40M44 72h30M18 36l5 6 14-16M90 18l14 14-34 34-18 4 4-18z"/></svg>
+          <h3>Check things off</h3>
+          <p>Write the week down once. Then cross it off one line at a time and enjoy the quiet at the end.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PRICING: rows are built from the list in site.js -->
+  <section class="split wrap" id="pricing">
+    <div>
+      <h2>Simple pricing</h2>
+      <p>Buy one planner or the whole shelf. Every download is yours to keep and print as often as you like.</p>
+    </div>
+    <div>
+      <div id="plans"></div>
+      <p class="fine">Sample prices. Set your own in site.js.</p>
+    </div>
+  </section>
+
+  <!-- FAQ: add or remove <details> blocks -->
+  <section class="split wrap" id="faq">
+    <h2>Questions?</h2>
+    <div>
+      <details><summary>What paper size are the planners?</summary><p>Every planner comes in US Letter and A4. Pick the one that matches your printer when you download.</p></details>
+      <details><summary>Can I write on them on my tablet?</summary><p>Yes. The files open in any note app that takes a PDF, so you can write with a stylus instead of printing.</p></details>
+      <details><summary>How many times can I print a page?</summary><p>As often as you like for your own home. Each purchase is for one household.</p></details>
+      <details><summary>What if a download link stops working?</summary><p>Write to us and we will send a fresh link the same day.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="#top">Wildflower</a>
+    <nav aria-label="Footer"><a href="#shop">Shop</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a></nav>
+    <small>© 2026 Wildflower Planner Co. Sample brand for this template.</small>
+  </div>
+</footer>
