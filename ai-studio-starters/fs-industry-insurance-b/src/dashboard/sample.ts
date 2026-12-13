@@ -1,0 +1,210 @@
+// Sample coverage review requests, shown only in demo mode. Invented names and businesses.
+import { hoursAgo, type Lead } from "@/lib/leads";
+
+// follow-up times relative to now: negative hoursAgo = in the future
+const at = (hoursFromNow: number) => hoursAgo(-hoursFromNow);
+
+const row = (
+  id: string,
+  createdHoursAgo: number,
+  name: string,
+  contact: { email?: string; phone?: string },
+  details: {
+    businessType: string;
+    employees: string;
+    currentCoverage: string[];
+    renewalMonth: string;
+    worry: string;
+    bestTime: string;
+  },
+  status: string,
+  follow_up_at: string | null,
+  notes: string | null = null,
+): Lead => ({
+  id,
+  created_at: hoursAgo(createdHoursAgo),
+  kind: "coverage-review",
+  pipeline: "sales",
+  name,
+  email: contact.email ?? null,
+  phone: contact.phone ?? null,
+  message: details.worry || null,
+  details,
+  photos: [],
+  status,
+  follow_up_at,
+  notes,
+  source: "website",
+});
+
+export const SAMPLE: Lead[] = [
+  row(
+    "sample-01",
+    3,
+    "Renata Oduya",
+    { phone: "(718) 555-0118", email: "renata@example.com" },
+    {
+      businessType: "Bakery and café",
+      employees: "6 to 15",
+      currentCoverage: ["General liability", "Property"],
+      renewalMonth: "March",
+      worry:
+        "Our walk-in fridge died last summer and we lost a full day of stock. Not sure if that was covered.",
+      bestTime: "Afternoon, 2 to 5:30",
+    },
+    "new",
+    at(1.5),
+  ),
+  row(
+    "sample-02",
+    5,
+    "Dana Whitcombe",
+    { email: "dana.w@example.com" },
+    {
+      businessType: "Home daycare",
+      employees: "2 to 5",
+      currentCoverage: ["Not sure"],
+      renewalMonth: "I don't know",
+      worry:
+        "The licensing office asked for proof of liability insurance and I don't know what to send them.",
+      bestTime: "Text me first",
+    },
+    "new",
+    at(0.5),
+  ),
+  row(
+    "sample-03",
+    27,
+    "Marisol Pacheco",
+    { phone: "(347) 555-0164" },
+    {
+      businessType: "Flower shop with delivery van",
+      employees: "2 to 5",
+      currentCoverage: ["General liability", "Commercial auto"],
+      renewalMonth: "February",
+      worry: "Our auto premium went up 30% and the carrier never explained why.",
+      bestTime: "Morning, 9 to 12",
+    },
+    "called",
+    at(-1.25),
+    "Left voicemail Tuesday. Try again before noon; the flower market runs early.",
+  ),
+  row(
+    "sample-04",
+    30,
+    "Lena Abernathy",
+    { phone: "(718) 555-0190", email: "lena@example.com" },
+    {
+      businessType: "Bookkeeping practice",
+      employees: "Just me",
+      currentCoverage: ["Professional liability"],
+      renewalMonth: "June",
+      worry: "A client asked if I carry cyber coverage. I don't think I do.",
+      bestTime: "Midday, 12 to 2",
+    },
+    "review_booked",
+    at(4),
+    "Review call booked. Will email the E&O declarations page beforehand.",
+  ),
+  row(
+    "sample-05",
+    50,
+    "Priya Raman",
+    { email: "priya.r@example.com", phone: "(929) 555-0127" },
+    {
+      businessType: "Yoga studio",
+      employees: "6 to 15",
+      currentCoverage: ["General liability", "Property", "Workers' comp"],
+      renewalMonth: "April",
+      worry: "Instructors are 1099. Do they need their own coverage, or does ours apply?",
+      bestTime: "Morning, 9 to 12",
+    },
+    "quoted",
+    at(26),
+    "Sent two options Friday. Follow up after the partners talk it over.",
+  ),
+  row(
+    "sample-06",
+    74,
+    "Joanna Kessler",
+    { phone: "(718) 555-0173" },
+    {
+      businessType: "Catering company",
+      employees: "16 to 50",
+      currentCoverage: ["General liability", "Workers' comp", "Commercial auto"],
+      renewalMonth: "January",
+      worry: "Event venues keep asking us for certificates with them named as additional insured.",
+      bestTime: "Afternoon, 2 to 5:30",
+    },
+    "called",
+    at(2.5),
+    "Spoke briefly. Wants a full review before January renewal. Book a time.",
+  ),
+  row(
+    "sample-07",
+    120,
+    "Hannah Liu",
+    { email: "hannah@example.com" },
+    {
+      businessType: "Clothing boutique",
+      employees: "2 to 5",
+      currentCoverage: ["Property"],
+      renewalMonth: "September",
+      worry: "Water came through the ceiling from upstairs. Whose insurance pays?",
+      bestTime: "Midday, 12 to 2",
+    },
+    "not_now",
+    null,
+    "Happy with the current carrier for now. Call before renewal.",
+  ),
+  row(
+    "sample-08",
+    190,
+    "Grace Mbeki",
+    { phone: "(347) 555-0155", email: "grace.m@example.com" },
+    {
+      businessType: "Home health care agency",
+      employees: "More than 50",
+      currentCoverage: ["General liability", "Professional liability", "Workers' comp", "Cyber"],
+      renewalMonth: "July",
+      worry: "We are growing fast and want to make sure our limits keep up.",
+      bestTime: "Morning, 9 to 12",
+    },
+    "bound",
+    null,
+    "Bound new package. Annual review at renewal.",
+  ),
+  row(
+    "sample-09",
+    1,
+    "Tamsin Rowe",
+    { phone: "(718) 555-0109" },
+    {
+      businessType: "Hair salon",
+      employees: "6 to 15",
+      currentCoverage: ["General liability", "Property"],
+      renewalMonth: "May",
+      worry: "Booth renters. Do they need their own policy?",
+      bestTime: "Morning, 9 to 12",
+    },
+    "new",
+    at(20),
+  ),
+  row(
+    "sample-10",
+    98,
+    "Esther Navarro",
+    { email: "esther.n@example.com" },
+    {
+      businessType: "Graphic design studio",
+      employees: "Just me",
+      currentCoverage: ["Not sure"],
+      renewalMonth: "November",
+      worry: "A client contract says I need $1M in professional liability. I have no idea if I do.",
+      bestTime: "Afternoon, 2 to 5:30",
+    },
+    "quoted",
+    at(-20),
+    "Quote sent. Waiting on the signed contract from the client.",
+  ),
+];

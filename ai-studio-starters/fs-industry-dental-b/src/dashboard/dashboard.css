@@ -1,0 +1,693 @@
+/* Hollis front desk dashboard. Colors and fonts come from src/site/theme.css.
+   Soft and very legible: big numbers, generous rows, every request shaped like a small appointment card. */
+
+.dash-hollis {
+  min-height: 100vh;
+  background: var(--porcelain);
+  color: var(--spruce);
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.dash-hollis *,
+.dash-hollis *::before,
+.dash-hollis *::after {
+  box-sizing: border-box;
+}
+.dash-hollis :where(h1, h2, p, dl, dd, ul, blockquote, fieldset) {
+  margin: 0;
+  padding: 0;
+}
+.dash-hollis ul {
+  list-style: none;
+}
+.dash-hollis fieldset {
+  border: 0;
+  min-width: 0;
+}
+.dash-hollis :where(button, input, textarea) {
+  font: inherit;
+  color: inherit;
+}
+.dash-hollis button {
+  cursor: pointer;
+}
+.dash-hollis :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Header */
+.dash-hollis .dh {
+  border-bottom: 1px solid var(--line);
+}
+.dash-hollis .dh-in,
+.dash-hollis .dm {
+  width: min(100% - 2.5rem, 1200px);
+  margin-inline: auto;
+}
+.dash-hollis .dh-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  min-height: 4.75rem;
+  padding-block: 0.75rem;
+}
+.dash-hollis .dh-mark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: inherit;
+}
+.dash-hollis .dh-name {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+.dash-hollis .dh-sub {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--spruce-soft);
+}
+.dash-hollis .dh-date {
+  color: var(--spruce-soft);
+  font-size: 0.975rem;
+}
+.dash-hollis .dh-demo {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.dash-hollis .demo-tag {
+  background: var(--sand);
+  border-radius: 999px;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 750;
+}
+.dash-hollis .link-btn {
+  background: none;
+  border: 0;
+  padding: 0.3rem 0;
+  font-weight: 700;
+  font-size: 0.925rem;
+  text-decoration: underline;
+  text-decoration-color: var(--sage);
+  text-underline-offset: 0.25em;
+}
+
+.dash-hollis .dm {
+  padding-block: 2.25rem 5rem;
+  display: grid;
+  gap: 2.75rem;
+}
+.dash-hollis .dm-error {
+  background: var(--sand);
+  color: var(--clay);
+  border-radius: var(--r-md);
+  padding: 1rem 1.25rem;
+  font-weight: 700;
+}
+.dash-hollis .sec-h {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  line-height: 1.15;
+}
+
+/* Summary */
+.dash-hollis .big {
+  background: var(--sage-soft);
+  border-radius: var(--r-xl);
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  display: grid;
+  gap: 1.75rem;
+}
+.dash-hollis .big-main {
+  display: grid;
+  gap: 1rem;
+  align-items: center;
+}
+.dash-hollis .big-n {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 12vw, 8.5rem);
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+.dash-hollis .big-copy h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.1;
+}
+.dash-hollis .big-copy p {
+  margin-top: 0.6rem;
+  color: var(--spruce-soft);
+  max-width: 52ch;
+}
+.dash-hollis .quiet-row {
+  display: grid;
+  gap: 0.5rem;
+  border-top: 1px solid var(--sage-line);
+  padding-top: 1.25rem;
+}
+.dash-hollis .quiet-row > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.dash-hollis .quiet-row dt {
+  color: var(--spruce-soft);
+  font-weight: 650;
+}
+.dash-hollis .quiet-row dd {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+.dash-hollis .quiet-row .is-hot dt,
+.dash-hollis .quiet-row .is-hot dd {
+  color: var(--clay);
+}
+@media (min-width: 760px) {
+  .dash-hollis .big-main {
+    grid-template-columns: auto 1fr;
+    gap: 2.25rem;
+  }
+  .dash-hollis .quiet-row {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .dash-hollis .quiet-row > div {
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.15rem;
+  }
+}
+
+/* Status board (the filter tabs) */
+.dash-hollis .tiles {
+  margin-top: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.dash-hollis .tile {
+  text-align: left;
+  display: grid;
+  gap: 0.15rem;
+  align-content: start;
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 1rem 1.1rem 1.1rem;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+.dash-hollis .tile:hover {
+  border-color: var(--sage);
+}
+.dash-hollis .tile-n {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.dash-hollis .tile-label {
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+.dash-hollis .tile-hint {
+  font-size: 0.875rem;
+  color: var(--spruce-soft);
+}
+.dash-hollis .tile-today {
+  background: var(--sand-soft);
+}
+.dash-hollis .tile[aria-selected="true"] {
+  background: var(--spruce);
+  border-color: var(--spruce);
+  color: var(--porcelain);
+}
+.dash-hollis .tile[aria-selected="true"] .tile-hint {
+  color: var(--sage-soft);
+}
+@media (min-width: 640px) {
+  .dash-hollis .tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1080px) {
+  .dash-hollis .tiles {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+
+/* List */
+.dash-hollis .lst-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.dash-hollis .lst-head p {
+  color: var(--spruce-soft);
+}
+.dash-hollis .empty {
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--r-lg);
+  padding: 2rem;
+  color: var(--spruce-soft);
+  font-size: 1.125rem;
+}
+.dash-hollis .rows {
+  display: grid;
+  gap: 0.75rem;
+}
+.dash-hollis .row {
+  width: 100%;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 0;
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  padding: 0;
+  transition: border-color 0.2s ease;
+}
+.dash-hollis .row:hover {
+  border-color: var(--sage);
+}
+.dash-hollis .row > span {
+  padding: 1rem 1.15rem;
+}
+/* the stub: wait time on sand, divided by a dashed tear line */
+.dash-hollis .row-wait {
+  grid-row: span 3;
+  background: var(--sand-soft);
+  border-right: 2px dashed var(--sage);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.dash-hollis .row.is-emergency .row-wait {
+  background: var(--sand);
+}
+.dash-hollis .row-wait small,
+.dash-hollis .row-when small {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--spruce-soft);
+}
+.dash-hollis .row-wait strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.35rem;
+  line-height: 1.15;
+}
+.dash-hollis .row-who {
+  display: grid;
+  gap: 0.15rem;
+  padding-bottom: 0.25rem !important;
+}
+.dash-hollis .row-name {
+  font-weight: 800;
+  font-size: 1.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.dash-hollis .row-what {
+  color: var(--spruce-soft);
+}
+.dash-hollis .row-when {
+  padding-block: 0.25rem !important;
+  font-weight: 650;
+}
+.dash-hollis .row-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  padding-top: 0.25rem !important;
+}
+.dash-hollis .row-status small {
+  color: var(--spruce-soft);
+  font-size: 0.875rem;
+}
+@media (min-width: 900px) {
+  .dash-hollis .row {
+    grid-template-columns: 7.5rem minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .dash-hollis .row-wait {
+    grid-row: auto;
+  }
+  .dash-hollis .row > span {
+    padding: 1.25rem 1.4rem !important;
+    align-self: center;
+  }
+  .dash-hollis .row > .row-wait {
+    align-self: stretch;
+  }
+  .dash-hollis .row-status {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.dash-hollis .flag {
+  display: inline-block;
+  background: var(--clay);
+  color: var(--paper);
+  border-radius: 999px;
+  padding: 0.1rem 0.65rem;
+  font-size: 0.775rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.dash-hollis .pill {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.25rem 0.8rem;
+  font-size: 0.875rem;
+  font-weight: 800;
+  border: 1.5px solid transparent;
+}
+.dash-hollis .st-new {
+  background: var(--sand);
+}
+.dash-hollis .st-called {
+  background: var(--sage-soft);
+  border-color: var(--sage);
+}
+.dash-hollis .st-voicemail {
+  background: var(--paper);
+  border-color: var(--line-strong);
+  border-style: dashed;
+}
+.dash-hollis .st-booked {
+  background: var(--spruce);
+  color: var(--porcelain);
+}
+.dash-hollis .st-not_booked {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--spruce-soft);
+}
+
+/* Drawer */
+.dash-hollis .dw-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: flex-end;
+}
+.dash-hollis .dw-scrim {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(35, 55, 47, 0.34);
+}
+.dash-hollis .dw {
+  position: relative;
+  width: min(100%, 560px);
+  height: 100%;
+  overflow-y: auto;
+  background: var(--porcelain);
+  padding: 1.75rem clamp(1.25rem, 4vw, 2.25rem) 3rem;
+  display: grid;
+  align-content: start;
+  gap: 1.6rem;
+  border-radius: var(--r-xl) 0 0 var(--r-xl);
+  box-shadow: -24px 0 48px -32px rgba(35, 55, 47, 0.5);
+}
+.dash-hollis .dw:focus {
+  outline: none;
+}
+.dash-hollis .dw-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.dash-hollis .dw-top h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 2.2rem;
+  line-height: 1.1;
+  margin-top: 0.35rem;
+}
+.dash-hollis .dw-contact {
+  margin-top: 0.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  font-weight: 750;
+}
+.dash-hollis .dw-contact a {
+  color: inherit;
+  text-decoration-color: var(--sage);
+  text-underline-offset: 0.25em;
+}
+.dash-hollis .dw-close {
+  background: var(--sage-soft);
+  border: 0;
+  border-radius: 999px;
+  padding: 0.55rem 1.1rem;
+  font-weight: 750;
+}
+.dash-hollis .dw-facts {
+  background: var(--sand-soft);
+  border-radius: var(--r-lg);
+  padding: 0.5rem 1.25rem;
+}
+.dash-hollis .dw-facts > div {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid rgba(35, 55, 47, 0.12);
+}
+.dash-hollis .dw-facts > div:first-child {
+  border-top: 0;
+}
+.dash-hollis .dw-facts dt {
+  color: var(--spruce-soft);
+  font-weight: 650;
+}
+.dash-hollis .dw-facts dd {
+  font-weight: 700;
+}
+.dash-hollis .dw-msg {
+  border-left: 3px solid var(--sage);
+  padding: 0.25rem 0 0.25rem 1.1rem;
+  font-size: 1.1rem;
+}
+.dash-hollis .dw-msg span,
+.dash-hollis .dw-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--spruce-soft);
+  margin-bottom: 0.4rem;
+}
+.dash-hollis .dw-script {
+  background: var(--sage-soft);
+  border-radius: var(--r-lg);
+  padding: 1.1rem 1.25rem;
+}
+.dash-hollis .seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.dash-hollis .seg-btn {
+  background: var(--paper);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 0.6rem 1.05rem;
+  font-weight: 700;
+  min-height: 2.9rem;
+}
+.dash-hollis .seg-btn[aria-pressed="true"] {
+  background: var(--spruce);
+  border-color: var(--spruce);
+  color: var(--porcelain);
+}
+.dash-hollis .dw-book {
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 1.25rem;
+  display: grid;
+  gap: 0.75rem;
+}
+.dash-hollis .dw-help {
+  color: var(--spruce-soft);
+  font-size: 0.95rem;
+}
+.dash-hollis .dw-book-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+.dash-hollis .dw-book-row label,
+.dash-hollis .dw-field {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.dash-hollis :is(.dw-book, .dw-notes) :is(input, textarea) {
+  width: 100%;
+  background: var(--porcelain);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-input);
+  padding: 0.7rem 0.9rem;
+  min-height: 3rem;
+  font-weight: 500;
+}
+.dash-hollis :is(.dw-book, .dw-notes) :is(input, textarea):focus {
+  outline: none;
+  border-color: var(--sage-deep);
+  box-shadow: 0 0 0 3px rgba(143, 165, 140, 0.45);
+}
+.dash-hollis .dw-done {
+  font-weight: 700;
+  color: var(--sage-deep);
+}
+.dash-hollis .dw-notes {
+  display: grid;
+  gap: 1rem;
+}
+.dash-hollis .dw-saved {
+  min-height: 1.5em;
+  font-weight: 750;
+  color: var(--sage-deep);
+}
+
+.dash-hollis :is(.btn-dark, .btn-line) {
+  justify-self: start;
+  border-radius: 999px;
+  padding: 0.8rem 1.5rem;
+  font-weight: 800;
+  min-height: 3rem;
+}
+.dash-hollis .btn-dark {
+  background: var(--spruce);
+  color: var(--porcelain);
+  border: 0;
+}
+.dash-hollis .btn-dark:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.dash-hollis .btn-line {
+  background: transparent;
+  border: 1.5px solid var(--spruce);
+}
+
+/* Passcode screen: a small appointment card */
+.dash-hollis.lock {
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+.dash-hollis .lock-card {
+  width: min(100%, 26rem);
+  background: var(--paper);
+  border-radius: var(--r-xl);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 24px 40px -28px rgba(35, 55, 47, 0.4);
+  overflow: hidden;
+}
+.dash-hollis .lock-stub {
+  background: var(--sand);
+  padding: 1.75rem 1.75rem 1.5rem;
+}
+.dash-hollis .lock-tear {
+  border-top: 2px dashed var(--sage);
+}
+.dash-hollis .lock-body {
+  padding: 1.75rem;
+  display: grid;
+  gap: 0.75rem;
+}
+.dash-hollis .lock-body > label {
+  font-weight: 800;
+}
+.dash-hollis .pw {
+  position: relative;
+}
+.dash-hollis .pw input {
+  width: 100%;
+  background: var(--porcelain);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-input);
+  padding: 0.8rem 3.25rem 0.8rem 1rem;
+  min-height: 3.25rem;
+}
+.dash-hollis .pw input:focus {
+  outline: none;
+  border-color: var(--sage-deep);
+  box-shadow: 0 0 0 3px rgba(143, 165, 140, 0.45);
+}
+.dash-hollis .pw-eye {
+  position: absolute;
+  right: 0.4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  display: grid;
+  place-items: center;
+}
+.dash-hollis .pw-eye:hover {
+  background: var(--sage-soft);
+}
+.dash-hollis .pw-eye svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: none;
+  stroke: var(--spruce);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.dash-hollis .lock-err {
+  color: var(--clay);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-hollis *,
+  .dash-hollis *::before,
+  .dash-hollis *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

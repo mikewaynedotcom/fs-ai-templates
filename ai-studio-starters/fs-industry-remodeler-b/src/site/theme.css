@@ -1,0 +1,110 @@
+/*
+ * THEME: the one file to edit when rebranding (colors, fonts, material swatches).
+ * Shared by the public site (.site-mf) and the staff dashboard (.dash-mf).
+ */
+
+@font-face {
+  font-family: "Fraunces";
+  src: url(/fonts/fraunces-latin-full-normal.woff2) format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url(/fonts/fraunces-latin-full-italic.woff2) format("woff2-variations");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Work Sans";
+  src: url(/fonts/work-sans-latin-wght-normal.woff2) format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.site-mf,
+.dash-mf {
+  /* Palette */
+  --limestone: #ece6da; /* page */
+  --limestone-deep: #e2dacb;
+  --paper: #f7f3ec; /* cards pinned to the board */
+  --moss: #2f3b2c; /* text */
+  --moss-soft: #56604f; /* secondary text, 6.3:1 on limestone */
+  --brass: #a77b3b; /* accent fills and rules */
+  --brass-ink: #7a5624; /* brass dark enough for small text */
+  --brass-light: #d6b273; /* brass text on moss */
+  --clay: #c46a4a; /* use sparingly */
+  --clay-ink: #9b4529;
+  --hairline: rgba(47, 59, 44, 0.16);
+  --hairline-strong: rgba(47, 59, 44, 0.38);
+  --on-moss: #f1ebdf;
+  --focus: #a77b3b;
+  --shadow-card: 0 1px 0 rgba(47, 59, 44, 0.07), 0 18px 30px -22px rgba(47, 59, 44, 0.55);
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.18 0 0 0 0 0.23 0 0 0 0 0.17 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* Type */
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-text: "Work Sans", "Helvetica Neue", Arial, sans-serif;
+
+  /* Board geometry */
+  --board-max: 1300px;
+  --pad: clamp(18px, 4.5vw, 56px);
+  --gap: clamp(14px, 1.8vw, 28px);
+}
+
+/* ---------- Material swatches (drawn, no images) ---------- */
+.site-mf .sw,
+.dash-mf .sw {
+  display: block;
+  position: relative;
+  background-color: var(--sw-base, #ddd);
+  background-image: var(--sw-art, none), var(--noise);
+  background-size: auto, 180px 180px;
+}
+/* Clay tile chip: a glazed edge and a little hand-made unevenness */
+.sw-tile {
+  --sw-base: #c46a4a;
+  --sw-art: radial-gradient(120% 90% at 28% 18%, rgba(255, 228, 206, 0.32), transparent 55%),
+    radial-gradient(90% 80% at 82% 92%, rgba(84, 28, 12, 0.3), transparent 62%);
+  box-shadow: inset 0 0 0 1px rgba(84, 28, 12, 0.22), inset 0 -3px 6px rgba(84, 28, 12, 0.18);
+}
+/* White oak plank: fine grain lines */
+.sw-oak {
+  --sw-base: #c59d66;
+  --sw-art: repeating-linear-gradient(91deg, rgba(96, 62, 26, 0.16) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(89deg, rgba(255, 238, 205, 0.16) 0 2px, transparent 2px 15px),
+    repeating-linear-gradient(90.5deg, rgba(96, 62, 26, 0.1) 0 3px, transparent 3px 31px);
+}
+/* Unlacquered brass: brushed */
+.sw-brass {
+  --sw-base: #a77b3b;
+  --sw-art: repeating-linear-gradient(0deg, rgba(255, 246, 222, 0.07) 0 1px, transparent 1px 3px),
+    linear-gradient(112deg, #85602a 0%, #b78b47 30%, #dcbd84 47%, #a77b3b 63%, #7c5824 100%);
+}
+/* Lime plaster: warm, troweled */
+.sw-plaster {
+  --sw-base: #efe8dc;
+  --sw-art: radial-gradient(70% 60% at 30% 35%, rgba(255, 255, 255, 0.5), transparent 70%),
+    radial-gradient(60% 50% at 75% 75%, rgba(176, 160, 132, 0.22), transparent 70%);
+  box-shadow: inset 0 0 0 1px rgba(47, 59, 44, 0.1);
+}
+/* Moss paint chip */
+.sw-moss {
+  --sw-base: #2f3b2c;
+  --sw-art: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.06));
+}
+/* Honed limestone */
+.sw-stone {
+  --sw-base: #d6cdbb;
+  --sw-art: radial-gradient(2px 2px at 20% 30%, rgba(120, 104, 80, 0.35), transparent 70%),
+    radial-gradient(1.5px 1.5px at 70% 60%, rgba(120, 104, 80, 0.3), transparent 70%),
+    radial-gradient(2px 2px at 45% 85%, rgba(120, 104, 80, 0.25), transparent 70%);
+  box-shadow: inset 0 0 0 1px rgba(47, 59, 44, 0.1);
+}
+/* Clay paint (status chip, small doses) */
+.sw-clay {
+  --sw-base: #c46a4a;
+}

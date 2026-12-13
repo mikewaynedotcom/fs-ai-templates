@@ -1,0 +1,78 @@
+/* ==========================================================================
+   Ridge Street Garage · theme
+   EDIT: rebrand here. Every color and font used by the site and the
+   dashboard comes from these variables.
+   Fonts: Big Shoulders Display (SIL OFL 1.1) and Barlow (SIL OFL 1.1),
+   self-hosted from /public/fonts. Licenses sit next to the files.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Big Shoulders Display";
+  src: url(/fonts/big-shoulders-display-latin-wght-normal.woff2) format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url(/fonts/barlow-latin-400-normal.woff2) format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url(/fonts/barlow-latin-400-italic.woff2) format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url(/fonts/barlow-latin-500-normal.woff2) format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url(/fonts/barlow-latin-600-normal.woff2) format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+.rs-theme {
+  /* Palette */
+  --oil: #1f3a5f; /* oil blue: enamel plates, buttons, the board */
+  --oil-deep: #162c49; /* pressed buttons, the painted board */
+  --oil-ink: #2c4a72; /* oil blue a step lighter, for rules on dark */
+  --oil-wash: #e4e3da; /* faint oil tint on cream */
+  --cream: #f5eedc; /* page */
+  --cream-2: #ece3cb; /* panels, the gauge face shadow */
+  --porcelain: #fbf7ec; /* inputs and the gauge face */
+  --signal: #e2602a; /* signal orange: needle, leaders, small accents */
+  --signal-text: #a8431a; /* orange dark enough for small text on cream (AA) */
+  --signal-soft: #f3c4a8;
+  --graphite: #2a2a2a; /* body text */
+  --graphite-2: #55534d; /* quiet text on cream (AA) */
+  --rule: rgba(42, 42, 42, 0.16);
+  --rule-strong: rgba(42, 42, 42, 0.42);
+  --on-oil: #f5eedc;
+  --on-oil-muted: rgba(245, 238, 220, 0.8);
+  --on-oil-rule: rgba(245, 238, 220, 0.22);
+  --scrim: rgba(22, 44, 73, 0.45);
+  --sheen: rgba(255, 255, 255, 0.1); /* the porcelain highlight, kept quiet */
+
+  /* Type */
+  --display: "Big Shoulders Display", "Barlow Condensed", "Arial Narrow", sans-serif;
+  --text: "Barlow", "Helvetica Neue", Arial, sans-serif;
+
+  /* Shape */
+  --plate-radius: 14px;
+  --radius: 10px;
+
+  /* Layout */
+  --gutter: max(5vw, calc((100vw - 1320px) / 2));
+  --focus: 3px solid var(--signal);
+}

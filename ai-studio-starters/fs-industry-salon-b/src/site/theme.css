@@ -1,0 +1,55 @@
+/*
+ * EDIT: rebrand here. Every color and font used by the site and the dashboard
+ * lives in this file. Change the variables below and both pages follow.
+ *
+ * Fonts are self-hosted from /public/fonts (SIL Open Font License 1.1):
+ *   DM Serif Display (display) and Karla (text, variable weight).
+ */
+
+@font-face {
+  font-family: "DM Serif Display";
+  src: url(/fonts/dm-serif-display-latin-400-normal.woff2) format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Serif Display";
+  src: url(/fonts/dm-serif-display-latin-400-italic.woff2) format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Karla";
+  src: url(/fonts/karla-latin-wght-normal.woff2) format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Karla";
+  src: url(/fonts/karla-latin-wght-italic.woff2) format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* Palette */
+  --ss-blush: #f4e3dc; /* page background */
+  --ss-blush-deep: #ead0c6; /* shelves, quiet panels */
+  --ss-cream: #fbf6f0; /* labels and cards */
+  --ss-oxblood: #5c1f24; /* text, rules, buttons */
+  --ss-oxblood-deep: #431518; /* hover on oxblood */
+  --ss-ink-soft: #77474a; /* secondary text (AA on blush and cream) */
+  --ss-saffron: #d99a2b; /* small highlights, seals and fills only, never body text */
+  --ss-saffron-text: #8a5a10; /* saffron-toned text that still passes AA */
+  --ss-line: rgba(92, 31, 36, 0.22); /* ruled lines */
+  --ss-line-soft: rgba(92, 31, 36, 0.12);
+  --ss-alert: #9b1c1c;
+
+  /* Type */
+  --ss-display: "DM Serif Display", "Didot", Georgia, "Times New Roman", serif;
+  --ss-text: "Karla", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+}

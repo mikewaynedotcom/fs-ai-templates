@@ -1,0 +1,65 @@
+/* ==========================================================================
+   Penrose & Hart Accounting · theme
+   EDIT: rebrand here. Every color and font used by the site AND the dashboard
+   comes from these variables. Fonts are self-hosted from /public/fonts (SIL OFL).
+   ========================================================================== */
+
+@font-face {
+  font-family: "Spectral";
+  src: url(/fonts/spectral-latin-300-normal.woff2) format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Spectral";
+  src: url(/fonts/spectral-latin-400-normal.woff2) format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Spectral";
+  src: url(/fonts/spectral-latin-400-italic.woff2) format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Spectral";
+  src: url(/fonts/spectral-latin-500-normal.woff2) format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Franklin";
+  src: url(/fonts/libre-franklin-latin-wght-normal.woff2) format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.ph-theme {
+  /* Palette */
+  --ph-mint: #e8f0ea;        /* page: mint paper */
+  --ph-mint-deep: #d9e6dc;   /* bands, weekend columns */
+  --ph-sheet: #f6faf7;       /* calendar sheets, form cards */
+  --ph-ink: #22262a;         /* charcoal text */
+  --ph-ink-soft: #4b5358;    /* secondary text (AA on mint and sheet) */
+  --ph-ink-quiet: #5e676c;   /* captions (AA on sheet) */
+  --ph-teal: #1f5c57;        /* deep teal: buttons, links, headings accents */
+  --ph-teal-hover: #174a46;
+  --ph-teal-wash: #cfe1da;   /* selected states */
+  --ph-coral: #e0735a;       /* coral: circled dates, marks (graphics only) */
+  --ph-coral-ink: #a9442d;   /* coral used for small text (AA on sheet) */
+  --ph-tape: #fffdf8;        /* receipt tape */
+
+  /* Lines */
+  --ph-rule: rgba(34, 38, 42, 0.14);
+  --ph-rule-strong: rgba(34, 38, 42, 0.62);
+
+  /* Type */
+  --ph-serif: "Spectral", "Iowan Old Style", Georgia, serif;
+  --ph-sans: "Libre Franklin", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
