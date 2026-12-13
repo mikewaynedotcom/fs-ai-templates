@@ -320,3 +320,12 @@ body:has(.nx-site), body:has(.nx-dash) { background: var(--nx-stone); }
   .nx-flow-nav .nx-link { text-align: center; }
   .nx-staff { margin-left: 0; }
 }
+
+/* Phones: 16px fields so iOS does not zoom in on tap */
+@media (max-width: 640px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}

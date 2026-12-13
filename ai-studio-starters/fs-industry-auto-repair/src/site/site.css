@@ -1353,3 +1353,33 @@
 html:has(.lk-site) {
   scroll-padding-top: 90px;
 }
+
+/* Phones: 16px fields so iOS does not zoom in on tap */
+@media (max-width: 640px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Wide screens: headline left, intro and buttons right, photo full width below,
+   so the first screen carries the whole message. */
+@media (min-width: 1101px) {
+  .lk-hero-copy > .lk-display {
+    grid-column: 1 / span 7;
+  }
+  .lk-hero-copy > .lk-hero-sub {
+    grid-column: 8 / -1;
+    grid-row: 1;
+    align-self: end;
+    padding-bottom: 10px;
+  }
+  .lk-hero-photo {
+    grid-column: 1 / -1;
+  }
+  .lk-hero-photo img {
+    aspect-ratio: 21 / 9;
+    object-position: 50% 45%;
+  }
+}

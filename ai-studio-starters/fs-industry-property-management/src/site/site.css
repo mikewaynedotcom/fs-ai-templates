@@ -1277,3 +1277,12 @@ fieldset[aria-invalid="true"] .hr-urgency__opt {
     scroll-behavior: auto !important;
   }
 }
+
+/* Phones: 16px fields so iOS does not zoom in on tap */
+@media (max-width: 640px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
