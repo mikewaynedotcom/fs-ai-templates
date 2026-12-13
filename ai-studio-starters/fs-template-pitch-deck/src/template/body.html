@@ -1,0 +1,131 @@
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- EDIT: your small brand mark -->
+  <symbol id="mark" viewBox="0 0 32 32"><path d="M4 15 16 4l12 11v13H4Z" fill="currentColor"/><path d="M16 25s-6-3.6-6-7.5a3.2 3.2 0 0 1 6-1.6 3.2 3.2 0 0 1 6 1.6c0 3.9-6 7.5-6 7.5Z" fill="var(--paper)"/></symbol>
+  <symbol id="arrow" viewBox="0 0 28 28"><path d="M4 14h19m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="scribble" viewBox="0 0 260 22" preserveAspectRatio="none"><path fill="currentColor" d="M3 14C62 2 186-4 256 9c5 1.6 3 5-2 4.4C186 6 66 9 10 20c-5 .8-12-4-7-6Z"/></symbol>
+  <symbol id="photo" viewBox="0 0 120 90"><path d="M0 90 38 48l22 22 18-16 42 36Z" fill="currentColor" opacity=".55"/><circle cx="86" cy="26" r="11" fill="currentColor" opacity=".55"/></symbol>
+</svg>
+
+<main class="deck" id="deck" aria-label="Pitch deck" aria-roledescription="slide show">
+
+  <!-- 1. COVER -->
+  <section class="slide cover" aria-label="Cover" data-title="Cover">
+    <header><svg class="mark"><use href="#mark"/></svg>Seed round <i></i> 2026</header>
+    <div class="copy">
+      <h1>Tendwell</h1>
+      <p>Trusted helpers for the parents<br> who raised you.</p>
+    </div>
+    <!-- IMAGE SLOT: replace <div class="slot"> with <img class="portrait" src="photo.webp" alt="..."> -->
+    <figure class="portrait slot arch" aria-label="Photo placeholder">
+      <svg><use href="#photo"/></svg>
+      <figcaption>Portrait photo</figcaption>
+    </figure>
+    <p class="note" aria-hidden="true">Your hero<br>photo goes here<svg viewBox="0 0 110 70"><path d="M4 6c10 36 52 46 100 36M84 28q12 7 22 12-9 7-18 18"/></svg></p>
+  </section>
+
+  <!-- 2. PROBLEM -->
+  <section class="slide split dark" aria-label="The problem" data-title="The problem">
+    <header><svg class="mark"><use href="#mark"/></svg>The problem</header>
+    <div class="copy">
+      <h2>Dad needs a hand<br> on Thursday.<br> You have a <span class="marked">9 am.<svg><use href="#scribble"/></svg></span></h2>
+      <p>A neighbor gives you a name. Is she free every week? What does she charge? And who can vouch for her before she walks into your father’s kitchen?</p>
+    </div>
+    <figure class="scene slot" aria-label="Photo placeholder"><svg><use href="#photo"/></svg><figcaption>Half-slide photo</figcaption></figure>
+  </section>
+
+  <!-- 3. HOW IT WORKS -->
+  <section class="slide product" aria-label="How it works" data-title="How it works">
+    <header><svg class="mark"><use href="#mark"/></svg>How it works</header>
+    <div class="copy">
+      <h2>A Thursday<br> with Dad</h2>
+      <ol>
+        <li><strong>Find a helper nearby.</strong> Share his routine and the help he needs. Compare rates and read reviews from other families.</li>
+        <li><strong>Book in a few taps.</strong> Pick a weekly time and pay in the app. Every helper passes a background check before their first visit.</li>
+        <li><strong>Know how it went.</strong> Get a short update with a photo after every visit, wherever you are.</li>
+      </ol>
+    </div>
+    <div class="panel wash">
+      <article class="card" role="img" aria-label="Sample visit update in the app">
+        <div class="card-top"><span class="brand"><svg class="mark"><use href="#mark"/></svg>Tendwell</span><time>2:40 pm</time></div>
+        <div class="card-title"><strong>Thursday visit</strong><span>Done</span></div>
+        <ul>
+          <li>Groceries put away</li>
+          <li>Pills taken at 10:00</li>
+          <li>Walk around the block</li>
+        </ul>
+        <div class="card-photo"><svg><use href="#photo"/></svg></div>
+        <p>“He beat me at cards again.” · Maria, his helper</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4. PROOF: the 00 figures are placeholders. Put in real numbers you can show. -->
+  <section class="slide proof dark" aria-label="Proof" data-title="Proof">
+    <header><svg class="mark"><use href="#mark"/></svg>Early results</header>
+    <div class="copy">
+      <h2>Families come back.</h2>
+      <dl>
+        <div class="lead">
+          <dt>Your headline metric<span>for example, monthly repeat rate</span></dt>
+          <dd>00%<svg aria-hidden="true" viewBox="0 0 540 300" preserveAspectRatio="none"><path d="M390 30C282-12 30 44 16 166c-14 126 266 138 396 87C598 180 544 4 300 18 160 26 78 62 54 104" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg></dd>
+        </div>
+        <div><dt>Visits completed</dt><dd>0,000</dd></div>
+        <div><dt>Average helper rating</dt><dd>0.0<span> / 5</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 5. BUSINESS MODEL -->
+  <section class="slide model" aria-label="How we earn" data-title="How we earn">
+    <header><svg class="mark"><use href="#mark"/></svg>How we earn</header>
+    <div class="copy">
+      <h2>We keep <span class="marked">20%<svg><use href="#scribble"/></svg></span><br> of each visit.</h2>
+      <p>Families pay the helper’s rate plus a service fee. On a $60 visit, Tendwell earns $12.</p>
+      <dl>
+        <div><dt>Tendwell Plus <span>$15 / month</span></dt><dd>Members get the same helper every week and free rescheduling.</dd></div>
+        <div><dt>Add-ons <span>+$8 / visit</span></dt><dd>Families can add a pharmacy run, light cleaning or a doctor’s visit ride.</dd></div>
+      </dl>
+    </div>
+    <div class="panel peach">
+      <div class="receipt">
+        <div class="brand"><svg class="mark"><use href="#mark"/></svg>Tendwell</div>
+        <p>Sample visit</p>
+        <dl>
+          <div><dt>Two-hour visit</dt><dd>$60.00</dd></div>
+          <div><dt>Helper earns</dt><dd>$48.00</dd></div>
+          <div><dt>Tendwell earns</dt><dd>$12.00</dd></div>
+        </dl>
+        <div class="hand">20% of $60</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. THE ASK -->
+  <section class="slide split ask" aria-label="The raise" data-title="The raise">
+    <header><svg class="mark"><use href="#mark"/></svg>Seed round <i></i> 2026</header>
+    <div class="copy">
+      <h2>We’re raising<br> <span class="marked">$2M<svg><use href="#scribble"/></svg></span> to reach<br> 12 cities.</h2>
+      <p>We’ll recruit and vet helpers in each neighborhood, so no family has to choose between work and Dad.</p>
+      <!-- EDIT: your contact details -->
+      <address>
+        <a href="mailto:hello@yourcompany.com">hello@yourcompany.com <svg><use href="#out"/></svg></a>
+        <a href="https://example.com" target="_blank" rel="noopener">yourcompany.com/investors <svg><use href="#out"/></svg></a>
+      </address>
+    </div>
+    <figure class="scene slot" aria-label="Photo placeholder"><svg><use href="#photo"/></svg><figcaption>Half-slide photo</figcaption></figure>
+  </section>
+</main>
+
+<nav class="controls" aria-label="Slide controls">
+  <button type="button" id="prev" aria-label="Previous slide"><svg><use href="#arrow"/></svg></button>
+  <button type="button" id="next" aria-label="Next slide"><svg><use href="#arrow"/></svg></button>
+  <span id="now">01</span>
+  <div id="steps"></div>
+  <span id="total">06</span>
+  <span class="sr" id="said" aria-live="polite"></span>
+</nav>
+<button type="button" id="full" aria-label="Full screen" title="Full screen (F)">
+  <svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<p class="sample">Sample company and figures</p>

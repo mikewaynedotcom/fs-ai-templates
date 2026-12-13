@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- EDIT: deck title -->
+<title>Tendwell · Seed round 2026</title>
+<meta name="claude:search" content="A six-slide pitch deck template in a calm editorial style: deep green and warm paper, a large serif wordmark, handwritten notes and a hand-drawn underline. Slides cover the problem, how it works with a sample app card, proof numbers, the business model with a receipt, and the raise. Works like a presentation with arrow keys, swipe and full screen.">
+<meta name="theme-color" content="#f8f2e6">
+<style>@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&family=DM+Sans:opsz,wght@9..40,100..1000&family=Caveat:wght@400..700&family=IBM+Plex+Mono:wght@500&family=Inter:wght@100..900&display=swap");/* ============================================================
+CALM EDITORIAL PITCH DECK TEMPLATE
+Rebrand here: colors and fonts live in :root.
+============================================================ */
+:root{
+color-scheme:light;
+/* Brand colors */
+--ink:#123d33;      /* text and dark slides */
+--paper:#f8f2e6;    /* light slides */
+--accent:#e4522b;   /* underlines, numbers, buttons */
+--accent-on-dark:#ff7a52;
+--wash:#d4e1c9;     /* sage panel */
+--peach:#f4c6a2;    /* receipt panel */
+/* Fonts */
+--display:Fraunces,Georgia,serif;
+--body:"DM Sans",Arial,sans-serif;
+--hand:Caveat,cursive;
+--mono:"IBM Plex Mono",ui-monospace,monospace;
+/* Scale: every size below is in em of this unit */
+--unit:min(1vw,1.68vh);
+--edge:6vw;
+--top:6.2vh;
+--btn:clamp(40px,3.6em,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%;background:var(--paper);color:var(--ink)}
+body{font:450 var(--unit)/1.4 var(--body);overflow:hidden}
+svg,img{display:block}
+.symbols,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* The deck is a native sideways scroller, one slide per screen */
+.deck{display:flex;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;position:relative;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;padding:0 var(--edge);background:var(--paper)}
+.slide.dark{background:var(--ink);color:var(--paper)}
+header{position:absolute;top:var(--top);left:var(--edge);z-index:2;display:flex;align-items:center;gap:1em;font:500 max(12px,1.05em)/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.mark{width:2.4em;height:2.4em;color:currentColor}
+header i{width:.45em;aspect-ratio:1;border-radius:50%;background:var(--accent)}
+.copy{position:relative;z-index:1}
+h1,h2,.brand{font-family:var(--display);font-weight:630;letter-spacing:-.024em;line-height:1.02;font-variation-settings:"SOFT" 55,"opsz" 80,"WONK" 1}
+h1{font-size:min(10.6vw,18.5vh);font-weight:850;letter-spacing:-.03em;line-height:.96;margin-left:-.045em;font-variation-settings:"SOFT" 92,"opsz" 90,"WONK" 1}
+h2{font-size:5.3em}
+.copy>p{font-size:1.65em;line-height:1.46;letter-spacing:-.015em;max-width:23.5em;margin-top:1.4em}
+.marked{position:relative;white-space:nowrap}
+.marked svg{position:absolute;left:0;bottom:-.03em;width:100%;height:.095em;color:var(--accent)}
+.dark .marked svg{color:var(--accent-on-dark)}
+/* Image slots: replace each <figure class="slot"> with an <img> of the same class */
+.slot{display:grid;place-items:center;align-content:center;gap:1em;color:var(--ink);background:var(--wash)}
+.slot svg{width:22%;max-width:160px}
+.slot figcaption{font:500 max(11px,1em)/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.dark .slot{background:#ffffff14;color:var(--paper)}
+/* 1. Cover */
+.cover .copy{transform:translateY(-.4em)}
+.cover .copy p{font-size:min(2.2vw,3.7vh);line-height:1.3;margin-top:1.3em;font-weight:470;letter-spacing:-.018em}
+.portrait{position:absolute;right:6vw;bottom:0;width:min(36vw,64vh);aspect-ratio:.86;object-fit:cover}
+.arch{border-radius:50% 50% 0 0/38% 38% 0 0}
+.note{position:absolute;right:calc(6vw + min(36vw,64vh) - 3vw);top:17%;transform:rotate(-8deg);color:var(--accent);font:600 min(2.9vw,4.6vh)/1 var(--hand);text-align:right}
+.note svg{width:min(6vw,10vh);margin:.4em 0 0 auto;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;transform:rotate(14deg)}
+/* 2 and 6. Split slides */
+.scene{position:absolute;right:0;top:0;width:47%;height:100%;object-fit:cover}
+.split .copy{width:45vw}
+.ask address{display:flex;flex-wrap:wrap;gap:1.5em;margin-top:2.2em;font:650 1.3em/1.4 var(--body);font-style:normal}
+address a{color:inherit;display:inline-flex;align-items:center;gap:.35em;border-bottom:1.5px solid;text-decoration:none}
+address svg{width:.9em;height:.9em}
+address a:hover{color:var(--accent)}
+/* 3. How it works */
+.product .copy,.model .copy{width:45em}
+ol{list-style:none;counter-reset:n;max-width:40em;margin-top:2.3em}
+ol li{counter-increment:n;position:relative;padding-left:2.4em;font-size:1.5em;line-height:1.38;letter-spacing:-.017em}
+ol li+li{margin-top:1em}
+ol li::before{content:counter(n);position:absolute;left:0;top:-.05em;color:var(--accent);font:650 1.6em/.9 var(--hand)}
+strong{font-weight:750}
+.panel{position:absolute;right:0;top:0;width:42%;height:100%;display:grid;place-items:center}
+.wash{background:var(--wash)}
+.peach{background:var(--peach)}
+.card{width:24em;background:#fffdf7;border-radius:1.6em;padding:1.6em;transform:rotate(3.5deg);box-shadow:0 1.4em 3em #123d3324}
+.card-top,.card-title{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:.3em;font-size:1.5em;font-weight:820;letter-spacing:-.02em}
+.brand .mark{width:1.05em;height:1.05em}
+.card time{font-size:1em;font-weight:600;opacity:.7}
+.card-title{margin:1.3em 0 .7em}
+.card-title strong{font-size:1.5em;letter-spacing:-.04em}
+.card-title span{display:flex;align-items:center;gap:.4em;font-weight:700;color:#2f7a4d}
+.card-title span::before{content:"";width:.6em;height:.6em;border-radius:50%;background:currentColor}
+.card ul{list-style:none;border-block:1px solid #123d3322;padding:.4em 0}
+.card ul li{display:flex;align-items:center;gap:.6em;font-size:1.1em;padding:.4em 0}
+.card ul li::before{content:"";width:1em;height:.55em;border:solid var(--accent);border-width:0 0 .18em .18em;transform:rotate(-45deg) translateY(-.15em)}
+.card-photo{margin-top:1em;height:8em;border-radius:1em;background:var(--wash);display:grid;place-items:center;color:var(--ink)}
+.card-photo svg{width:4.5em}
+.card p{margin-top:.8em;font-size:1.05em;letter-spacing:-.015em}
+/* 4. Proof */
+.proof .copy{width:min(86vw,140vh);margin-inline:auto}
+.proof h2{text-align:center;font-size:5.6em}
+.proof dl{display:grid;grid-template-columns:1.2fr 1fr;margin-top:4em}
+.proof dl>div{display:flex;flex-direction:column-reverse;justify-content:center;padding:1.7em 0 1.7em 6em}
+.proof dl>div:last-child{border-top:1px solid #f8f2e64d}
+.proof dd{font:570 6em/1 var(--display);letter-spacing:-.03em;font-variation-settings:"SOFT" 55,"opsz" 80,"WONK" 1}
+.proof dd span{font-size:.5em}
+.proof dt{font-size:1.65em;letter-spacing:-.02em;margin-top:.25em}
+.proof dt span{display:block;font-size:.72em;opacity:.7}
+.proof .lead{grid-row:span 2;align-items:center;text-align:center;padding:0 4vw 0 0}
+.lead dd{font-size:14em;position:relative}
+.lead svg{position:absolute;left:-14%;top:-22%;width:128%;height:148%;color:var(--accent-on-dark);transform:rotate(-5deg)}
+.lead dt{margin-top:2.2em}
+.hint{text-align:center;font:500 1.1em/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin-top:3em}
+/* 5. Business model */
+.model h2{font-size:4.9em}
+.model .copy>p{margin:1em 0 1.3em}
+.model .copy dl{font-size:1.4em;max-width:27em;letter-spacing:-.02em}
+.model .copy dl div{border-top:1px solid #123d3350;padding:.85em 0}
+.model .copy dt{display:flex;justify-content:space-between;font-weight:750;margin-bottom:.2em}
+.model .copy dt span{font-weight:620}
+.receipt{width:28em;background:#fffdf5;position:relative;padding:2.4em 2.2em;transform:rotate(4deg);box-shadow:.4em 1.4em 3.4em #6d300a26}
+.receipt::before,.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-.6em;height:.7em;background:inherit;mask:linear-gradient(135deg,#000 50%,transparent 51%) 0 0/1.3em 100%,linear-gradient(225deg,#000 50%,transparent 51%) 0 0/1.3em 100%}
+.receipt::before{top:-.6em;bottom:auto;transform:rotate(180deg)}
+.receipt .brand{justify-content:center;font-size:2.3em}
+.receipt p{text-align:center;font:500 1em var(--mono);letter-spacing:.1em;text-transform:uppercase;margin:1.2em 0 2em}
+.receipt dl{font:500 1.22em var(--mono);letter-spacing:-.03em;border-block:1px dashed}
+.receipt dl div{display:flex;justify-content:space-between;margin:1.2em 0}
+.receipt dl div:last-child{padding-top:1em;border-top:1px dashed;font-size:1.08em}
+.hand{font:650 2.3em/1 var(--hand);color:var(--accent);transform:rotate(-7deg);text-align:center;margin:1em 0 .3em}
+/* Presenter controls */
+button{border:0;background:none;color:inherit;cursor:pointer;font:inherit;display:grid;place-items:center;touch-action:manipulation}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid #e8792f;outline-offset:4px}
+.controls{position:fixed;left:var(--edge);bottom:var(--top);z-index:3;display:flex;align-items:center;gap:.85em;color:var(--ink)}
+.controls>button{width:var(--btn);height:var(--btn);border:1.5px solid;border-radius:50%;transition:transform .18s,background .18s}
+.controls svg{width:52%;height:52%}
+#prev svg{transform:rotate(180deg)}
+#next{background:var(--ink);color:var(--paper);border-color:transparent}
+.controls>button:disabled{opacity:.35}
+.controls>span{font:500 max(13px,1em)/1 var(--mono)}
+#now{margin-left:1em}
+#total{opacity:.6}
+#steps{display:flex}
+#steps button{width:1.6em;height:var(--btn)}
+#steps button::before{content:"";width:100%;height:2px;background:currentColor;opacity:.25}
+#steps [aria-current]::before,#steps button:hover::before{height:3px;background:var(--accent);opacity:1}
+#full{position:fixed;right:3vw;top:calc(var(--top) - .3em);z-index:3;width:var(--btn);height:var(--btn);border-radius:50%;color:var(--ink)}
+#full svg{width:46%;height:46%}
+.sample{position:fixed;right:calc(3vw + var(--btn) + 1em);top:calc(var(--top) + .55em);z-index:3;font:500 max(11px,.9em)/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.55}
+body.on-dark .controls,body.on-dark #full,body.on-dark .sample{color:var(--paper)}
+body.on-dark #next{background:var(--paper);color:var(--ink)}
+body.on-split #full,body.on-split .sample{color:var(--ink)}
+@media (hover:hover){
+.controls>button:enabled:hover,body #next:enabled:hover{background:var(--accent);border-color:transparent;color:#fff;transform:translateY(-2px)}
+}
+@media (prefers-reduced-motion:no-preference){
+.slide.active .copy{animation:rise .35s ease-out}
+@keyframes rise{from{opacity:0;translate:0 .6em}}
+}
+/* Wide screens */
+@media screen and (min-aspect-ratio:19/10){:root{--edge:9vw}}
+@media screen and (min-aspect-ratio:23/10){:root{--edge:calc(50vw - 88vh)}}
+/* Tall screens and phones: content stacks, picture below */
+@media screen and (max-aspect-ratio:11/10){
+:root{--unit:min(2.45vw,1.36dvh);--edge:6.5vw;--top:3.4dvh;--btn:clamp(38px,5.2dvh,56px)}
+header{font-size:max(11px,1.2em)}
+.slide:not(.proof){flex-direction:column;align-items:flex-start;padding-top:10dvh;padding-bottom:calc(var(--btn) + 5dvh)}
+.slide .copy{width:100%!important;margin-block:auto}
+.cover .copy{text-align:center;transform:none}
+h1{font-size:min(23vw,14dvh)}
+.cover .copy p{font-size:min(5.2vw,3.1dvh);margin:1em auto 0}
+.portrait{position:relative;right:auto;bottom:auto;align-self:center;width:min(78vw,40dvh);flex:none;margin-bottom:-3dvh}
+.note{display:none}
+h2,.proof h2,.model h2{font-size:min(10vw,5.8dvh)}
+.copy>p{font-size:1.75em;max-width:none;line-height:1.36;margin-top:1em}
+.scene{position:relative;flex:none;width:100vw;height:34dvh;margin-inline:calc(-1 * var(--edge))}
+.panel{position:relative;flex:none;width:100vw;height:30dvh;margin-inline:calc(-1 * var(--edge));overflow:hidden}
+ol{margin-top:1.6em}
+ol li{font-size:1.6em;padding-left:1.8em}
+.card{transform:none;width:min(84vw,46dvh);display:grid;grid-template-columns:1fr 1fr;gap:.5em 1.2em;padding:1.2em 1.4em}
+.card-top,.card-photo{display:none}
+.card-title{margin:0;grid-column:1/-1}
+.card ul{grid-column:1/-1;border-bottom:0}
+.card p{grid-column:1/-1;margin:0}
+.model .copy dl{font-size:1.55em;max-width:none}
+.receipt{transform:rotate(2deg);padding:1.3em 1.8em;width:min(80vw,44dvh)}
+.receipt .brand,.hand{display:none}
+.receipt p{margin:0 0 .8em}
+.proof .copy{width:100%}
+.proof dl{grid-template-columns:1fr 1fr;margin-top:6dvh}
+.proof .lead{grid-column:span 2;grid-row:auto;padding:0 0 5dvh}
+.proof dl>div{padding:0;text-align:center}
+.proof dl>div:last-child{border-top:0;border-left:1px solid #f8f2e64d}
+.lead dd{font-size:min(24vw,14dvh)}
+.proof dd{font-size:4.6em}
+.sample{display:none}
+.controls{right:var(--edge);bottom:calc(2.4dvh + env(safe-area-inset-bottom));justify-content:center;gap:1em}
+#now{margin-left:0}
+#prev{margin-right:auto}
+#next{order:2;margin-left:auto}
+#steps button{width:2em}
+}
+/* Print: one slide per page */
+@page{size:15in 8.4375in;margin:0}
+@media print{
+html,body,.deck{height:auto;overflow:visible;display:block;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.slide{height:100vh;break-after:page}
+.controls,#full,.sample{display:none}
+}
+</style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<!-- EDIT: your small brand mark -->
+<symbol id="mark" viewBox="0 0 32 32"><path d="M4 15 16 4l12 11v13H4Z" fill="currentColor"/><path d="M16 25s-6-3.6-6-7.5a3.2 3.2 0 0 1 6-1.6 3.2 3.2 0 0 1 6 1.6c0 3.9-6 7.5-6 7.5Z" fill="var(--paper)"/></symbol>
+<symbol id="arrow" viewBox="0 0 28 28"><path d="M4 14h19m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="scribble" viewBox="0 0 260 22" preserveAspectRatio="none"><path fill="currentColor" d="M3 14C62 2 186-4 256 9c5 1.6 3 5-2 4.4C186 6 66 9 10 20c-5 .8-12-4-7-6Z"/></symbol>
+<symbol id="photo" viewBox="0 0 120 90"><path d="M0 90 38 48l22 22 18-16 42 36Z" fill="currentColor" opacity=".55"/><circle cx="86" cy="26" r="11" fill="currentColor" opacity=".55"/></symbol>
+</svg>
+<main class="deck" id="deck" aria-label="Pitch deck" aria-roledescription="slide show">
+<!-- 1. COVER -->
+<section class="slide cover" aria-label="Cover" data-title="Cover">
+<header><svg class="mark"><use href="#mark"/></svg>Seed round <i></i> 2026</header>
+<div class="copy">
+<h1>Tendwell</h1>
+<p>Trusted helpers for the parents<br> who raised you.</p>
+</div>
+<!-- IMAGE SLOT: replace <div class="slot"> with <img class="portrait" src="photo.webp" alt="..."> -->
+<figure class="portrait slot arch" aria-label="Photo placeholder">
+<svg><use href="#photo"/></svg>
+<figcaption>Portrait photo</figcaption>
+</figure>
+<p class="note" aria-hidden="true">Your hero<br>photo goes here<svg viewBox="0 0 110 70"><path d="M4 6c10 36 52 46 100 36M84 28q12 7 22 12-9 7-18 18"/></svg></p>
+</section>
+<!-- 2. PROBLEM -->
+<section class="slide split dark" aria-label="The problem" data-title="The problem">
+<header><svg class="mark"><use href="#mark"/></svg>The problem</header>
+<div class="copy">
+<h2>Dad needs a hand<br> on Thursday.<br> You have a <span class="marked">9 am.<svg><use href="#scribble"/></svg></span></h2>
+<p>A neighbor gives you a name. Is she free every week? What does she charge? And who can vouch for her before she walks into your father’s kitchen?</p>
+</div>
+<figure class="scene slot" aria-label="Photo placeholder"><svg><use href="#photo"/></svg><figcaption>Half-slide photo</figcaption></figure>
+</section>
+<!-- 3. HOW IT WORKS -->
+<section class="slide product" aria-label="How it works" data-title="How it works">
+<header><svg class="mark"><use href="#mark"/></svg>How it works</header>
+<div class="copy">
+<h2>A Thursday<br> with Dad</h2>
+<ol>
+<li><strong>Find a helper nearby.</strong> Share his routine and the help he needs. Compare rates and read reviews from other families.</li>
+<li><strong>Book in a few taps.</strong> Pick a weekly time and pay in the app. Every helper passes a background check before their first visit.</li>
+<li><strong>Know how it went.</strong> Get a short update with a photo after every visit, wherever you are.</li>
+</ol>
+</div>
+<div class="panel wash">
+<article class="card" role="img" aria-label="Sample visit update in the app">
+<div class="card-top"><span class="brand"><svg class="mark"><use href="#mark"/></svg>Tendwell</span><time>2:40 pm</time></div>
+<div class="card-title"><strong>Thursday visit</strong><span>Done</span></div>
+<ul>
+<li>Groceries put away</li>
+<li>Pills taken at 10:00</li>
+<li>Walk around the block</li>
+</ul>
+<div class="card-photo"><svg><use href="#photo"/></svg></div>
+<p>“He beat me at cards again.” · Maria, his helper</p>
+</article>
+</div>
+</section>
+<!-- 4. PROOF: the 00 figures are placeholders. Put in real numbers you can show. -->
+<section class="slide proof dark" aria-label="Proof" data-title="Proof">
+<header><svg class="mark"><use href="#mark"/></svg>Early results</header>
+<div class="copy">
+<h2>Families come back.</h2>
+<dl>
+<div class="lead">
+<dt>Your headline metric<span>for example, monthly repeat rate</span></dt>
+<dd>00%<svg aria-hidden="true" viewBox="0 0 540 300" preserveAspectRatio="none"><path d="M390 30C282-12 30 44 16 166c-14 126 266 138 396 87C598 180 544 4 300 18 160 26 78 62 54 104" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg></dd>
+</div>
+<div><dt>Visits completed</dt><dd>0,000</dd></div>
+<div><dt>Average helper rating</dt><dd>0.0<span> / 5</span></dd></div>
+</dl>
+</div>
+</section>
+<!-- 5. BUSINESS MODEL -->
+<section class="slide model" aria-label="How we earn" data-title="How we earn">
+<header><svg class="mark"><use href="#mark"/></svg>How we earn</header>
+<div class="copy">
+<h2>We keep <span class="marked">20%<svg><use href="#scribble"/></svg></span><br> of each visit.</h2>
+<p>Families pay the helper’s rate plus a service fee. On a $60 visit, Tendwell earns $12.</p>
+<dl>
+<div><dt>Tendwell Plus <span>$15 / month</span></dt><dd>Members get the same helper every week and free rescheduling.</dd></div>
+<div><dt>Add-ons <span>+$8 / visit</span></dt><dd>Families can add a pharmacy run, light cleaning or a doctor’s visit ride.</dd></div>
+</dl>
+</div>
+<div class="panel peach">
+<div class="receipt">
+<div class="brand"><svg class="mark"><use href="#mark"/></svg>Tendwell</div>
+<p>Sample visit</p>
+<dl>
+<div><dt>Two-hour visit</dt><dd>$60.00</dd></div>
+<div><dt>Helper earns</dt><dd>$48.00</dd></div>
+<div><dt>Tendwell earns</dt><dd>$12.00</dd></div>
+</dl>
+<div class="hand">20% of $60</div>
+</div>
+</div>
+</section>
+<!-- 6. THE ASK -->
+<section class="slide split ask" aria-label="The raise" data-title="The raise">
+<header><svg class="mark"><use href="#mark"/></svg>Seed round <i></i> 2026</header>
+<div class="copy">
+<h2>We’re raising<br> <span class="marked">$2M<svg><use href="#scribble"/></svg></span> to reach<br> 12 cities.</h2>
+<p>We’ll recruit and vet helpers in each neighborhood, so no family has to choose between work and Dad.</p>
+<!-- EDIT: your contact details -->
+<address>
+<a href="mailto:hello@yourcompany.com">hello@yourcompany.com <svg><use href="#out"/></svg></a>
+<a href="https://example.com" target="_blank" rel="noopener">yourcompany.com/investors <svg><use href="#out"/></svg></a>
+</address>
+</div>
+<figure class="scene slot" aria-label="Photo placeholder"><svg><use href="#photo"/></svg><figcaption>Half-slide photo</figcaption></figure>
+</section>
+</main>
+<nav class="controls" aria-label="Slide controls">
+<button type="button" id="prev" aria-label="Previous slide"><svg><use href="#arrow"/></svg></button>
+<button type="button" id="next" aria-label="Next slide"><svg><use href="#arrow"/></svg></button>
+<span id="now">01</span>
+<div id="steps"></div>
+<span id="total">06</span>
+<span class="sr" id="said" aria-live="polite"></span>
+</nav>
+<button type="button" id="full" aria-label="Full screen" title="Full screen (F)">
+<svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<p class="sample">Sample company and figures</p>
+<script>function initDeck(signal) {
+const on = (t, e, f, o = {}) => t.addEventListener(e, f, { ...o, signal });
+/* Presenter controls. Slides are the <section class="slide"> blocks in index.html,
+so adding or removing a slide needs no change here. */
+const deck = document.getElementById('deck');
+const slides = [...deck.querySelectorAll('.slide')];
+const prev = document.getElementById('prev');
+const next = document.getElementById('next');
+const full = document.getElementById('full');
+const steps = document.getElementById('steps');
+const pad = n => String(n).padStart(2, '0');
+let index = 0;
+const marks = slides.map((s, i) => {
+const b = document.createElement('button');
+b.type = 'button';
+b.title = (i + 1) + '. ' + s.dataset.title;
+b.setAttribute('aria-label', 'Go to slide ' + b.title);
+b.onclick = () => go(i);
+steps.append(b);
+return b;
+});
+document.getElementById('total').textContent = pad(slides.length);
+function show(i) {
+index = i;
+slides.forEach((s, n) => s.classList.toggle('active', n === i));
+marks.forEach((m, n) => n === i ? m.setAttribute('aria-current', 'step') : m.removeAttribute('aria-current'));
+prev.disabled = i === 0;
+next.disabled = i === slides.length - 1;
+document.getElementById('now').textContent = pad(i + 1);
+document.getElementById('said').textContent = 'Slide ' + (i + 1) + ' of ' + slides.length + '. ' + slides[i].dataset.title;
+document.body.classList.toggle('on-dark', slides[i].classList.contains('dark'));
+document.body.classList.toggle('on-split', slides[i].classList.contains('split') && !slides[i].classList.contains('dark'));
+}
+function go(i) {
+i = Math.max(0, Math.min(i, slides.length - 1));
+deck.scrollTo({ left: i * deck.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+show(i);
+}
+/* Keep the counter right when someone swipes or scrolls */
+let t;
+on(deck, 'scroll', () => {
+clearTimeout(t);
+t = setTimeout(() => {
+const i = Math.round(deck.scrollLeft / deck.clientWidth);
+if (i !== index) show(i);
+}, 60);
+}, { passive: true });
+const ro = new ResizeObserver(() => { deck.scrollLeft = index * deck.clientWidth; });
+ro.observe(deck);
+prev.onclick = () => go(index - 1);
+next.onclick = () => go(index + 1);
+on(document, 'keydown', e => {
+if (e.metaKey || e.ctrlKey || e.altKey) return;
+switch (e.key) {
+case 'ArrowRight': case 'PageDown': go(index + 1); break;
+case 'ArrowLeft': case 'PageUp': go(index - 1); break;
+case ' ': if (e.target.closest('a,button')) return; go(index + (e.shiftKey ? -1 : 1)); break;
+case 'Home': go(0); break;
+case 'End': go(slides.length - 1); break;
+case 'f': case 'F': if (!full.hidden) full.click(); break;
+default: return;
+}
+e.preventDefault();
+});
+full.hidden = !document.fullscreenEnabled;
+full.onclick = async () => {
+try {
+if (document.fullscreenElement) await document.exitFullscreen();
+else await document.documentElement.requestFullscreen();
+} catch { full.hidden = true; }
+};
+show(0);
+return () => ro.disconnect();
+}
+initDeck();
+</script>
+</body>
+</html>

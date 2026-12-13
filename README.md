@@ -38,7 +38,8 @@ A redesigned version of a template keeps the name and adds `-redesign`.
 ```
 
 `edition` is `original` (the first eleven coaching designs), `library` (the
-generated set) or `redesign` (hand-built replacements).
+generated set), `redesign` (hand-built replacements) or `unslop` (templates
+modeled on the winning "un-slop" builds, see below).
 
 `thumbnail` and `html` are paths inside this repo. `canvasUrl` opens the design
 on its private canvas and only works for the canvas owner.
@@ -56,3 +57,9 @@ Brand names are fictional stand-ins. Older original template files use labeled p
 ## November 29, 2026 Slate additions
 
 Eighteen published model, creator, fitness coach, podcast, author and speaker sites were added. Each catalog thumbnail is an actual homepage capture resized to 800 × 500. Their standalone HTML files are explicitly labeled snapshots and link to the verified public multi-page examples. They are not a source-code export. The existing 188 entries remain unchanged, for 206 unique catalog records.
+
+## December 13, 2026 un-slop additions
+
+Three original templates modeled on the techniques of the winning "un-slop" builds in the public Astra vs Fable vs Neon test repo: a warm editorial website (Wildflower Planner Co.), a calm editorial pitch deck (Tendwell) and a calm dashboard with light and pure-black dark mode (Bloom Collective). No code, copy, images or brand names were copied from that repo; only the general recipe was studied. Brands, prices and figures are samples, and the deck's proof numbers are 00 placeholders.
+
+These records add two optional fields: `format` (Website, Pitch deck or Dashboard) and `aiStudioStarter`, a folder in `ai-studio-starters/` holding a ready-to-push FunnelStreams AI Studio project (TanStack Start, same setup as AI Cleaner). In each starter the page lives in `src/template/`, and its README explains how to rebrand it. Each starter passed typecheck, lint and a production build. The standalone `templates/<id>.html` files load their fonts from Google Fonts; the starters ship the font files themselves.

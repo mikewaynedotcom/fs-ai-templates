@@ -1,0 +1,218 @@
+/* ============================================================
+   CALM EDITORIAL PITCH DECK TEMPLATE
+   Rebrand here: colors and fonts live in :root.
+   ============================================================ */
+@font-face{font-family:Fraunces;src:url(/fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(/fonts/dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+@font-face{font-family:Caveat;src:url(/fonts/caveat.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(/fonts/plex-mono.woff2) format("woff2");font-weight:500;font-display:swap}
+
+:root{
+  color-scheme:light;
+  /* Brand colors */
+  --ink:#123d33;      /* text and dark slides */
+  --paper:#f8f2e6;    /* light slides */
+  --accent:#e4522b;   /* underlines, numbers, buttons */
+  --accent-on-dark:#ff7a52;
+  --wash:#d4e1c9;     /* sage panel */
+  --peach:#f4c6a2;    /* receipt panel */
+  /* Fonts */
+  --display:Fraunces,Georgia,serif;
+  --body:"DM Sans",Arial,sans-serif;
+  --hand:Caveat,cursive;
+  --mono:"Plex Mono",ui-monospace,monospace;
+  /* Scale: every size below is in em of this unit */
+  --unit:min(1vw,1.68vh);
+  --edge:6vw;
+  --top:6.2vh;
+  --btn:clamp(40px,3.6em,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%;background:var(--paper);color:var(--ink)}
+body{font:450 var(--unit)/1.4 var(--body);overflow:hidden}
+svg,img{display:block}
+.symbols,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* The deck is a native sideways scroller, one slide per screen */
+.deck{display:flex;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;position:relative;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;padding:0 var(--edge);background:var(--paper)}
+.slide.dark{background:var(--ink);color:var(--paper)}
+
+header{position:absolute;top:var(--top);left:var(--edge);z-index:2;display:flex;align-items:center;gap:1em;font:500 max(12px,1.05em)/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.mark{width:2.4em;height:2.4em;color:currentColor}
+header i{width:.45em;aspect-ratio:1;border-radius:50%;background:var(--accent)}
+.copy{position:relative;z-index:1}
+
+h1,h2,.brand{font-family:var(--display);font-weight:630;letter-spacing:-.024em;line-height:1.02;font-variation-settings:"SOFT" 55,"opsz" 80,"WONK" 1}
+h1{font-size:min(10.6vw,18.5vh);font-weight:850;letter-spacing:-.03em;line-height:.96;margin-left:-.045em;font-variation-settings:"SOFT" 92,"opsz" 90,"WONK" 1}
+h2{font-size:5.3em}
+.copy>p{font-size:1.65em;line-height:1.46;letter-spacing:-.015em;max-width:23.5em;margin-top:1.4em}
+.marked{position:relative;white-space:nowrap}
+.marked svg{position:absolute;left:0;bottom:-.03em;width:100%;height:.095em;color:var(--accent)}
+.dark .marked svg{color:var(--accent-on-dark)}
+
+/* Image slots: replace each <figure class="slot"> with an <img> of the same class */
+.slot{display:grid;place-items:center;align-content:center;gap:1em;color:var(--ink);background:var(--wash)}
+.slot svg{width:22%;max-width:160px}
+.slot figcaption{font:500 max(11px,1em)/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.dark .slot{background:#ffffff14;color:var(--paper)}
+
+/* 1. Cover */
+.cover .copy{transform:translateY(-.4em)}
+.cover .copy p{font-size:min(2.2vw,3.7vh);line-height:1.3;margin-top:1.3em;font-weight:470;letter-spacing:-.018em}
+.portrait{position:absolute;right:6vw;bottom:0;width:min(36vw,64vh);aspect-ratio:.86;object-fit:cover}
+.arch{border-radius:50% 50% 0 0/38% 38% 0 0}
+.note{position:absolute;right:calc(6vw + min(36vw,64vh) - 3vw);top:17%;transform:rotate(-8deg);color:var(--accent);font:600 min(2.9vw,4.6vh)/1 var(--hand);text-align:right}
+.note svg{width:min(6vw,10vh);margin:.4em 0 0 auto;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;transform:rotate(14deg)}
+
+/* 2 and 6. Split slides */
+.scene{position:absolute;right:0;top:0;width:47%;height:100%;object-fit:cover}
+.split .copy{width:45vw}
+.ask address{display:flex;flex-wrap:wrap;gap:1.5em;margin-top:2.2em;font:650 1.3em/1.4 var(--body);font-style:normal}
+address a{color:inherit;display:inline-flex;align-items:center;gap:.35em;border-bottom:1.5px solid;text-decoration:none}
+address svg{width:.9em;height:.9em}
+address a:hover{color:var(--accent)}
+
+/* 3. How it works */
+.product .copy,.model .copy{width:45em}
+ol{list-style:none;counter-reset:n;max-width:40em;margin-top:2.3em}
+ol li{counter-increment:n;position:relative;padding-left:2.4em;font-size:1.5em;line-height:1.38;letter-spacing:-.017em}
+ol li+li{margin-top:1em}
+ol li::before{content:counter(n);position:absolute;left:0;top:-.05em;color:var(--accent);font:650 1.6em/.9 var(--hand)}
+strong{font-weight:750}
+.panel{position:absolute;right:0;top:0;width:42%;height:100%;display:grid;place-items:center}
+.wash{background:var(--wash)}
+.peach{background:var(--peach)}
+.card{width:24em;background:#fffdf7;border-radius:1.6em;padding:1.6em;transform:rotate(3.5deg);box-shadow:0 1.4em 3em #123d3324}
+.card-top,.card-title{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:.3em;font-size:1.5em;font-weight:820;letter-spacing:-.02em}
+.brand .mark{width:1.05em;height:1.05em}
+.card time{font-size:1em;font-weight:600;opacity:.7}
+.card-title{margin:1.3em 0 .7em}
+.card-title strong{font-size:1.5em;letter-spacing:-.04em}
+.card-title span{display:flex;align-items:center;gap:.4em;font-weight:700;color:#2f7a4d}
+.card-title span::before{content:"";width:.6em;height:.6em;border-radius:50%;background:currentColor}
+.card ul{list-style:none;border-block:1px solid #123d3322;padding:.4em 0}
+.card ul li{display:flex;align-items:center;gap:.6em;font-size:1.1em;padding:.4em 0}
+.card ul li::before{content:"";width:1em;height:.55em;border:solid var(--accent);border-width:0 0 .18em .18em;transform:rotate(-45deg) translateY(-.15em)}
+.card-photo{margin-top:1em;height:8em;border-radius:1em;background:var(--wash);display:grid;place-items:center;color:var(--ink)}
+.card-photo svg{width:4.5em}
+.card p{margin-top:.8em;font-size:1.05em;letter-spacing:-.015em}
+
+/* 4. Proof */
+.proof .copy{width:min(86vw,140vh);margin-inline:auto}
+.proof h2{text-align:center;font-size:5.6em}
+.proof dl{display:grid;grid-template-columns:1.2fr 1fr;margin-top:4em}
+.proof dl>div{display:flex;flex-direction:column-reverse;justify-content:center;padding:1.7em 0 1.7em 6em}
+.proof dl>div:last-child{border-top:1px solid #f8f2e64d}
+.proof dd{font:570 6em/1 var(--display);letter-spacing:-.03em;font-variation-settings:"SOFT" 55,"opsz" 80,"WONK" 1}
+.proof dd span{font-size:.5em}
+.proof dt{font-size:1.65em;letter-spacing:-.02em;margin-top:.25em}
+.proof dt span{display:block;font-size:.72em;opacity:.7}
+.proof .lead{grid-row:span 2;align-items:center;text-align:center;padding:0 4vw 0 0}
+.lead dd{font-size:14em;position:relative}
+.lead svg{position:absolute;left:-14%;top:-22%;width:128%;height:148%;color:var(--accent-on-dark);transform:rotate(-5deg)}
+.lead dt{margin-top:2.2em}
+.hint{text-align:center;font:500 1.1em/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin-top:3em}
+
+/* 5. Business model */
+.model h2{font-size:4.9em}
+.model .copy>p{margin:1em 0 1.3em}
+.model .copy dl{font-size:1.4em;max-width:27em;letter-spacing:-.02em}
+.model .copy dl div{border-top:1px solid #123d3350;padding:.85em 0}
+.model .copy dt{display:flex;justify-content:space-between;font-weight:750;margin-bottom:.2em}
+.model .copy dt span{font-weight:620}
+.receipt{width:28em;background:#fffdf5;position:relative;padding:2.4em 2.2em;transform:rotate(4deg);box-shadow:.4em 1.4em 3.4em #6d300a26}
+.receipt::before,.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-.6em;height:.7em;background:inherit;mask:linear-gradient(135deg,#000 50%,transparent 51%) 0 0/1.3em 100%,linear-gradient(225deg,#000 50%,transparent 51%) 0 0/1.3em 100%}
+.receipt::before{top:-.6em;bottom:auto;transform:rotate(180deg)}
+.receipt .brand{justify-content:center;font-size:2.3em}
+.receipt p{text-align:center;font:500 1em var(--mono);letter-spacing:.1em;text-transform:uppercase;margin:1.2em 0 2em}
+.receipt dl{font:500 1.22em var(--mono);letter-spacing:-.03em;border-block:1px dashed}
+.receipt dl div{display:flex;justify-content:space-between;margin:1.2em 0}
+.receipt dl div:last-child{padding-top:1em;border-top:1px dashed;font-size:1.08em}
+.hand{font:650 2.3em/1 var(--hand);color:var(--accent);transform:rotate(-7deg);text-align:center;margin:1em 0 .3em}
+
+/* Presenter controls */
+button{border:0;background:none;color:inherit;cursor:pointer;font:inherit;display:grid;place-items:center;touch-action:manipulation}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid #e8792f;outline-offset:4px}
+.controls{position:fixed;left:var(--edge);bottom:var(--top);z-index:3;display:flex;align-items:center;gap:.85em;color:var(--ink)}
+.controls>button{width:var(--btn);height:var(--btn);border:1.5px solid;border-radius:50%;transition:transform .18s,background .18s}
+.controls svg{width:52%;height:52%}
+#prev svg{transform:rotate(180deg)}
+#next{background:var(--ink);color:var(--paper);border-color:transparent}
+.controls>button:disabled{opacity:.35}
+.controls>span{font:500 max(13px,1em)/1 var(--mono)}
+#now{margin-left:1em}
+#total{opacity:.6}
+#steps{display:flex}
+#steps button{width:1.6em;height:var(--btn)}
+#steps button::before{content:"";width:100%;height:2px;background:currentColor;opacity:.25}
+#steps [aria-current]::before,#steps button:hover::before{height:3px;background:var(--accent);opacity:1}
+#full{position:fixed;right:3vw;top:calc(var(--top) - .3em);z-index:3;width:var(--btn);height:var(--btn);border-radius:50%;color:var(--ink)}
+#full svg{width:46%;height:46%}
+.sample{position:fixed;right:calc(3vw + var(--btn) + 1em);top:calc(var(--top) + .55em);z-index:3;font:500 max(11px,.9em)/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.55}
+body.on-dark .controls,body.on-dark #full,body.on-dark .sample{color:var(--paper)}
+body.on-dark #next{background:var(--paper);color:var(--ink)}
+body.on-split #full,body.on-split .sample{color:var(--ink)}
+@media (hover:hover){
+  .controls>button:enabled:hover,body #next:enabled:hover{background:var(--accent);border-color:transparent;color:#fff;transform:translateY(-2px)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .slide.active .copy{animation:rise .35s ease-out}
+  @keyframes rise{from{opacity:0;translate:0 .6em}}
+}
+
+/* Wide screens */
+@media screen and (min-aspect-ratio:19/10){:root{--edge:9vw}}
+@media screen and (min-aspect-ratio:23/10){:root{--edge:calc(50vw - 88vh)}}
+
+/* Tall screens and phones: content stacks, picture below */
+@media screen and (max-aspect-ratio:11/10){
+  :root{--unit:min(2.45vw,1.36dvh);--edge:6.5vw;--top:3.4dvh;--btn:clamp(38px,5.2dvh,56px)}
+  header{font-size:max(11px,1.2em)}
+  .slide:not(.proof){flex-direction:column;align-items:flex-start;padding-top:10dvh;padding-bottom:calc(var(--btn) + 5dvh)}
+  .slide .copy{width:100%!important;margin-block:auto}
+  .cover .copy{text-align:center;transform:none}
+  h1{font-size:min(23vw,14dvh)}
+  .cover .copy p{font-size:min(5.2vw,3.1dvh);margin:1em auto 0}
+  .portrait{position:relative;right:auto;bottom:auto;align-self:center;width:min(78vw,40dvh);flex:none;margin-bottom:-3dvh}
+  .note{display:none}
+  h2,.proof h2,.model h2{font-size:min(10vw,5.8dvh)}
+  .copy>p{font-size:1.75em;max-width:none;line-height:1.36;margin-top:1em}
+  .scene{position:relative;flex:none;width:100vw;height:34dvh;margin-inline:calc(-1 * var(--edge))}
+  .panel{position:relative;flex:none;width:100vw;height:30dvh;margin-inline:calc(-1 * var(--edge));overflow:hidden}
+  ol{margin-top:1.6em}
+  ol li{font-size:1.6em;padding-left:1.8em}
+  .card{transform:none;width:min(84vw,46dvh);display:grid;grid-template-columns:1fr 1fr;gap:.5em 1.2em;padding:1.2em 1.4em}
+  .card-top,.card-photo{display:none}
+  .card-title{margin:0;grid-column:1/-1}
+  .card ul{grid-column:1/-1;border-bottom:0}
+  .card p{grid-column:1/-1;margin:0}
+  .model .copy dl{font-size:1.55em;max-width:none}
+  .receipt{transform:rotate(2deg);padding:1.3em 1.8em;width:min(80vw,44dvh)}
+  .receipt .brand,.hand{display:none}
+  .receipt p{margin:0 0 .8em}
+  .proof .copy{width:100%}
+  .proof dl{grid-template-columns:1fr 1fr;margin-top:6dvh}
+  .proof .lead{grid-column:span 2;grid-row:auto;padding:0 0 5dvh}
+  .proof dl>div{padding:0;text-align:center}
+  .proof dl>div:last-child{border-top:0;border-left:1px solid #f8f2e64d}
+  .lead dd{font-size:min(24vw,14dvh)}
+  .proof dd{font-size:4.6em}
+  .sample{display:none}
+  .controls{right:var(--edge);bottom:calc(2.4dvh + env(safe-area-inset-bottom));justify-content:center;gap:1em}
+  #now{margin-left:0}
+  #prev{margin-right:auto}
+  #next{order:2;margin-left:auto}
+  #steps button{width:2em}
+}
+
+/* Print: one slide per page */
+@page{size:15in 8.4375in;margin:0}
+@media print{
+  html,body,.deck{height:auto;overflow:visible;display:block;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .slide{height:100vh;break-after:page}
+  .controls,#full,.sample{display:none}
+}
