@@ -1,0 +1,26 @@
+/*
+ * EDIT: rebrand here. Every color and font used by the site and the dashboard lives in this file.
+ * Fonts are self-hosted from /public/fonts (SIL Open Font License 1.1):
+ *   Syne (display, 700 and 800) and Spectral (text, 400, 400 italic, 600).
+ */
+@font-face { font-family: "Syne"; src: url(/fonts/syne-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Syne"; src: url(/fonts/syne-latin-800-normal.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Spectral"; src: url(/fonts/spectral-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Spectral"; src: url(/fonts/spectral-latin-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Spectral"; src: url(/fonts/spectral-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+  --fd-ink: #0b0b0a;        /* page background */
+  --fd-ink-2: #151513;      /* raised panels */
+  --fd-line: #2c2c28;       /* hairlines */
+  --fd-paper: #ffffff;      /* primary text */
+  --fd-mute: #b5b5ab;       /* secondary text, 9:1 on ink */
+  --fd-lime: #d4f23c;       /* chartreuse accent */
+  --fd-lime-ink: #0b0b0a;   /* text on chartreuse */
+  --fd-danger: #ff8a7a;
+  --fd-display: "Syne", "Arial Black", sans-serif;
+  --fd-text: "Spectral", Georgia, serif;
+  --fd-max: 1320px;
+  --fd-gut: clamp(20px, 4vw, 56px);
+}
+

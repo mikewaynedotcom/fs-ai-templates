@@ -1,0 +1,39 @@
+/*
+ * EDIT: rebrand here. Every color and font used by the site and the dashboard lives in this file.
+ * Fonts are self-hosted from /public/fonts (SIL Open Font License 1.1):
+ *   Bodoni Moda (display, optical size axis) and Manrope (text, variable weight).
+ */
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url(/fonts/bodoni-moda-latin-opsz-normal.woff2) format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url(/fonts/bodoni-moda-latin-opsz-italic.woff2) format("woff2");
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url(/fonts/manrope-latin-wght-normal.woff2) format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --wc-paper: #ffffff; /* page */
+  --wc-paper-2: #f4f4f2; /* quiet panels */
+  --wc-ink: #0a0a0a; /* text, rules, buttons */
+  --wc-ink-2: #4a4a4a; /* secondary text (AA on white) */
+  --wc-red: #e8402a; /* vermilion: highlighter strokes, markers. Not for small text */
+  --wc-red-text: #b8301c; /* vermilion that passes AA as text */
+  --wc-red-wash: rgba(232, 64, 42, 0.28); /* highlighter fill */
+  --wc-line: rgba(10, 10, 10, 0.16);
+  --wc-display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --wc-text: "Manrope", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+}

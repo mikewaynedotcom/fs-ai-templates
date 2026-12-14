@@ -1,0 +1,88 @@
+// Sample inbox rows shown in demo mode only (marked "Sample data" in the dashboard).
+// Obviously invented names. Not testimonials.
+import { hoursAgo, type Lead } from "@/lib/leads";
+
+const row = (
+  id: string,
+  h: number,
+  kind: string,
+  name: string,
+  email: string,
+  message: string | null,
+  details: Record<string, unknown>,
+  status = "new",
+): Lead => ({
+  id,
+  created_at: hoursAgo(h),
+  kind,
+  pipeline: "inbox",
+  name,
+  phone: null,
+  email,
+  message,
+  details,
+  photos: [],
+  status,
+  follow_up_at: null,
+  notes: null,
+});
+
+export const SAMPLE: Lead[] = [
+  row(
+    "s1",
+    2,
+    "guest",
+    "Sample Guest One",
+    "guest1@example.com",
+    "My aunt has run the laundromat on our corner for thirty years. She has stories.",
+    { neighborhood: "Sample Heights" },
+  ),
+  row(
+    "s2",
+    6,
+    "sponsor",
+    "Sample Bakery Owner",
+    "bakery@example.com",
+    "We'd like to sponsor an episode this spring.",
+    { business: "Sample Bakery", interest: "One episode" },
+  ),
+  row(
+    "s3",
+    20,
+    "subscribe",
+    "Sample Listener",
+    "listener@example.com",
+    null,
+    { source: "home" },
+    "replied",
+  ),
+  row(
+    "s4",
+    30,
+    "speaking",
+    "Sample Library Events",
+    "events@example.com",
+    "Would the host speak at our oral history night?",
+    {},
+  ),
+  row(
+    "s5",
+    52,
+    "general",
+    "Sample Neighbor",
+    "neighbor@example.com",
+    "Loved the block party episode.",
+    {},
+    "closed",
+  ),
+  row(
+    "s6",
+    70,
+    "guest",
+    "Sample Guest Two",
+    "guest2@example.com",
+    "I can talk about the church choir and the basement suppers.",
+    { neighborhood: "Example Park" },
+    "booked",
+  ),
+];

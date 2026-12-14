@@ -1,0 +1,53 @@
+/*
+ * EDIT: rebrand here. Every color and font used by the site and the dashboard lives in this file.
+ * Fonts are self-hosted from /public/fonts (SIL Open Font License 1.1):
+ *   Young Serif (display) and Outfit (text, variable weight).
+ */
+@font-face {
+  font-family: "Young Serif";
+  src: url(/fonts/young-serif-latin-400-normal.woff2) format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Outfit";
+  src: url(/fonts/outfit-latin-wght-normal.woff2) format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Palette: paper, terracotta, dark walnut */
+  --bh-paper: #f3ebdd;
+  --bh-paper-deep: #e8dcc6;
+  --bh-card: #fbf7ef;
+  --bh-walnut: #3b2a20;
+  --bh-walnut-deep: #2a1d16;
+  --bh-ink-soft: #6b5446; /* AA on paper and card */
+  --bh-terracotta: #b4532a; /* rules, stamps, buttons */
+  --bh-terracotta-deep: #93421f;
+  --bh-terracotta-text: #9a4521; /* AA text */
+  --bh-line: rgba(59, 42, 32, 0.2);
+  --bh-line-soft: rgba(59, 42, 32, 0.1);
+  --bh-alert: #9b1c1c;
+
+  --bh-display: "Young Serif", Georgia, "Times New Roman", serif;
+  --bh-text: "Outfit", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+
+  /* Names the staff inbox (dashboard.css) reads */
+  --ss-blush: var(--bh-paper);
+  --ss-blush-deep: var(--bh-paper-deep);
+  --ss-cream: var(--bh-card);
+  --ss-oxblood: var(--bh-walnut);
+  --ss-oxblood-deep: var(--bh-walnut-deep);
+  --ss-ink-soft: var(--bh-ink-soft);
+  --ss-saffron: var(--bh-terracotta);
+  --ss-saffron-text: var(--bh-terracotta-text);
+  --ss-line: var(--bh-line);
+  --ss-line-soft: var(--bh-line-soft);
+  --ss-alert: var(--bh-alert);
+  --ss-display: var(--bh-display);
+  --ss-text: var(--bh-text);
+}

@@ -94,3 +94,12 @@ Pages: `/` Home, `/about` About, `/talks` Talks, `/media` Media kit (short and l
 | fs-speaker-keisha-monroe | Performance and mindset | Pool lanes with lane-rope dividers |
 
 Speaker names, contact details, bios and sample inquiries are placeholders. Client quotes, past events, headshots, reels and one-sheets are dashed placeholder blocks: nothing was invented. Eight starters use one generated photo each (Joanna Bell and Lena Marchetti are type only); the photos load from the links in `src/lib/photo-sources.ts`, so run `node scripts/fetch-images.mjs` from a machine that can reach the image host to save them into `public/images/` before the links expire. Each has a `templates.json` record (niche Public Speakers, `format: Website`) whose `html` is a static preview build in `templates/<id>/index.html` (hash routes `#/about`, `#/talks`, `#/media`, `#/book`, `#/dashboard`), and a thumbnail that is a real capture of the top of the homepage at 1200 px wide, resized to 800 x 500. Every page of all ten was checked at 390 px and 1200 px wide with no sideways scrolling. Each starter passed typecheck, lint (0 errors) and a production build.
+
+## December 13, 2026 podcaster sites
+
+Ten `unslop` records with `format: Website` and `pages: 5`, one per podcast show: Late Bloomers Radio, Soft Money Sessions, The Front Stoop, The Second Act Circle, Still Water, Night Shift Notes, Mixtape Mothers, The Founders' Desk, Bookish Hours and Wildly Curious. Each is a full site with five separate pages (Home, About, Episodes, Contact, and Sponsors, Work With Me, Members or Community depending on the show) plus a `/dashboard` show inbox.
+
+- `ai-studio-starters/fs-podcast-<id>/` is the ready-to-push AI Studio project (TanStack Start, same plumbing as the industry starters). Contact, sponsor, member and subscribe forms call `submitLead`, which saves to AI Studio Cloud once `supabase/migrations/*_leads.sql` is applied, and to the browser in sample mode before that. `/dashboard` reads them behind the `STAFF_PASSCODE` secret. `HIGHLEVEL_PIT` and `HIGHLEVEL_LOCATION_ID` optionally send each one to HighLevel.
+- `templates/<id>/index.html` is a static build of the same site with hash routes (`#/about`, `#/episodes`, `#/contact`, `#/dashboard`), served with its own fonts and photos.
+- Photos ship in each starter's `public/images/`. The generated originals are listed in `src/lib/photo-sources.ts` as a fallback.
+- Every listener note, sponsor logo, audience number and price is a marked placeholder. Episodes are labelled as samples.

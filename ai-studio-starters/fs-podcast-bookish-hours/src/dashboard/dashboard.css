@@ -1,0 +1,24 @@
+.bd { min-height: 100vh; background: var(--bh-paper); color: var(--bh-walnut); font-family: var(--bh-text); padding: 40px clamp(16px, 4vw, 56px); }
+.bd h1, .bd h2 { font-family: var(--bh-display); font-weight: 400; margin: 4px 0; }
+.bd h1 { font-size: clamp(32px, 4vw, 48px); }
+.bd-eyebrow { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bh-terracotta-text); margin: 0; }
+.bd-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 12px; border-bottom: 2px solid var(--bh-walnut); padding-bottom: 18px; }
+.bd-mode { font-size: 14px; color: var(--bh-ink-soft); border: 1px dashed var(--bh-ink-soft); padding: 4px 10px; }
+.bd-filters { display: flex; gap: 20px; margin: 24px 0; flex-wrap: wrap; }
+.bd label { display: grid; gap: 4px; font-size: 14px; font-weight: 500; }
+.bd select, .bd input { font: inherit; padding: 8px 10px; border: 1px solid var(--bh-line); background: var(--bh-card); color: var(--bh-walnut); }
+.bd-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.bd-row { width: 100%; text-align: left; font: inherit; color: inherit; display: grid; grid-template-columns: 130px 200px 1fr 90px; gap: 16px; align-items: center; background: var(--bh-card); border: 1px solid var(--bh-line); padding: 14px 18px; cursor: pointer; }
+.bd-row:hover { border-color: var(--bh-terracotta); }
+.bd-row:focus-visible, .bd button:focus-visible { outline: 2px solid var(--bh-terracotta); outline-offset: 2px; }
+.bd-kind { color: var(--bh-terracotta-text); font-size: 14px; font-weight: 500; }
+.bd-name { font-weight: 500; }
+.bd-msg { color: var(--bh-ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bd-status { font-size: 13px; text-transform: capitalize; justify-self: end; }
+.s-new { color: var(--bh-terracotta-text); font-weight: 600; }
+.bd-empty, .bd-quiet { color: var(--bh-ink-soft); }
+.bd-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100%); background: var(--bh-card); border-left: 2px solid var(--bh-walnut); padding: 32px; overflow: auto; z-index: 30; }
+.bd-close, .bd-lock button { font: inherit; background: var(--bh-walnut); color: var(--bh-paper); border: 0; padding: 8px 16px; cursor: pointer; }
+.bd-lock { max-width: 360px; margin: 10vh auto; display: grid; gap: 12px; background: var(--bh-card); border: 2px solid var(--bh-walnut); padding: 32px; }
+.bd-err { color: var(--bh-alert); }
+@media (max-width: 760px) { .bd-row { grid-template-columns: 1fr; gap: 4px; } .bd-status { justify-self: start; } }
