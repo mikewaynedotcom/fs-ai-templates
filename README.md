@@ -73,3 +73,24 @@ Their `html` path is a folder, `templates/<id>/index.html`, holding a static pre
 ### Round B: a second design per business type (Dec 13 2026)
 
 Ten more starters in `ai-studio-starters/fs-industry-<type>-b/`, same plumbing as round A (Cloud leads, `STAFF_PASSCODE` dashboard, optional HighLevel), each with its own name and look: Marlowe Field Builders (remodeler, materials sample board), Saffron & Silk Studio (salon, apothecary labels), Stoop & Key Realty (real estate, neighborhood route lines), Ashby Reyes Law (letterpress stationery), Penrose & Hart Accounting (year-at-a-glance calendar), Keystone Lane Management (property management, key tags and floor plan), Meridian Field Studio (consulting, field notebook), Hollis Dental Studio (perforated appointment card), Harbor & Pine Insurance (weather report), Ridge Street Garage (auto repair, enamel signs and hours dial). Photos currently load from their generated links (listed in each `src/lib/photo-sources.ts`); run `node scripts/fetch-images.mjs` from a machine that can reach the image host to save them into `public/images/` before the links expire. Records and thumbnails in `templates.json` are still to be added.
+
+## December 13, 2026 speaker set
+
+Ten five-page websites for professional speakers, each a ready-to-push AI Studio project in `ai-studio-starters/fs-speaker-<name>/` with the same plumbing as the local business starters: the Book page's inquiry form saves to AI Studio Cloud (apply `supabase/migrations/*_leads.sql`), `/dashboard` lists booking inquiries (New inquiry, Call booked, Proposal sent, Following up, Confirmed, Declined) behind the `STAFF_PASSCODE` secret, and `HIGHLEVEL_PIT` plus `HIGHLEVEL_LOCATION_ID` optionally send each inquiry to HighLevel. Without Cloud it runs in sample mode in the browser.
+
+Pages: `/` Home, `/about` About, `/talks` Talks, `/media` Media kit (short and long bio with Copy buttons, headshot, video and one-sheet slots, AV needs) and `/book` Book. Each starter has its own placeholder speaker, type pairing, palette and signature detail:
+
+| Starter | Speaker topic | Signature detail |
+| --- | --- | --- |
+| fs-speaker-celeste-ward-ames | Leadership and resilience | Stage cues in the margin, like a prompt book |
+| fs-speaker-noor-halvorsen | Wellbeing and burnout | A slow wave line across each section break |
+| fs-speaker-danielle-okafor | Financial confidence | Ledger pages with numbered entries |
+| fs-speaker-priya-raman-cole | AI and the future of work | Time-coded run sheets for each talk |
+| fs-speaker-joanna-bell | Faith and purpose | Numbered margin notes and a gold first letter |
+| fs-speaker-tasha-greene | Sales and entrepreneurship | Talk-title ticker and a ticket-stub booking card |
+| fs-speaker-maya-lindqvist-shaw | Communication at work | Her own lines set as a transcript |
+| fs-speaker-amara-fields | Women's health at work | Research-paper layout with tap-open footnotes |
+| fs-speaker-lena-marchetti | Storytelling | Book chapters with running heads and page numbers |
+| fs-speaker-keisha-monroe | Performance and mindset | Pool lanes with lane-rope dividers |
+
+Speaker names, contact details, bios and sample inquiries are placeholders. Client quotes, past events, headshots, reels and one-sheets are dashed placeholder blocks: nothing was invented. Eight starters use one generated photo each (Joanna Bell and Lena Marchetti are type only); the photos load from the links in `src/lib/photo-sources.ts`, so run `node scripts/fetch-images.mjs` from a machine that can reach the image host to save them into `public/images/` before the links expire. A static preview of all ten: `npx vite build --config preview/vite.config.ts` in any starter (hash routes `#/about`, `#/dashboard` and so on). Records and thumbnails in `templates.json` are still to be added once real homepage captures exist. Each starter passed typecheck, lint (0 errors) and a production build.

@@ -1,0 +1,54 @@
+/* EDIT: palette and type for the whole site. Three colors only. */
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/fonts/instrument-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ink: #000;
+  --paper: #f4f2ee;
+  --signal: #e2401c;
+  --mute: #4a4844;
+  --rule: rgba(0, 0, 0, 0.9);
+  --hair: rgba(0, 0, 0, 0.18);
+  --serif: "Instrument Serif", "Times New Roman", serif;
+  --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --gut: clamp(20px, 3vw, 40px);
+  --max: 1360px;
+}
+
+/* Dashboard tokens (src/dashboard/dashboard.css), mapped to the same three colors. */
+:root {
+  --limestone: #f4f2ee;
+  --limestone-deep: #e9e6e0;
+  --moss: #000;
+  --moss-soft: #4a4844;
+  --on-moss: #f4f2ee;
+  --hairline: rgba(0, 0, 0, 0.14);
+  --hairline-strong: rgba(0, 0, 0, 0.85);
+  --clay: #e2401c;
+  --clay-ink: #a32a0e;
+  --brass: #e2401c;
+  --brass-ink: #a32a0e;
+  --focus: #e2401c;
+  --noise: none;
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-text: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+}
