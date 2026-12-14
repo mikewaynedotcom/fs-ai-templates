@@ -1383,3 +1383,10 @@ html:has(.lk-site) {
     object-position: 50% 45%;
   }
 }
+
+/* Keep the headline's offset copy clear of the paragraph below on narrower screens. */
+@media (max-width: 1100px) {
+  .lk-hero-copy > .lk-display {
+    margin-bottom: 30px;
+  }
+}
