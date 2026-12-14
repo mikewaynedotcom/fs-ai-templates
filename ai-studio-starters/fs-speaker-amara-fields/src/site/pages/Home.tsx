@@ -44,7 +44,7 @@ export default function Home() {
             <p className="sn">
               Generated placeholder image. Replace with a real photo of the speaker.
             </p>
-            <Sn n={1}>Speaks in person and online, to rooms of twenty or two thousand.</Sn>
+            <Sn n={1}>Speaks in person and online, to small teams and large conference halls.</Sn>
           </aside>
         </div>
       </section>

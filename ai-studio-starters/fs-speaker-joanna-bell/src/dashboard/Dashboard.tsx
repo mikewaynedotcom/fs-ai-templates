@@ -188,7 +188,7 @@ export default function Dashboard() {
         {tab === "action" ? (
           <>
             <ListSection
-              title="Quotes that still need a follow-up"
+              title="Proposals that still need a follow-up"
               hint="Oldest proposal first"
               rows={waiting}
               empty="No proposals are waiting. Anything you mark Proposal sent shows up here."

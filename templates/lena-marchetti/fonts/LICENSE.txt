@@ -1,0 +1,2 @@
+Bodoni Moda (Indestructible Type, Owen Earl) and Hanken Grotesk (Alfredo Marco Pradil) are licensed under the SIL Open Font License, Version 1.1. https://openfontlicense.org
+Files from the @fontsource npm packages.

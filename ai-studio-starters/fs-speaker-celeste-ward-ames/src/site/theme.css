@@ -525,7 +525,11 @@
   }
   .sec,
   .hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sec > *,
+  .hero > * {
+    min-width: 0;
   }
   .cue {
     grid-column: 1;

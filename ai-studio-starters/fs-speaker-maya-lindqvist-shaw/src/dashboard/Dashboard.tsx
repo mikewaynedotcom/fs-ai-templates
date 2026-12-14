@@ -175,7 +175,7 @@ export default function Dashboard() {
         {tab === "action" ? (
           <>
             <ListSection
-              title="Quotes that still need a follow-up"
+              title="Proposals that still need a follow-up"
               hint="Oldest proposal first"
               rows={waiting}
               empty="No proposals are waiting. Anything you mark Proposal sent shows up here."
@@ -278,7 +278,6 @@ function ListSection({
                     {l.photos.slice(0, 2).map((p, i) => (
                       <img key={i} src={p} alt="" />
                     ))}
-                    {l.photos.length === 0 && <span className="d-nophoto">No photos</span>}
                   </span>
                 </button>
               </li>
