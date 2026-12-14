@@ -151,3 +151,6 @@ html, body { overflow-x: clip; }
 .fd-hero-grid > * { min-width: 0; }
 .fd-h1 { font-size: clamp(36px, 7.4vw, 112px); overflow-wrap: break-word; }
 @media (max-width: 860px) { .fd-hero-grid { grid-template-columns: minmax(0, 1fr); } }
+.fd-h1 { font-size: clamp(34px, 5.6vw, 84px); overflow-wrap: normal; }
+.fd-hero-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); }
+@media (max-width: 860px) { .fd-hero-grid { grid-template-columns: minmax(0, 1fr); } .fd-h1 { font-size: clamp(34px, 9.4vw, 64px); } }
