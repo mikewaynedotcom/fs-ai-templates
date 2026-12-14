@@ -71,11 +71,11 @@ export default function MediaKit() {
       <section className="sec">
         <div className="wrap split">
           <h2 className="eyebrow">Headshots and video</h2>
-          <div style={{ display: "grid", gap: 24 }}>
+          <div style={{ display: "grid", gap: 24, minWidth: 0 }}>
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+                gridTemplateColumns: "repeat(auto-fit, minmax(min(180px, 100%), 1fr))",
                 gap: 16,
               }}
             >

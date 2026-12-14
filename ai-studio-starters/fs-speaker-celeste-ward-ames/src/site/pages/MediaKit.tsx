@@ -71,7 +71,7 @@ export default function MediaKit() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(200px, 100%), 1fr))",
               gap: 20,
             }}
           >
@@ -81,7 +81,7 @@ export default function MediaKit() {
             <div className="ph" style={{ aspectRatio: "1" }}>
               <strong>Headshot, square</strong>Add a high resolution file.
             </div>
-            <div className="ph" style={{ aspectRatio: "16 / 9", gridColumn: "span 2" }}>
+            <div className="ph" style={{ aspectRatio: "16 / 9", gridColumn: "1 / -1" }}>
               <strong>Speaker reel</strong>Embed a two to three minute video here.
             </div>
           </div>

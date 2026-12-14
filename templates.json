@@ -11,7 +11,7 @@
     "agencies": "Marketing, Tech & Agencies",
     "local": "Local Services"
   },
-  "count": 229,
+  "count": 239,
   "templates": [
     {
       "id": "fieldwork-ai",
@@ -5055,6 +5055,236 @@
       "aiStudioStarter": "ai-studio-starters/fs-industry-auto-repair",
       "format": "Dashboard",
       "html": "templates/larkspur-auto-care/index.html#dashboard"
+    },
+    {
+      "id": "celeste-ward-ames",
+      "name": "Celeste Ward-Ames",
+      "niche": "Public Speakers",
+      "category": "creators",
+      "categoryName": "Creators & Knowledge",
+      "palette": "Oxblood, Bone & Brass",
+      "colors": {
+        "background": "#F2ECE2",
+        "primary": "#5A1A1F",
+        "accent": "#A88A55"
+      },
+      "style": "Light",
+      "headlineType": "Serif",
+      "headlineFont": "Cormorant Garamond",
+      "colorFamily": "Red & pink",
+      "hue": 355,
+      "edition": "unslop",
+      "thumbnail": "thumbnails/celeste-ward-ames.jpg",
+      "aiStudioStarter": "ai-studio-starters/fs-speaker-celeste-ward-ames",
+      "format": "Website",
+      "html": "templates/celeste-ward-ames/index.html"
+    },
+    {
+      "id": "noor-halvorsen",
+      "name": "Noor Halvorsen",
+      "niche": "Public Speakers",
+      "category": "creators",
+      "categoryName": "Creators & Knowledge",
+      "palette": "Sage, Oat & Terracotta",
+      "colors": {
+        "background": "#EFE8DA",
+        "primary": "#2E3326",
+        "accent": "#B5603F"
+      },
+      "style": "Light",
+      "headlineType": "Serif",
+      "headlineFont": "Gloock",
+      "colorFamily": "Green",
+      "hue": 95,
+      "edition": "unslop",
+      "thumbnail": "thumbnails/noor-halvorsen.jpg",
+      "aiStudioStarter": "ai-studio-starters/fs-speaker-noor-halvorsen",
+      "format": "Website",
+      "html": "templates/noor-halvorsen/index.html"
+    },
+    {
+      "id": "danielle-okafor",
+      "name": "Danielle Okafor",
+      "niche": "Public Speakers",
+      "category": "creators",
+      "categoryName": "Creators & Knowledge",
+      "palette": "Forest, Cream & Gold Leaf",
+      "colors": {
+        "background": "#F5F0E3",
+        "primary": "#1F3A2E",
+        "accent": "#B8913A"
+      },
+      "style": "Light",
+      "headlineType": "Serif",
+      "headlineFont": "Libre Caslon Display",
+      "colorFamily": "Green",
+      "hue": 150,
+      "edition": "unslop",
+      "thumbnail": "thumbnails/danielle-okafor.jpg",
+      "aiStudioStarter": "ai-studio-starters/fs-speaker-danielle-okafor",
+      "format": "Website",
+      "html": "templates/danielle-okafor/index.html"
+    },
+    {
+      "id": "priya-raman-cole",
+      "name": "Priya Raman-Cole",
+      "niche": "Public Speakers",
+      "category": "creators",
+      "categoryName": "Creators & Knowledge",
+      "palette": "Paper, Black & Vermilion",
+      "colors": {
+        "background": "#F4F2EE",
+        "primary": "#000000",
+        "accent": "#E2401C"
+      },
+      "style": "Light",
+      "headlineType": "Serif",
+      "headlineFont": "Instrument Serif",
+      "colorFamily": "Neutral",
+      "hue": 12,
+      "edition": "unslop",
+      "thumbnail": "thumbnails/priya-raman-cole.jpg",
+      "aiStudioStarter": "ai-studio-starters/fs-speaker-priya-raman-cole",
+      "format": "Website",
+      "html": "templates/priya-raman-cole/index.html"
+    },
+    {
+      "id": "joanna-bell",
+      "name": "Joanna Bell",
+      "niche": "Public Speakers",
+      "category": "creators",
+      "categoryName": "Creators & Knowledge",
+      "palette": "Midnight Navy, Linen & Candle Gold",
+      "colors": {
+        "background": "#F3EEE4",
+        "primary": "#1A2238",
+        "accent": "#C9A24B"
+      },
+      "style": "Light",
+      "headlineType": "Serif",
+      "headlineFont": "EB Garamond",
+      "colorFamily": "Blue",
+      "hue": 225,
+      "edition": "unslop",
+      "thumbnail": "thumbnails/joanna-bell.jpg",
+      "aiStudioStarter": "ai-studio-starters/fs-speaker-joanna-bell",
+      "format": "Website",
+      "html": "templates/joanna-bell/index.html"
+    },
+    {
+      "id": "tasha-greene",
+      "name": "Tasha Greene",
+      "niche": "Public Speakers",
+      "category": "creators",
+      "categoryName": "Creators & Knowledge",
+      "palette": "Tomato, Black & Warm White",
+      "colors": {
+        "background": "#FAF6EF",
+        "primary": "#111111",
+        "accent": "#E5432D"
+      },
+      "style": "Light",
+      "headlineType": "Sans",
+      "headlineFont": "Archivo",
+      "colorFamily": "Red & pink",
+      "hue": 8,
+      "edition": "unslop",
+      "thumbnail": "thumbnails/tasha-greene.jpg",
+      "aiStudioStarter": "ai-studio-starters/fs-speaker-tasha-greene",
+      "format": "Website",
+      "html": "templates/tasha-greene/index.html"
+    },
+    {
+      "id": "maya-lindqvist-shaw",
+      "name": "Maya Lindqvist-Shaw",
+      "niche": "Public Speakers",
+      "category": "creators",
+      "categoryName": "Creators & Knowledge",
+      "palette": "Cobalt, Butter & Ink",
+      "colors": {
+        "background": "#FBFAF6",
+        "primary": "#111111",
+        "accent": "#1D3FBF"
+      },
+      "style": "Light",
+      "headlineType": "Sans",
+      "headlineFont": "Bricolage Grotesque",
+      "colorFamily": "Blue",
+      "hue": 228,
+      "edition": "unslop",
+      "thumbnail": "thumbnails/maya-lindqvist-shaw.jpg",
+      "aiStudioStarter": "ai-studio-starters/fs-speaker-maya-lindqvist-shaw",
+      "format": "Website",
+      "html": "templates/maya-lindqvist-shaw/index.html"
+    },
+    {
+      "id": "amara-fields",
+      "name": "Amara Fields",
+      "niche": "Public Speakers",
+      "category": "creators",
+      "categoryName": "Creators & Knowledge",
+      "palette": "Teal Ink, White & Coral",
+      "colors": {
+        "background": "#FFFFFF",
+        "primary": "#0F4C4A",
+        "accent": "#E8735A"
+      },
+      "style": "Light",
+      "headlineType": "Serif",
+      "headlineFont": "Newsreader",
+      "colorFamily": "Teal",
+      "hue": 178,
+      "edition": "unslop",
+      "thumbnail": "thumbnails/amara-fields.jpg",
+      "aiStudioStarter": "ai-studio-starters/fs-speaker-amara-fields",
+      "format": "Website",
+      "html": "templates/amara-fields/index.html"
+    },
+    {
+      "id": "lena-marchetti",
+      "name": "Lena Marchetti",
+      "niche": "Public Speakers",
+      "category": "creators",
+      "categoryName": "Creators & Knowledge",
+      "palette": "Ink, Cream & Blush",
+      "colors": {
+        "background": "#F4EDE1",
+        "primary": "#121212",
+        "accent": "#E7C4BC"
+      },
+      "style": "Light",
+      "headlineType": "Serif",
+      "headlineFont": "Bodoni Moda",
+      "colorFamily": "Neutral",
+      "hue": 30,
+      "edition": "unslop",
+      "thumbnail": "thumbnails/lena-marchetti.jpg",
+      "aiStudioStarter": "ai-studio-starters/fs-speaker-lena-marchetti",
+      "format": "Website",
+      "html": "templates/lena-marchetti/index.html"
+    },
+    {
+      "id": "keisha-monroe",
+      "name": "Keisha Monroe",
+      "niche": "Public Speakers",
+      "category": "creators",
+      "categoryName": "Creators & Knowledge",
+      "palette": "Deep Navy, Pool Blue & Lane Red",
+      "colors": {
+        "background": "#0B1F33",
+        "primary": "#FFFFFF",
+        "accent": "#D7263D"
+      },
+      "style": "Dark",
+      "headlineType": "Sans",
+      "headlineFont": "Big Shoulders Display",
+      "colorFamily": "Blue",
+      "hue": 210,
+      "edition": "unslop",
+      "thumbnail": "thumbnails/keisha-monroe.jpg",
+      "aiStudioStarter": "ai-studio-starters/fs-speaker-keisha-monroe",
+      "format": "Website",
+      "html": "templates/keisha-monroe/index.html"
     }
   ]
 }

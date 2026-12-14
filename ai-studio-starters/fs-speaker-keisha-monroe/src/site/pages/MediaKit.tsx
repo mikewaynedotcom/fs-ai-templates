@@ -59,13 +59,13 @@ export default function MediaKit() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(200px, 100%), 1fr))",
             gap: 24,
           }}
         >
           <div className="photo-slot">Headshot slot 1: add a high-resolution photo</div>
           <div className="photo-slot">Headshot slot 2: add a stage photo</div>
-          <div className="photo-slot" style={{ aspectRatio: "16/10", gridColumn: "span 2" }}>
+          <div className="photo-slot" style={{ aspectRatio: "16/10", gridColumn: "1 / -1" }}>
             Video slot: add a speaking reel link
           </div>
         </div>

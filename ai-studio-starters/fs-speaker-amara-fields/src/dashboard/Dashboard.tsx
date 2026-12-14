@@ -299,7 +299,6 @@ function ListSection({
                     {l.photos.slice(0, 2).map((p, i) => (
                       <img key={i} src={p} alt="" />
                     ))}
-                    {l.photos.length === 0 && <span className="d-nophoto">No photos</span>}
                   </span>
                 </button>
               </li>
@@ -410,7 +409,7 @@ function Drawer({
             )}
           </div>
         ) : (
-          <p className="d-nophotos">No photos were sent with this request.</p>
+          <p className="d-nophotos">No files were sent with this inquiry.</p>
         )}
 
         <div className="d-scope">

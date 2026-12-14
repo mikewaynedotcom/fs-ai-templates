@@ -293,10 +293,9 @@ p {
   float: left;
   font-size: 5.2rem;
   line-height: 0.82;
-  padding: 0.35rem 0.7rem 0.2rem 0;
-  margin-right: 0.5rem;
+  padding: 0.35rem 0.12em 0 0;
+  margin-right: 0.08em;
   color: var(--gold-ink);
-  border-right: 1px solid var(--gold);
   font-weight: 500;
 }
 
