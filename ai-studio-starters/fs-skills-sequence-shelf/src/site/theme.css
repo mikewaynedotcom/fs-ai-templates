@@ -1,0 +1,50 @@
+/* EDIT: colors and fonts for the whole template (site, legal pages and dashboard).
+   Fonts are self-hosted in public/fonts with their OFL licenses. */
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("/fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("/fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Caveat";
+  src: url("/fonts/caveat-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f4efe6; /* page background */
+  --paper-deep: #e9e2d4; /* quiet panels */
+  --card: #fffcf6; /* cards */
+  --ink: #151412; /* text, borders, hard shadows, dark bands */
+  --ink-soft: #3f3b35;
+  --muted: #6c665c;
+  --hl: #cdeb5a; /* highlighter accent */
+  --hl-soft: #eef6c8;
+  --hl-ink: #151412; /* text that sits on the accent */
+  --danger: #b4452f;
+  --radius: 14px;
+  --shadow: 6px 6px 0 var(--ink);
+  --shadow-sm: 4px 4px 0 var(--ink);
+  --font-display: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Caveat", "Comic Sans MS", cursive;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}

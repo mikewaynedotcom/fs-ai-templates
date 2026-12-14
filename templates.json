@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "categories": {
     "coaching": "Coaching & Experts",
     "creators": "Creators & Knowledge",
@@ -11,7 +11,7 @@
     "agencies": "Marketing, Tech & Agencies",
     "local": "Local Services"
   },
-  "count": 269,
+  "count": 270,
   "templates": [
     {
       "id": "fieldwork-ai",
@@ -6005,6 +6005,29 @@
       "liveUrl": "https://slate-fifty-one.vibepreview.app/dashboard",
       "format": "Dashboard",
       "html": "templates/ridge-street-garage/index.html#/dashboard"
+    },
+    {
+      "id": "the-sequence-shelf",
+      "name": "The Sequence Shelf",
+      "niche": "Digital Product Creators",
+      "category": "creators",
+      "categoryName": "Creators & Knowledge",
+      "palette": "Paper, Ink & Highlighter",
+      "colors": {
+        "background": "#F4EFE6",
+        "primary": "#151412",
+        "accent": "#CDEB5A"
+      },
+      "style": "Light",
+      "headlineType": "Sans",
+      "headlineFont": "Schibsted Grotesk",
+      "colorFamily": "Green",
+      "hue": 72,
+      "edition": "unslop",
+      "format": "Website",
+      "thumbnail": "thumbnails/the-sequence-shelf.jpg",
+      "html": "templates/the-sequence-shelf/index.html",
+      "aiStudioStarter": "ai-studio-starters/fs-skills-sequence-shelf"
     }
   ]
 }
