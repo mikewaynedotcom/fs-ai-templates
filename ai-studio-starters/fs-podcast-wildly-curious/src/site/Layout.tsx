@@ -42,7 +42,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             {open ? "Close" : "Menu"}
           </button>
           <nav id="wc-nav" className={open ? "wc-nav is-open" : "wc-nav"} aria-label="Main">
-            {NAV.map((n, i) => (
+            {NAV.map((n) => (
               <Link
                 key={n.to}
                 to={n.to}
@@ -50,7 +50,6 @@ export default function Layout({ children }: { children: ReactNode }) {
                 activeProps={{ className: "is-active", "aria-current": "page" }}
                 onClick={() => setOpen(false)}
               >
-                <span className="wc-nav-n">0{i + 1}</span>
                 {n.label}
               </Link>
             ))}
