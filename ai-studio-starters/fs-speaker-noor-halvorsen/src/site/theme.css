@@ -1,0 +1,522 @@
+/* EDIT: palette and type for the whole site and the dashboard. */
+@font-face {
+  font-family: "Gloock";
+  src: url("/fonts/gloock-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Figtree";
+  src: url("/fonts/figtree-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+:root {
+  --sage: #8a9a7b;
+  --sage-deep: #5f6e52;
+  --oat: #efe8da;
+  --oat-deep: #e3d9c6;
+  --terracotta: #b5603f;
+  --terracotta-ink: #8f4428;
+  --olive: #2e3326;
+  --font-display: "Gloock", Georgia, serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  /* dashboard aliases */
+  --paper: #f7f2e8;
+  --moss: #5f6e52;
+  --moss-soft: #59624f;
+  --on-moss: #f7f2e8;
+  --brass: #c99a6b;
+  --brass-ink: #7a5634;
+  --clay: #b5603f;
+  --clay-ink: #8f4428;
+  --limestone: #efe8da;
+  --limestone-deep: #e3d9c6;
+  --hairline: rgba(46, 51, 38, 0.12);
+  --hairline-strong: rgba(46, 51, 38, 0.28);
+  --focus: #b5603f;
+  --noise: none;
+}
+.nh {
+  background: var(--oat);
+  color: var(--olive);
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+.nh a {
+  color: inherit;
+}
+.nh :focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 3px;
+}
+.nh h1,
+.nh h2,
+.nh h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.nh p {
+  margin: 0;
+}
+.nh-wrap {
+  width: min(1240px, 100% - 3rem);
+  margin-inline: auto;
+}
+.nh-kicker {
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+  font-weight: 600;
+}
+/* header */
+.nh-head {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(239, 232, 218, 0.94);
+  border-bottom: 1px solid rgba(46, 51, 38, 0.1);
+}
+.nh-head .nh-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+}
+.nh-logo {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  text-decoration: none;
+}
+.nh-logo span {
+  color: var(--terracotta);
+}
+.nh-nav {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+.nh-nav a {
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid transparent;
+}
+.nh-nav a.active {
+  border-color: var(--terracotta);
+}
+.nh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--olive);
+  color: var(--oat) !important;
+  text-decoration: none;
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+.nh-btn:hover {
+  background: var(--terracotta-ink);
+}
+.nh-btn.ghost {
+  background: transparent;
+  color: var(--olive) !important;
+  border: 1px solid var(--olive);
+}
+.nh-menu {
+  display: none;
+  background: none;
+  border: 1px solid var(--olive);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  font: inherit;
+  color: inherit;
+}
+@media (max-width: 860px) {
+  .nh-menu {
+    display: inline-block;
+  }
+  .nh-nav {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: var(--oat);
+    border-bottom: 1px solid rgba(46, 51, 38, 0.15);
+  }
+  .nh-nav.open {
+    display: flex;
+  }
+}
+/* breath line */
+.nh-breath {
+  display: block;
+  width: 100%;
+  height: 40px;
+  color: var(--sage);
+  margin: 0;
+}
+.nh-breath path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-dasharray: 2400;
+  stroke-dashoffset: 2400;
+  animation: nh-draw 6s ease-out forwards;
+}
+@keyframes nh-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nh-breath path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+/* sections */
+.nh-sec {
+  padding: clamp(4rem, 9vw, 8rem) 0;
+}
+.nh-hero {
+  padding: clamp(3rem, 7vw, 6rem) 0 clamp(4rem, 8vw, 7rem);
+}
+.nh-hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.9fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: end;
+}
+.nh-hero h1 {
+  font-size: clamp(2.9rem, 7.4vw, 6.6rem);
+  margin: 1.2rem 0 2rem;
+  max-width: 12ch;
+  padding-left: clamp(0rem, 4vw, 4rem);
+}
+.nh-hero h1 em {
+  font-style: normal;
+  color: var(--terracotta);
+}
+.nh-lede {
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  max-width: 34rem;
+  margin-bottom: 2.4rem;
+}
+.nh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.nh-arch {
+  aspect-ratio: 4/5.2;
+  border-radius: 999px 999px 18px 18px;
+  overflow: hidden;
+  background: var(--sage);
+  position: relative;
+}
+.nh-arch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.nh-arch.empty {
+  display: grid;
+  place-items: end start;
+  padding: 2rem;
+  color: var(--oat);
+  background: var(--sage-deep);
+}
+.nh-arch.empty span {
+  font-size: 0.85rem;
+  border: 1px dashed rgba(239, 232, 218, 0.7);
+  padding: 0.5rem 0.8rem;
+  border-radius: 6px;
+}
+.nh-two {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: clamp(2rem, 7vw, 7rem);
+}
+.nh-two h2 {
+  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+}
+.nh-prose p + p {
+  margin-top: 1.2rem;
+}
+.nh-prose {
+  font-size: 1.12rem;
+  max-width: 40rem;
+}
+.nh-talklist {
+  list-style: none;
+  padding: 0;
+  margin: 3rem 0 0;
+  border-top: 1px solid rgba(46, 51, 38, 0.18);
+}
+.nh-talklist li {
+  display: grid;
+  grid-template-columns: 4rem 1fr auto;
+  gap: 1.5rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid rgba(46, 51, 38, 0.18);
+  align-items: baseline;
+}
+.nh-talklist .n {
+  font-family: var(--font-display);
+  color: var(--terracotta);
+  font-size: 1.3rem;
+}
+.nh-talklist h3 {
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  margin-bottom: 0.4rem;
+}
+.nh-talklist .tag {
+  font-size: 0.85rem;
+  color: var(--sage-deep);
+}
+.nh-band {
+  background: var(--olive);
+  color: var(--oat);
+}
+.nh-band .nh-kicker {
+  color: #c6d0ba;
+}
+.nh-band h2 {
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  max-width: 16ch;
+  margin: 1rem 0 2rem;
+}
+.nh-band .nh-btn {
+  background: var(--terracotta);
+}
+.nh-ph {
+  border: 1.5px dashed rgba(46, 51, 38, 0.35);
+  border-radius: 14px;
+  padding: 1.4rem 1.6rem;
+  color: var(--sage-deep);
+  font-size: 0.95rem;
+  background: rgba(255, 255, 255, 0.25);
+}
+.nh-ph strong {
+  display: block;
+  color: var(--olive);
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+.nh-values {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem 4rem;
+  margin-top: 3rem;
+}
+.nh-values h3 {
+  font-size: 1.6rem;
+  margin-bottom: 0.6rem;
+}
+.nh-talk {
+  padding: 3.5rem 0;
+  border-top: 1px solid rgba(46, 51, 38, 0.18);
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+.nh-talk:nth-child(even) .nh-talk-head {
+  order: 2;
+}
+.nh-talk h2 {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  margin: 0.8rem 0 1rem;
+}
+.nh-talk .promise {
+  font-size: 1.2rem;
+  color: var(--terracotta-ink);
+}
+.nh-dl {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 0.8rem 1.5rem;
+  margin: 0;
+}
+.nh-dl dt {
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+  padding-top: 0.25rem;
+}
+.nh-dl dd {
+  margin: 0;
+}
+.nh-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.nh-chips span {
+  border: 1px solid rgba(46, 51, 38, 0.3);
+  border-radius: 999px;
+  padding: 0.2rem 0.8rem;
+  font-size: 0.9rem;
+}
+.nh-bio {
+  background: #f7f2e8;
+  border-radius: 18px;
+  padding: 2rem;
+  margin-top: 1.5rem;
+}
+.nh-bio header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  gap: 1rem;
+}
+.nh-grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+.nh-slot {
+  aspect-ratio: 4/5;
+  border-radius: 999px 999px 14px 14px;
+  border: 1.5px dashed rgba(46, 51, 38, 0.35);
+  display: grid;
+  place-items: end center;
+  padding: 1.4rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--sage-deep);
+}
+.nh-video {
+  aspect-ratio: 16/9;
+  border: 1.5px dashed rgba(46, 51, 38, 0.35);
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  color: var(--sage-deep);
+}
+/* form */
+.nh-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4rem 1.6rem;
+}
+.nh-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.nh-field.full {
+  grid-column: 1 / -1;
+}
+.nh-field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.nh-field input,
+.nh-field select,
+.nh-field textarea {
+  font: inherit;
+  color: var(--olive);
+  background: #f7f2e8;
+  border: 1px solid rgba(46, 51, 38, 0.28);
+  border-radius: 10px;
+  padding: 0.8rem 0.9rem;
+}
+.nh-field textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+.nh-field [aria-invalid="true"] {
+  border-color: var(--terracotta);
+}
+.nh-err {
+  color: var(--terracotta-ink);
+  font-size: 0.85rem;
+}
+.nh-done {
+  padding: 3rem;
+  background: #f7f2e8;
+  border-radius: 999px 999px 20px 20px;
+  text-align: left;
+  max-width: 38rem;
+}
+/* footer */
+.nh-foot {
+  padding: 4rem 0 3rem;
+  border-top: 1px solid rgba(46, 51, 38, 0.15);
+  font-size: 0.95rem;
+}
+.nh-foot .nh-wrap {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 2rem;
+}
+.nh-foot nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.nh-foot a {
+  text-decoration: none;
+}
+.nh-foot big {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+@media (max-width: 860px) {
+  .nh-hero-grid,
+  .nh-two,
+  .nh-talk,
+  .nh-foot .nh-wrap,
+  .nh-values,
+  .nh-form {
+    grid-template-columns: 1fr;
+  }
+  .nh-talk:nth-child(even) .nh-talk-head {
+    order: 0;
+  }
+  .nh-hero h1 {
+    padding-left: 0;
+  }
+  .nh-talklist li {
+    grid-template-columns: 2.5rem 1fr;
+  }
+  .nh-talklist li .nh-btn {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .nh-grid3 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .nh-dl {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+  .nh-dl dd {
+    margin-bottom: 0.8rem;
+  }
+  .nh-arch {
+    max-width: 360px;
+  }
+}
