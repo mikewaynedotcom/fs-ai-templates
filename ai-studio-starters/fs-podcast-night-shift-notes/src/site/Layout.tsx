@@ -47,7 +47,11 @@ export function Layout({ children }: { children: ReactNode }) {
       <header className="ns-header">
         <div className="ns-header-in">
           <Link to="/" className="ns-logo" onClick={() => setOpen(false)}>
-            <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={28} height={28} />
+            <svg viewBox="0 0 64 64" width={28} height={28} aria-hidden="true">
+              <rect width="64" height="64" rx="14" fill="#0B0F1A" />
+              <circle cx="32" cy="32" r="11" fill="#FF7A66" />
+              <path d="M38 20a14 14 0 1 0 6 18 11 11 0 1 1-6-18z" fill="#EDEAE3" />
+            </svg>
             {BRAND.name}
           </Link>
           <span className="ns-onair">

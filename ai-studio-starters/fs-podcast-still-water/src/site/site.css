@@ -108,3 +108,6 @@
   .sw-arch img { transition: transform 1.6s ease; }
   .sw-arch:hover img { transform: scale(1.03); }
 }
+
+/* Keep the hero paragraph clear of the headline descenders */
+h1 + .sw-lede { margin-top: clamp(1.25rem, 2.5vw, 2rem); }

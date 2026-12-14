@@ -196,3 +196,6 @@ textarea.sa-input { min-height: 9rem; resize: vertical; }
   .sa * { transition: none !important; animation: none !important; }
   .sa-card-lg { transform: none; }
 }
+
+/* Keep the hero paragraph clear of the headline descenders */
+.sa-display + .sa-lede, .sa-hero-copy .sa-display + .sa-lede { margin-top: clamp(1.5rem, 3vw, 2.25rem); }

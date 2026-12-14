@@ -117,3 +117,5 @@ textarea.ns-input { min-height: 9rem; resize: vertical; }
 @media (prefers-reduced-motion: reduce) {
   .ns *, .ns *::before, .ns *::after { animation: none !important; transition: none !important; }
 }
+
+.ns-onair { white-space: nowrap; }
