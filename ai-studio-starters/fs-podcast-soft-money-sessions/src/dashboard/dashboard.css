@@ -36,3 +36,8 @@
 .dx-lock input { padding: 10px; border: 1px solid var(--sm-brass); background: transparent; color: var(--sm-cream); }
 .dx-lock button { background: var(--sm-brass); color: var(--sm-navy); }
 .dx-err { color: #f2b8ae; }
+.dx-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 560px) {
+  .dx-table { font-size: 14px; }
+  .dx-table td, .dx-table th { padding-inline: 6px; }
+}

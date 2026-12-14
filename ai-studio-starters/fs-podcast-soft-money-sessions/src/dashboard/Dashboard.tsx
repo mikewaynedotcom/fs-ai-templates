@@ -107,43 +107,45 @@ export default function Dashboard() {
           </select>
         </label>
       </div>
-      <table className="dx-table">
-        <thead>
-          <tr>
-            <th>Received</th>
-            <th>Name</th>
-            <th>Kind</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          {list.map((l) => (
-            <tr
-              key={l.id}
-              onClick={() => setOpenId(l.id)}
-              tabIndex={0}
-              onKeyDown={(e) => e.key === "Enter" && setOpenId(l.id)}
-            >
-              <td className="dx-num">{when(l.created_at)}</td>
-              <td>
-                <b>{l.name}</b>
-                <small>{l.email}</small>
-              </td>
-              <td>{kindLabel(l.kind)}</td>
-              <td>
-                <span className={`dx-status dx-${l.status}`}>{statusLabel(l.status)}</span>
-              </td>
-            </tr>
-          ))}
-          {!list.length && (
+      <div className="dx-scroll">
+        <table className="dx-table">
+          <thead>
             <tr>
-              <td colSpan={4} className="dx-empty">
-                Nothing here yet.
-              </td>
+              <th>Received</th>
+              <th>Name</th>
+              <th>Kind</th>
+              <th>Status</th>
             </tr>
-          )}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {list.map((l) => (
+              <tr
+                key={l.id}
+                onClick={() => setOpenId(l.id)}
+                tabIndex={0}
+                onKeyDown={(e) => e.key === "Enter" && setOpenId(l.id)}
+              >
+                <td className="dx-num">{when(l.created_at)}</td>
+                <td>
+                  <b>{l.name}</b>
+                  <small>{l.email}</small>
+                </td>
+                <td>{kindLabel(l.kind)}</td>
+                <td>
+                  <span className={`dx-status dx-${l.status}`}>{statusLabel(l.status)}</span>
+                </td>
+              </tr>
+            ))}
+            {!list.length && (
+              <tr>
+                <td colSpan={4} className="dx-empty">
+                  Nothing here yet.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
       {open && <Drawer lead={open} onClose={() => setOpenId(null)} update={update} />}
     </div>
   );

@@ -136,3 +136,12 @@ select.fd-input option { background: var(--fd-ink); }
   .fd-rise { animation: fd-rise .8s cubic-bezier(.2,.7,.2,1) both; }
   @keyframes fd-rise { from { opacity: 0; transform: translateY(18px); } }
 }
+
+/* Phone widths: keep the header and oversized numerals inside the screen */
+html, body { overflow-x: clip; }
+@media (max-width: 480px) {
+  .fd-logo { font-size: 15px; gap: 0; }
+  .fd-logo span { display: none; }
+  .fd-burger { padding: 10px 12px; flex: none; }
+  .fd-kicker { letter-spacing: .14em; }
+}
