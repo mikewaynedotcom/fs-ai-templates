@@ -20,7 +20,7 @@
 .site-ss *::after {
   box-sizing: border-box;
 }
-.site-ss a {
+.site-ss :where(a) {
   color: inherit;
 }
 .site-ss :focus-visible {
@@ -115,7 +115,7 @@
   max-width: calc(var(--wrap) + 2 * var(--g));
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
 }
 .ss-section-note {
   margin-top: 18px !important;
@@ -418,8 +418,8 @@
     aspect-ratio: 4 / 3.1;
   }
   .ss-house-label {
-    left: calc(41.66% - 104px);
-    bottom: 44px;
+    left: calc(41.66% + 28px);
+    bottom: -36px;
     width: 208px;
     height: 254px;
   }

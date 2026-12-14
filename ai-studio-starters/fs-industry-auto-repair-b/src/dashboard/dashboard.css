@@ -111,6 +111,7 @@
 .rd-main {
   padding: clamp(1.75rem, 4vw, 3rem) var(--gutter) 5rem;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(2.5rem, 5vw, 3.5rem);
 }
 
@@ -220,6 +221,7 @@
 
 .rd-columns {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2.5rem;
   align-items: start;
 }
@@ -826,7 +828,7 @@
     margin-left: 0;
   }
   .rd-facts {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (prefers-reduced-motion: reduce) {

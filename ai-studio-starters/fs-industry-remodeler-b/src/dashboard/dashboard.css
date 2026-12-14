@@ -34,7 +34,7 @@
   border: 0;
   min-width: 0;
 }
-.dash-mf a {
+.dash-mf :where(a) {
   color: inherit;
 }
 .dash-mf button {
@@ -654,7 +654,7 @@
 /* ---------- Narrow screens ---------- */
 @media (max-width: 900px) {
   .dash-mf .d-hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
   }
   .dash-mf .d-row {
@@ -681,7 +681,7 @@
     flex-wrap: wrap;
   }
   .dash-mf .d-facts {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (prefers-reduced-motion: reduce) {

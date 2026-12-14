@@ -11,7 +11,7 @@
 }
 .mf-dash *, .mf-dash *::before, .mf-dash *::after { box-sizing: border-box; }
 .mf-dash p, .mf-dash h1, .mf-dash h2, .mf-dash h3, .mf-dash dl, .mf-dash dd, .mf-dash blockquote { margin: 0; }
-.mf-dash a { color: inherit; }
+.mf-dash :where(a) { color: inherit; }
 .mf-dash :focus-visible { outline: 2px solid var(--mf-focus); outline-offset: 2px; }
 .dx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -156,7 +156,7 @@
 .dx-lock-card .dx-btn { margin-top: 0.6rem; justify-self: start; }
 
 @media (max-width: 560px) {
-  .dx-plot { grid-template-columns: 1fr; }
+  .dx-plot { grid-template-columns: minmax(0, 1fr); }
   .dx-plot-svg { max-width: 16rem; }
   .dx-readings > div { min-width: 0; flex: 1 1 8rem; }
 }

@@ -35,7 +35,7 @@
   padding: 0;
   list-style: none;
 }
-.site-ar a {
+.site-ar :where(a) {
   color: inherit;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;

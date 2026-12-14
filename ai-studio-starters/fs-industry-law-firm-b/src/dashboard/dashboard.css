@@ -37,7 +37,7 @@
 .dash-ar button {
   cursor: pointer;
 }
-.dash-ar a {
+.dash-ar :where(a) {
   color: inherit;
 }
 .dash-ar :focus-visible {

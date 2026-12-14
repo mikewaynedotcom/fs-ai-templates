@@ -29,7 +29,7 @@
   max-width: 100%;
   height: auto;
 }
-.site-keystone a {
+.site-keystone :where(a) {
   color: inherit;
 }
 .site-keystone address {
@@ -1402,7 +1402,7 @@ a.kl-titleblock__v:hover {
     display: none;
   }
   .kl-footer__inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .kl-footer__meta {
     justify-items: start;
@@ -1478,7 +1478,7 @@ a.kl-titleblock__v:hover {
     padding-right: 0;
   }
   .kl-footer__contact {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

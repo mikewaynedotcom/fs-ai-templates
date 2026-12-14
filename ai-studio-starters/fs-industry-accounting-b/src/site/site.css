@@ -37,7 +37,7 @@
   list-style: none;
   padding: 0;
 }
-.ph-site a {
+.ph-site :where(a) {
   color: inherit;
 }
 .ph-site img {
@@ -421,7 +421,7 @@
 }
 @media (max-width: 560px) {
   .ph-next {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -588,13 +588,13 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .ph-year-head {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .ph-year-number {
     order: -1;
   }
   .ph-year-legend {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 420px) {
@@ -831,7 +831,7 @@
 }
 @media (max-width: 520px) {
   .ph-days-list li {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
   }
 }
@@ -859,7 +859,7 @@
 }
 @media (max-width: 760px) {
   .ph-proof-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1052,7 +1052,7 @@
 }
 @media (max-width: 560px) {
   .ph-grid-2 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 .ph-field label,
@@ -1425,7 +1425,7 @@
 @media (max-width: 760px) {
   .ph-footer-grid,
   .ph-footer-contact {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
