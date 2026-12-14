@@ -32,7 +32,7 @@
 .dash-keystone button {
   cursor: pointer;
 }
-.dash-keystone a {
+.dash-keystone :where(a) {
   color: inherit;
 }
 .dash-keystone :focus-visible {
@@ -674,7 +674,7 @@
     white-space: normal;
   }
   .kd-details > div {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2px;
   }
 }

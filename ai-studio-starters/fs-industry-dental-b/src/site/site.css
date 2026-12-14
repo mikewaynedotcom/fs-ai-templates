@@ -32,7 +32,7 @@
   max-width: 100%;
   height: auto;
 }
-.site-hollis a {
+.site-hollis :where(a) {
   color: inherit;
 }
 .site-hollis :focus-visible {
@@ -1023,7 +1023,7 @@
     gap: 0.9rem;
   }
   .site-hollis .ac-stub-lines > div {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.1rem;
   }
   .site-hollis .ac-stub-lines dd {

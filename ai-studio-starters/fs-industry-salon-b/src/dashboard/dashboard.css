@@ -23,7 +23,7 @@
 .dash-ss dd {
   margin: 0;
 }
-.dash-ss a {
+.dash-ss :where(a) {
   color: inherit;
   text-decoration-color: var(--ss-saffron);
   text-underline-offset: 3px;

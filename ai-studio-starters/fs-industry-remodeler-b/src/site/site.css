@@ -41,7 +41,7 @@
   border: 0;
   min-width: 0;
 }
-.site-mf a {
+.site-mf :where(a) {
   color: inherit;
 }
 .site-mf :focus-visible {
@@ -1213,7 +1213,7 @@
   }
   .site-mf .cards,
   .site-mf .steps {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .site-mf .cards .card:nth-child(even),
   .site-mf .step:nth-child(even) {
@@ -1239,7 +1239,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .site-mf .est-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .site-mf .est-steps {
     gap: 8px;
@@ -1267,7 +1267,7 @@
     padding: 22px 18px 12px;
   }
   .site-mf .ftr-block {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

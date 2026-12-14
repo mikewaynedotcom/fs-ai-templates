@@ -847,7 +847,7 @@
 /* Responsive */
 @media (max-width: 1000px) {
   .hd-columns {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 720px) {
@@ -890,7 +890,7 @@
     min-width: 0;
   }
   .hd-facts > div {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.2rem;
   }
 }

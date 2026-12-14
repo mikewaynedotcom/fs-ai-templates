@@ -59,13 +59,18 @@ export function SystemMap({
                 />
                 <text
                   x={lp.x}
-                  y={lp.y}
+                  y={s.label === "n" ? lp.y - 19 : lp.y}
                   textAnchor={lp.anchor}
                   className="sk-map__label sk-map__label--home"
                 >
                   {s.name}
                 </text>
-                <text x={lp.x} y={lp.y + 19} textAnchor={lp.anchor} className="sk-map__sub">
+                <text
+                  x={lp.x}
+                  y={s.label === "n" ? lp.y : lp.y + 19}
+                  textAnchor={lp.anchor}
+                  className="sk-map__sub"
+                >
                   {listing.beds} bed · {listing.price}
                 </text>
               </a>

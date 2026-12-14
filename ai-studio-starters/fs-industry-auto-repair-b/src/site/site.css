@@ -24,7 +24,7 @@
   max-width: 100%;
   height: auto;
 }
-.rs-site a {
+.rs-site :where(a) {
   color: inherit;
 }
 .rs-site :focus-visible {

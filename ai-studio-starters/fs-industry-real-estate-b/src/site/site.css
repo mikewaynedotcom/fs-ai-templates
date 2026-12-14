@@ -467,6 +467,8 @@
 }
 .sk-hero__map {
   grid-area: map;
+  min-width: 0;
+  overflow-x: auto;
   background: var(--card);
   border: 2px solid var(--navy);
   border-radius: 28px;
@@ -496,7 +498,7 @@
 }
 @media (max-width: 860px) {
   .sk-hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "text"
       "photo"
@@ -725,7 +727,7 @@
 }
 @media (max-width: 860px) {
   .sk-section__head--split {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -991,7 +993,7 @@
 }
 @media (max-width: 900px) {
   .sk-band {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .sk-band__photo {
     aspect-ratio: 4 / 3.4;
@@ -1001,7 +1003,7 @@
 /* On phones the four-step strip turns to run top to bottom */
 @media (max-width: 640px) {
   .sk-band .sk-strip {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     row-gap: 1.4rem;
   }
   .sk-band .sk-strip::before {
@@ -1220,7 +1222,7 @@
 }
 @media (max-width: 560px) {
   .sk-fields-2 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 .sk-showing__foot {
@@ -1272,7 +1274,7 @@
 }
 @media (max-width: 900px) {
   .sk-showing-sec {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .sk-showing-sec__text {
     position: static;
@@ -1388,12 +1390,12 @@
 }
 @media (max-width: 900px) {
   .sk-qr {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 520px) {
   .sk-qrcard__body {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: start;
   }
 }
@@ -1426,7 +1428,7 @@
 }
 @media (max-width: 860px) {
   .sk-how {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1518,7 +1520,7 @@
 }
 @media (max-width: 520px) {
   .sk-contact__list {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1669,7 +1671,7 @@
 }
 @media (max-width: 860px) {
   .sk-book__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .sk-book__photo {
     aspect-ratio: 16 / 9;

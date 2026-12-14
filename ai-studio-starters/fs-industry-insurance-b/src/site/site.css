@@ -32,7 +32,7 @@
   margin: 0 0 1em;
   text-wrap: pretty;
 }
-.site-hp a {
+.site-hp :where(a) {
   color: inherit;
 }
 .site-hp img {
@@ -1294,7 +1294,7 @@
   .hp-almanac,
   .hp-request,
   .hp-about {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .hp-dial {
     max-width: 28rem;
@@ -1311,13 +1311,13 @@
     display: none;
   }
   .hp-footer-inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 600px) {
   .hp-board-strip {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .hp-board-strip li + li {
     border-left: 0;
@@ -1345,7 +1345,7 @@
     height: auto;
   }
   .hp-outlook-list {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     row-gap: 0;
   }
   .hp-outlook-list li,
@@ -1360,12 +1360,12 @@
   .hp-alm-entries li,
   .hp-readings > div,
   .hp-receipt-list > div {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.25rem;
   }
   .hp-field-row,
   .hp-times {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .hp-mark-name span {
     display: none;
