@@ -19,11 +19,11 @@ For each project: open the Git panel, pull the latest main, then Publish.
 | The Founders' Desk | https://podcaster-the-founde.vibepreview.app | [1781ea7](https://github.com/mikewaynedotcom/podcaster-the-founde/commit/1781ea7) | 1797442772229443304 | 1QXfeiAWHtFKANAlhkCB |
 | Bookish Hours | https://podcaster-bookish-ho.vibepreview.app | [d4bbfa1](https://github.com/mikewaynedotcom/podcaster-bookish-ho/commit/d4bbfa1) | 1797442969841827308 | 1QXfeiAWHtFKANAlhkCB |
 | Wildly Curious | https://podcaster-wildly-cur.vibepreview.app | [955bcd9](https://github.com/mikewaynedotcom/podcaster-wildly-cur/commit/955bcd9) | 1797443169064318217 | 1QXfeiAWHtFKANAlhkCB |
-| Celeste Ward-Ames | https://speaker-celeste-ward.vibepreview.app | [b583ec9](https://github.com/mikewaynedotcom/speaker-celeste-ward/commit/b583ec9) | 1797410480003530337 | 1QXfeiAWHtFKANAlhkCB |
+| Celeste Ward-Ames | https://speaker-celeste-ward.vibepreview.app | [0665fea](https://github.com/mikewaynedotcom/speaker-celeste-ward/commit/0665fea) | 1797410480003530337 | 1QXfeiAWHtFKANAlhkCB |
 | Joanna Bell | https://speaker-joanna-bell.vibepreview.app | [9dca216](https://github.com/mikewaynedotcom/speaker-joanna-bell/commit/9dca216) | 1797411426849771009 | 1QXfeiAWHtFKANAlhkCB |
 | The Sequence Shelf | https://the-sequence-shelf.vibepreview.app | [831418d](https://github.com/mikewaynedotcom/the-sequence-shelf/commit/831418d) | 1797444536941352021 | 1QXfeiAWHtFKANAlhkCB |
 | Linden & Vey Realty | https://slate-sixtysix.vibepreview.app | [95834b5](https://github.com/mikewaynedotcom/slate-sixtysix/commit/95834b5) | 1795906355850604122 | bBro29pimjP20tGztycS |
-| Stoop & Key Realty | https://slate-sixtyfour.vibepreview.app | [eae85a8](https://github.com/mikewaynedotcom/slate-sixtyfour/commit/eae85a8) | 1795906355734975170 | bBro29pimjP20tGztycS |
+| Stoop & Key Realty | https://slate-sixtyfour.vibepreview.app | [40f760a](https://github.com/mikewaynedotcom/slate-sixtyfour/commit/40f760a) | 1795906355734975170 | bBro29pimjP20tGztycS |
 | Tendwell pitch deck | https://blank-slate-d34899ac.vibepreview.app | [aafa839](https://github.com/mikewaynedotcom/blank-slate-d34899ac/commit/aafa839) | 1795906357385360800 | bBro29pimjP20tGztycS |
 
 The Sequence Shelf: the checkout and the price are not part of this change. Do not test a purchase.
@@ -34,13 +34,11 @@ Every public page in the menu, not the dashboard.
 - Real estate: the home page shows floor plans (Linden & Vey) or neighborhoods (Stoop & Key) in place of listings.
 - Button text is easy to read. Several buttons had dark text on dark or white on lime, and that is fixed.
 - No empty gaps where a phone, email, host name or listen link used to be.
-- Photos load on Celeste Ward-Ames and Stoop & Key. They come from links that expire about January 12, 2027.
-  Saving them into each repo's `public/images/` keeps them: `node scripts/fetch-images.mjs`.
-- New 800 x 500 thumbnails are still needed for those two sites in `thumbnails/`.
+- Photos load on Celeste Ward-Ames and Stoop & Key. They are now saved in each repo's `public/images/`, so nothing expires.
 
 ## Checked before the push
 Types and builds pass on all 16. 136 page views at 1200 and 390 px: no page errors, no sideways scrolling and no
-leftover demo words. The photos above could not load in the test browser, so they were not seen.
+leftover demo words. The four saved photos on those two sites load at both widths.
 
 ## Left for the owner
 Each starter's README has the list under "What the owner fills in". Forms keep what a visitor sends only in the

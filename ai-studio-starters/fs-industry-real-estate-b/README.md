@@ -104,11 +104,8 @@ A listing without a photo shows its details on their own.
 - **`HIGHLEVEL_PIT` + `HIGHLEVEL_LOCATION_ID`** (optional secrets): every request is also
   sent to HighLevel as a contact (tags `website` and `request-<kind>`, so
   `request-open-house` and `request-showing`) with a note listing the answers.
-- **Photos:** `node scripts/fetch-images.mjs` downloads every image listed in
-  `src/lib/photo-sources.ts` into `public/images/` (the generated links expire after 30
-  days). **Run it once before launch.** The build machine could not reach the image host,
-  so `public/images/` is empty for now; until the script runs, `<Photo>` falls back to the
-  generated originals.
+- **Photos:** all three are saved in `public/images/`. To use your own, replace the file and keep
+  its name.
 
 Preview build: `npx vite build --config preview/vite.config.ts` writes a static copy to
 `preview-dist/`. There the dashboard is at `#/dashboard`; in the real app it is

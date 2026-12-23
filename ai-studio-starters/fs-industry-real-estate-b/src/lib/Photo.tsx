@@ -10,13 +10,13 @@ export function Photo({
 }: { name: string; alt: string } & ImgHTMLAttributes<HTMLImageElement>) {
   return (
     <img
-      src={PHOTO_SOURCES[name] ?? `/images/${name}`}
+      src={`${import.meta.env.BASE_URL ?? "/"}images/${name}`.replace(/\/\/images/, "/images")}
       alt={alt}
       decoding="async"
       onError={(e) => {
         const el = e.currentTarget;
-        const remote = `/images/${name}`;
-        if (el.dataset["fallback"] !== "1") {
+        const remote = PHOTO_SOURCES[name];
+        if (remote && el.dataset["fallback"] !== "1") {
           el.dataset["fallback"] = "1";
           el.src = remote;
         }
