@@ -2,8 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import Layout, { Arch } from "@/site/Layout";
 import { Photo } from "@/lib/Photo";
-import { BRAND } from "@/brand";
-import { EPISODES } from "@/site/episodes";
+import { BRAND, LISTEN_LINKS } from "@/brand";
+import { EPISODES, SUBJECTS } from "@/site/episodes";
 import { submitLead } from "@/lib/leads";
 
 export const Route = createFileRoute("/")({
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const latest = EPISODES[0]!;
+  const latest = EPISODES[0];
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "ok" | "err">("idle");
   async function onSubmit(e: FormEvent) {
@@ -35,7 +35,7 @@ function Home() {
       <section className="sw-row">
         <p className="sw-note">
           A podcast on faith and rest
-          <i>New episodes each week, placeholder schedule</i>
+          <i>For women who carry a lot</i>
         </p>
         <div className="sw-main">
           <h1>
@@ -46,15 +46,16 @@ function Home() {
             to slow down before the day asks for more.
           </p>
           <div className="sw-listen" style={{ marginTop: "2rem" }}>
-            <a className="sw-link" href={BRAND.listen.apple}>
-              Apple Podcasts
-            </a>
-            <a className="sw-link" href={BRAND.listen.spotify}>
-              Spotify
-            </a>
-            <a className="sw-link" href={BRAND.listen.youtube}>
-              YouTube
-            </a>
+            {LISTEN_LINKS.map((l) => (
+              <a key={l.label} className="sw-link" href={l.href}>
+                {l.label}
+              </a>
+            ))}
+            {LISTEN_LINKS.length === 0 && (
+              <Link to="/episodes" className="sw-link">
+                See what we talk about
+              </Link>
+            )}
           </div>
         </div>
         <div className="sw-aside">
@@ -69,29 +70,30 @@ function Home() {
 
       <section className="sw-row">
         <p className="sw-note">
-          Latest episode
-          <i>No. {latest.n}</i>
+          {latest ? "Latest episode" : "On the show"}
+          <i>{latest ? `No. ${latest.n}` : SUBJECTS[0].topic}</i>
         </p>
         <div className="sw-main">
-          <h2>{latest.title}</h2>
-          <p>{latest.summary}</p>
-          <div className="sw-player" aria-label="Episode player (design element)">
-            <span className="sw-play" aria-hidden="true">
-              <svg width="14" height="16" viewBox="0 0 14 16">
-                <path d="M1 1l12 7-12 7z" fill="currentColor" />
-              </svg>
-            </span>
-            <div>
-              <p className="sw-small">
-                {latest.topic} · {latest.minutes} min
-              </p>
-              <div className="sw-bar">
-                <span />
+          <h2>{latest ? latest.title : SUBJECTS[0].title}</h2>
+          <p>{latest ? latest.summary : SUBJECTS[0].summary}</p>
+          {latest && (
+            <div className="sw-player">
+              <span className="sw-play" aria-hidden="true">
+                <svg width="14" height="16" viewBox="0 0 14 16">
+                  <path d="M1 1l12 7-12 7z" fill="currentColor" />
+                </svg>
+              </span>
+              <div>
+                <p className="sw-small">{`${latest.topic} · ${latest.minutes} min`}</p>
+                <div className="sw-bar">
+                  <span />
+                </div>
               </div>
             </div>
-          </div>
+          )}
+
           <Link to="/episodes" className="sw-link">
-            All episodes
+            {latest ? "All episodes" : "All topics"}
           </Link>
         </div>
       </section>
@@ -99,44 +101,45 @@ function Home() {
       <section className="sw-row">
         <p className="sw-note">
           Why it exists
-          <i>A note from the host</i>
+          <i>A note from the show</i>
         </p>
         <div className="sw-main">
-          <h2>Rest is a practice. We practice it here.</h2>
+          <h2>Rest takes practice.</h2>
           <p>
             Most of us were taught to rest after the work is done. The work is never done. This show
-            is a weekly place to stop anyway, read a few verses slowly, and remember who holds the
-            day.
+            is a place to stop anyway, read a few verses slowly, and remember who holds the day.
           </p>
           <p>
             Each episode is short enough for a commute and quiet enough for the last cup of tea at
             night.
           </p>
           <Link to="/about" className="sw-link">
-            Meet {BRAND.host}
+            {BRAND.host ? `Meet ${BRAND.host}` : "More about the show"}
           </Link>
         </div>
         <div className="sw-aside">
-          <div className="sw-ph">Add a real listener note here, with her permission.</div>
+          <Arch caption="Dawn, before the wind." narrow>
+            <Photo name="still-water-dawn.webp" alt="Still lake water at dawn with reeds" />
+          </Arch>
         </div>
       </section>
 
       <section className="sw-row">
         <p className="sw-note">
-          Sunday letter
-          <i>One short note each week</i>
+          The letter
+          <i>One short note from the show</i>
         </p>
         <div className="sw-main">
-          <h2>A verse, a question, and the week's episode.</h2>
+          <h2>A verse, and a question to sit with.</h2>
           {state === "ok" ? (
             <p className="sw-ok" role="status">
-              Thank you. Your first letter arrives this Sunday.
+              Thank you. You're on the list.
             </p>
           ) : (
             <form
               onSubmit={onSubmit}
               className="sw-inline sw-field"
-              aria-label="Subscribe to the Sunday letter"
+              aria-label="Subscribe to the letter"
             >
               <label htmlFor="sub-email" style={{ width: "100%" }}>
                 Email address

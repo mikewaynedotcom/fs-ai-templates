@@ -13,25 +13,27 @@ function About() {
     <Layout>
       <section className="lb-about">
         <div className="lb-about-copy">
-          <p className="lb-kicker">About the host</p>
-          <h1 className="lb-display lb-display-sm">Hi, I'm {BRAND.host}.</h1>
+          <p className="lb-kicker">{BRAND.host ? "About the host" : "About the show"}</p>
+          <h1 className="lb-display lb-display-sm">
+            {BRAND.host ? `Hi, I'm ${BRAND.host}.` : "A show for the second start."}
+          </h1>
           <p className="lb-lede">
-            Replace this with your own story. Where you worked before, the year you decided to
-            change, and what you do now.
+            Late Bloomers Radio is for women who are changing careers after forty, and for the ones
+            still deciding.
           </p>
           <p>
-            I started this show because every career story I could find began at twenty-five. Mine
-            began much later. So did the stories of most women I know.
+            Most career stories begin at twenty-five. Plenty of good ones begin much later, after
+            the children, the layoff or the birthday that made somebody stop and think.
           </p>
           <p>
-            Each week I sit down with one woman who made the change after forty. We talk about the
-            moment she knew, the people who doubted her, the money, and the first year.
+            Each conversation is with one woman who made the change after forty. She talks about the
+            moment she knew, and then she gets honest about the money and the first year.
           </p>
         </div>
         <figure className="lb-about-photo">
           <Photo
             name="host-kitchen-table.webp"
-            alt="The host recording at her kitchen table"
+            alt="A woman recording at a kitchen table"
             width={1024}
             height={1536}
           />
@@ -39,28 +41,27 @@ function About() {
       </section>
       <Wave className="lb-rule" />
       <section className="lb-timeline">
-        <h2 className="lb-h2">The short version</h2>
+        <h2 className="lb-h2">How a conversation goes</h2>
         <ol>
           <li>
-            <span>Year</span>
-            <p>Placeholder. Your first career, in one line.</p>
+            <span>Before</span>
+            <p>The career she built first, and what it gave her.</p>
           </li>
           <li>
-            <span>Year</span>
-            <p>Placeholder. The moment you knew it was time.</p>
+            <span>The turn</span>
+            <p>The day she knew it was time, and who she told.</p>
           </li>
           <li>
-            <span>Year</span>
-            <p>Placeholder. What you started, and how.</p>
+            <span>Money</span>
+            <p>What the change cost, and how she covered it.</p>
           </li>
           <li>
-            <span>Year</span>
-            <p>Placeholder. The first episode of the show.</p>
+            <span>Year one</span>
+            <p>The slow parts, the good surprises, and what she would do sooner.</p>
           </li>
         </ol>
       </section>
       <section className="lb-notes">
-        <div className="lb-placeholder">Add a real press mention here only if it exists.</div>
         <Link to="/work-with-me" className="lb-arrow">
           Coaching and speaking
         </Link>

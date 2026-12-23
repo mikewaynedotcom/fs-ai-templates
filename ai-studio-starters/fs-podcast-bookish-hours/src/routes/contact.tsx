@@ -4,6 +4,15 @@ import Layout from "@/site/Layout";
 import { BRAND } from "@/brand";
 import { submitLead } from "@/lib/leads";
 
+/** Contact rows. The email, phone and Instagram rows show once src/brand.ts is filled in. */
+const DESK = [
+  { label: "Books", value: "Suggest a title for the show" },
+  { label: "Guests", value: "Authors, translators and librarians" },
+  { label: "Email", value: BRAND.email },
+  { label: "Phone", value: BRAND.phone },
+  { label: "Instagram", value: BRAND.instagram },
+].filter((d) => d.value);
+
 export const Route = createFileRoute("/contact")({
   head: () => ({ meta: [{ title: `Contact · ${BRAND.name}` }] }),
   component: Contact,
@@ -57,7 +66,7 @@ function Contact() {
           {state === "ok" ? (
             <div className="ok" role="status">
               <strong>Thank you. Your note is in.</strong>
-              <p style={{ margin: "6px 0 0" }}>We reply within a week, usually sooner.</p>
+              <p style={{ margin: "6px 0 0" }}>We reply by email.</p>
             </div>
           ) : (
             <form className="form" onSubmit={onSubmit}>
@@ -102,21 +111,15 @@ function Contact() {
           )}
           <aside className="due" style={{ maxWidth: "none" }}>
             <h3>Reference desk</h3>
-            <div className="sub">Placeholder details. Replace in src/brand.ts</div>
+            <div className="sub">How to reach us</div>
             <table>
               <tbody>
-                <tr>
-                  <th scope="row">Email</th>
-                  <td>{BRAND.email}</td>
-                </tr>
-                <tr>
-                  <th scope="row">Phone</th>
-                  <td>{BRAND.phone}</td>
-                </tr>
-                <tr>
-                  <th scope="row">Instagram</th>
-                  <td>{BRAND.instagram}</td>
-                </tr>
+                {DESK.map((d) => (
+                  <tr key={d.label}>
+                    <th scope="row">{d.label}</th>
+                    <td>{d.value}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </aside>

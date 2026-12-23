@@ -1,14 +1,56 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { BRAND } from "@/brand";
 import { Layout } from "@/site/Layout";
-import { JCard } from "@/site/JCard";
-import { EPISODES, TOPICS } from "@/site/data";
+import { JCard, QuestionCard } from "@/site/JCard";
+import { EPISODES, SUBJECTS, TOPICS } from "@/site/data";
 
 export const Route = createFileRoute("/episodes")({
-  head: () => ({ meta: [{ title: `Episodes · ${BRAND.name}` }] }),
-  component: Episodes,
+  head: () => ({
+    meta: [{ title: `${EPISODES.length > 0 ? "Episodes" : "Questions we ask"} · ${BRAND.name}` }],
+  }),
+  component: EPISODES.length > 0 ? Episodes : Topics,
 });
+
+/** Shown until the first episode is added. */
+function Topics() {
+  return (
+    <Layout>
+      <section className="mm-phero">
+        <div className="mm-wrap">
+          <p className="mm-eyebrow" style={{ color: "var(--mm-teal)" }}>
+            Questions we ask
+          </p>
+          <h1 className="mm-d">What's on your tape?</h1>
+          <p className="lede">
+            Every guest builds a mixtape by answering questions like these. Read them slowly. You
+            may find you already know your first track.
+          </p>
+        </div>
+      </section>
+      <section className="mm-sec">
+        <div className="mm-wrap">
+          <div className="mm-jgrid">
+            {SUBJECTS.map((s, i) => (
+              <QuestionCard key={s.title} item={s} n={i + 1} />
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="mm-sec mm-band-mustard">
+        <div className="mm-wrap">
+          <h2 className="mm-d">Ready to share yours?</h2>
+          <p style={{ maxWidth: "40ch" }}>
+            Send us your first song and the story that goes with it. That is all a pitch needs.
+          </p>
+          <Link to="/contact" className="mm-btn">
+            Pitch your mixtape
+          </Link>
+        </div>
+      </section>
+    </Layout>
+  );
+}
 
 function Episodes() {
   const [topic, setTopic] = useState<string>("All");
@@ -31,8 +73,7 @@ function Episodes() {
           </p>
           <h1 className="mm-d">Every tape so far.</h1>
           <p className="lede">
-            These are sample episodes. Replace them in src/site/data.ts with your real titles,
-            guests and run times.
+            Pick a subject, or search for the song you remember somebody mentioning.
           </p>
         </div>
       </section>

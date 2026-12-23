@@ -1,6 +1,14 @@
 import { useMemo, useState } from "react";
 import { submitLead } from "@/lib/leads";
-import { FIRST, LISTINGS, SHOWING_TIMES, findListing, showingDays, type Listing } from "./listings";
+import {
+  FIRST,
+  LISTINGS,
+  REASONS,
+  SHOWING_TIMES,
+  findListing,
+  showingDays,
+  type Listing,
+} from "./listings";
 
 type Contact = { name: string; email: string; phone: string };
 
@@ -22,17 +30,23 @@ export default function ShowingPicker({
   idPrefix?: string;
 }) {
   const days = useMemo(() => showingDays(), []);
-  const [slug, setSlug] = useState(initial?.slug ?? FIRST.slug);
+  const [slug, setSlug] = useState(initial?.slug ?? FIRST?.slug ?? "");
+  const [reason, setReason] = useState(REASONS[0] ?? "");
   const [day, setDay] = useState<string | null>(null);
   const [time, setTime] = useState<string | null>(null);
   const [form, setForm] = useState<Contact>(contact ?? { name: "", email: "", phone: "" });
-  const [errors, setErrors] = useState<Partial<Record<"day" | "time" | "name" | "email", string>>>({});
+  const [errors, setErrors] = useState<Partial<Record<"day" | "time" | "name" | "email", string>>>(
+    {},
+  );
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [problem, setProblem] = useState<string | null>(null);
 
   const listing = findListing(slug) ?? FIRST;
   const chosenDay = days.find((d) => d.key === day);
-  const slotLabel = chosenDay && time ? `${chosenDay.date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}, ${time}` : "";
+  const slotLabel =
+    chosenDay && time
+      ? `${chosenDay.date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}, ${time}`
+      : "";
 
   async function send() {
     const e: Partial<Record<"day" | "time" | "name" | "email", string>> = {};
@@ -53,11 +67,15 @@ export default function ShowingPicker({
         email: form.email.trim(),
         ...(form.phone.trim() ? { phone: form.phone.trim() } : {}),
         details: {
-          listing: `${listing.title}, ${listing.neighborhood}`,
-          listing_slug: listing.slug,
+          ...(listing
+            ? {
+                listing: `${listing.title}, ${listing.neighborhood}`,
+                listing_slug: listing.slug,
+                host_agent: listing.agent,
+              }
+            : { listing: reason, listing_slug: "" }),
           slot: `${day} ${time}`,
           slot_label: slotLabel,
-          host_agent: listing.agent,
           booked_from: origin,
         },
         source: origin === "open-house" ? "open house" : "website",
@@ -72,11 +90,11 @@ export default function ShowingPicker({
   if (state === "done") {
     return (
       <div className="lv-showing lv-showing--done" role="status">
-        <p className="lv-smallcaps">Showing requested</p>
+        <p className="lv-smallcaps">{listing ? "Showing requested" : "Time requested"}</p>
         <p className="lv-showing__confirm">{slotLabel}</p>
         <p>
-          {listing.agent} will confirm by email{form.phone ? " or text" : ""} within a few hours. If the time doesn't work, we'll offer the
-          closest one that does.
+          {listing ? listing.agent : "We"} will confirm by email{form.phone ? " or text" : ""}. If
+          the time doesn't work, we'll offer the closest one that does.
         </p>
       </div>
     );
@@ -84,7 +102,21 @@ export default function ShowingPicker({
 
   return (
     <div className="lv-showing">
-      {!initial && (
+      {!listing && (
+        <div className="lv-field">
+          <label htmlFor={`${idPrefix}-reason`}>How can we help?</label>
+          <select
+            id={`${idPrefix}-reason`}
+            value={reason}
+            onChange={(e) => setReason(e.target.value)}
+          >
+            {REASONS.map((r) => (
+              <option key={r}>{r}</option>
+            ))}
+          </select>
+        </div>
+      )}
+      {listing && !initial && (
         <div className="lv-field">
           <label htmlFor={`${idPrefix}-listing`}>Which home?</label>
           <select id={`${idPrefix}-listing`} value={slug} onChange={(e) => setSlug(e.target.value)}>
@@ -102,7 +134,13 @@ export default function ShowingPicker({
         <div className="lv-days__row">
           {days.map((d) => (
             <label key={d.key} className={`lv-day ${day === d.key ? "is-on" : ""}`}>
-              <input type="radio" name={`${idPrefix}-day`} value={d.key} checked={day === d.key} onChange={() => setDay(d.key)} />
+              <input
+                type="radio"
+                name={`${idPrefix}-day`}
+                value={d.key}
+                checked={day === d.key}
+                onChange={() => setDay(d.key)}
+              />
               <span className="lv-day__wd">{d.weekday}</span>
               <span className="lv-day__n">{d.day}</span>
               <span className="lv-day__m">{d.month}</span>
@@ -117,7 +155,13 @@ export default function ShowingPicker({
         <div className="lv-times__row">
           {SHOWING_TIMES.map((t) => (
             <label key={t} className={`lv-chip ${time === t ? "is-on" : ""}`}>
-              <input type="radio" name={`${idPrefix}-time`} value={t} checked={time === t} onChange={() => setTime(t)} />
+              <input
+                type="radio"
+                name={`${idPrefix}-time`}
+                value={t}
+                checked={time === t}
+                onChange={() => setTime(t)}
+              />
               {t}
             </label>
           ))}
@@ -167,12 +211,27 @@ export default function ShowingPicker({
         </div>
       )}
 
-      {problem && <p className="lv-error" role="alert">{problem}</p>}
+      {problem && (
+        <p className="lv-error" role="alert">
+          {problem}
+        </p>
+      )}
       <div className="lv-showing__foot">
-        <button type="button" className="lv-btn lv-btn--solid" onClick={send} disabled={state === "sending"}>
+        <button
+          type="button"
+          className="lv-btn lv-btn--solid"
+          onClick={send}
+          disabled={state === "sending"}
+        >
           {state === "sending" ? "Sending…" : "Request this time"}
         </button>
-        <p className="lv-hint">{slotLabel ? `${slotLabel} at ${listing.title.toLowerCase()}` : "Showings run about thirty minutes."}</p>
+        <p className="lv-hint">
+          {!slotLabel
+            ? "Plan on about thirty minutes."
+            : listing
+              ? `${slotLabel} at ${listing.title.toLowerCase()}`
+              : slotLabel}
+        </p>
       </div>
     </div>
   );

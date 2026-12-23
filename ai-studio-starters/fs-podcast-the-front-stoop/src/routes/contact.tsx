@@ -46,17 +46,24 @@ function Contact() {
             <p className="kicker">Letters to the stoop</p>
             <h1 className="h1">Write to the show.</h1>
             <p className="deck" style={{ marginTop: "1rem" }}>
-              Pitch a story, suggest a neighbor or ask about sponsorship. Every note is read by{" "}
-              {BRAND.host}.
+              Pitch a story, suggest a neighbor or ask about sponsorship. Every note gets read.
             </p>
             <dl style={{ marginTop: "2rem", fontFamily: "var(--display)" }}>
-              <dt className="byline">Email</dt>
-              <dd style={{ margin: "0 0 1rem" }}>
-                <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
-              </dd>
-              <dt className="byline">Phone</dt>
-              <dd style={{ margin: "0 0 1rem" }}>{BRAND.phone}</dd>
-              <dt className="byline">Recording from</dt>
+              {BRAND.email && (
+                <>
+                  <dt className="byline">Email</dt>
+                  <dd style={{ margin: "0 0 1rem" }}>
+                    <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
+                  </dd>
+                </>
+              )}
+              {BRAND.phone && (
+                <>
+                  <dt className="byline">Phone</dt>
+                  <dd style={{ margin: "0 0 1rem" }}>{BRAND.phone}</dd>
+                </>
+              )}
+              <dt className="byline">Recording in</dt>
               <dd style={{ margin: 0 }}>{BRAND.borough}</dd>
             </dl>
           </div>
@@ -64,9 +71,7 @@ function Contact() {
             {state === "done" ? (
               <div className="notice" role="status">
                 <h3>Thank you. Your note is in.</h3>
-                <p style={{ margin: 0 }}>
-                  {BRAND.host} reads every message and replies within a week, usually sooner.
-                </p>
+                <p style={{ margin: 0 }}>The reply will come by email.</p>
               </div>
             ) : (
               <form className="form" onSubmit={onSubmit}>
@@ -106,7 +111,10 @@ function Contact() {
                 {state === "error" && (
                   <div className="notice err" role="alert">
                     <h3>That didn't send.</h3>
-                    <p style={{ margin: 0 }}>Please try again, or email {BRAND.email} directly.</p>
+                    <p style={{ margin: 0 }}>
+                      Please try again
+                      {BRAND.email && `, or email ${BRAND.email} directly`}.
+                    </p>
                   </div>
                 )}
                 <div>

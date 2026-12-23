@@ -1,4 +1,5 @@
-// SAMPLE episodes. Every title, guest and run time here is a placeholder: replace with your real episodes.
+// Published episodes, newest first. While this list is empty, Home and /episodes show the
+// subjects the show covers (SUBJECTS below). Add an episode and the episode layouts take over.
 export type Episode = {
   n: number;
   title: string;
@@ -10,87 +11,43 @@ export type Episode = {
   color: "mustard" | "teal" | "tomato";
 };
 export const TOPICS = ["All", "New mothers", "Teens", "Grief", "Work", "Joy"] as const;
-export const EPISODES: Episode[] = [
+export const EPISODES: Episode[] = [];
+
+/** What the show talks about. True with or without published episodes. */
+export const SUBJECTS = [
   {
-    n: 12,
-    title: "The song on repeat in the delivery room",
-    guest: "Sample guest name",
-    topic: "New mothers",
     side: "A",
-    runtime: "48:12",
-    blurb:
-      "Placeholder episode. A first-time mother on the one song she played for nineteen hours.",
+    topic: "New mothers",
+    title: "What was playing when the baby came home?",
+    blurb: "The song from the first long nights, and the woman you were while it played.",
     color: "tomato",
   },
   {
-    n: 11,
-    title: "Car rides were our only real talks",
-    guest: "Sample guest name",
-    topic: "Teens",
     side: "A",
-    runtime: "52:40",
-    blurb: "Placeholder episode. How a shared playlist kept a mother and her son speaking.",
-    color: "teal",
-  },
-  {
-    n: 10,
-    title: "My mother's records, after",
-    guest: "Sample guest name",
-    topic: "Grief",
-    side: "B",
-    runtime: "41:05",
-    blurb: "Placeholder episode. Sorting a parent's collection and keeping six albums.",
-    color: "mustard",
-  },
-  {
-    n: 9,
-    title: "Back to work with headphones on",
-    guest: "Sample guest name",
-    topic: "Work",
-    side: "A",
-    runtime: "38:27",
-    blurb: "Placeholder episode. The commute soundtrack that carried a return from leave.",
-    color: "teal",
-  },
-  {
-    n: 8,
-    title: "Kitchen dancing counts",
-    guest: "Sample guest name",
     topic: "Joy",
-    side: "B",
-    runtime: "44:50",
-    blurb: "Placeholder episode. A family's Friday night song and why nobody skips it.",
-    color: "tomato",
-  },
-  {
-    n: 7,
-    title: "Lullabies I made up at 3 a.m.",
-    guest: "Sample guest name",
-    topic: "New mothers",
-    side: "B",
-    runtime: "36:18",
-    blurb:
-      "Placeholder episode. Half-remembered tunes, invented lyrics and the sleep that followed.",
+    title: "Which song starts a kitchen dance?",
+    blurb: "The one that gets everybody up, even with dinner on the stove.",
     color: "mustard",
   },
   {
-    n: 6,
-    title: "She stole my band T-shirt",
-    guest: "Sample guest name",
-    topic: "Teens",
-    side: "B",
-    runtime: "50:02",
-    blurb: "Placeholder episode. When your daughter discovers the music you loved at her age.",
-    color: "mustard",
-  },
-  {
-    n: 5,
-    title: "The hymn I still can't sing",
-    guest: "Sample guest name",
-    topic: "Grief",
     side: "A",
-    runtime: "47:33",
-    blurb: "Placeholder episode. Faith, loss and the verse that stays unsung.",
+    topic: "Work",
+    title: "What did you play on the way back to work?",
+    blurb: "The commute, the pump bag and the track that got you through the door.",
     color: "teal",
   },
-];
+  {
+    side: "B",
+    topic: "Teens",
+    title: "What do you two still agree on in the car?",
+    blurb: "A shared playlist can keep a mother and her teenager talking.",
+    color: "teal",
+  },
+  {
+    side: "B",
+    topic: "Grief",
+    title: "Which song do you skip, and why?",
+    blurb: "The hymn or the record that belongs to someone you miss.",
+    color: "tomato",
+  },
+] as const;

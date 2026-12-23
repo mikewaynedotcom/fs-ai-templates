@@ -71,13 +71,10 @@ export default function Home() {
             <sup>3</sup>A short call first, so the message fits your women and your weekend.
           </aside>
           <p>
-            Send a few details about your event. Joanna or her team replies within two business days
-            with availability and next steps. She prepares with your theme, prays over the room and
+            Send a few details about your event. Joanna or her team replies by email with
+            availability and next steps. She prepares with your theme, prays over the room and
             arrives ready to serve your schedule.
           </p>
-          <div className="ph" style={{ margin: "2rem 0" }}>
-            Add a real quote from an event planner here, with her name and event.
-          </div>
           <Link to="/book" className="btn">
             Start a booking inquiry
           </Link>

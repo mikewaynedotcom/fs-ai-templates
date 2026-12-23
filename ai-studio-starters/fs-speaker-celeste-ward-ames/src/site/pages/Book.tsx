@@ -123,9 +123,7 @@ export default function Book() {
           Bring Celeste <em>to your stage.</em>
         </h1>
         <div className="hero-meta">
-          <p className="lede">
-            Tell us about your event. Her team replies within two business days.
-          </p>
+          <p className="lede">Tell us about your event. Her team replies by email.</p>
         </div>
       </section>
       <section className="sec" aria-label="Booking inquiry form">
@@ -137,8 +135,7 @@ export default function Book() {
                 Thank you. Your inquiry is in.
               </h2>
               <p className="lede">
-                Celeste's team will reply to {f.email} within two business days with availability
-                and next steps.
+                Celeste's team will reply to {f.email} with availability and next steps.
               </p>
               <Link to="/talks" className="btn btn-line">
                 Browse the talks

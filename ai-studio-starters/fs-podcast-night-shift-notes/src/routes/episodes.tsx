@@ -2,12 +2,43 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Band, Layout } from "@/site/Layout";
 import { BRAND } from "@/brand";
-import { EPISODES, TOPICS } from "@/site/episodes";
+import { EPISODES, SUBJECTS, TOPICS } from "@/site/episodes";
 
 export const Route = createFileRoute("/episodes")({
-  head: () => ({ meta: [{ title: `Episodes · ${BRAND.name}` }] }),
-  component: Episodes,
+  head: () => ({
+    meta: [{ title: `${EPISODES.length > 0 ? "Episodes" : "What we talk about"} · ${BRAND.name}` }],
+  }),
+  component: EPISODES.length > 0 ? Episodes : Topics,
 });
+
+/** Shown until the first episode is added. */
+function Topics() {
+  return (
+    <Layout>
+      <Band time="19:00" label="Topics">
+        <p className="ns-eyebrow">On the show</p>
+        <h1 className="ns-display ns-h2" style={{ fontSize: "clamp(2.4rem,5vw,4.2rem)" }}>
+          What we talk about.
+        </h1>
+        <p className="ns-muted ns-prose">
+          The parts of night work that rarely make it into the training manual.
+        </p>
+        <ul className="ns-eps">
+          {SUBJECTS.map((s, i) => (
+            <li key={s.topic} className="ns-ep">
+              <span className="ns-ep-no">{i + 1}</span>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.summary}</p>
+              </div>
+              <span className="ns-tag">{s.topic}</span>
+            </li>
+          ))}
+        </ul>
+      </Band>
+    </Layout>
+  );
+}
 
 function Episodes() {
   const [topic, setTopic] = useState<string>("All");
@@ -28,9 +59,7 @@ function Episodes() {
         <h1 className="ns-display ns-h2" style={{ fontSize: "clamp(2.4rem,5vw,4.2rem)" }}>
           The full schedule.
         </h1>
-        <p className="ns-muted ns-prose">
-          The episodes below are samples. Replace them with your own in src/site/episodes.ts.
-        </p>
+        <p className="ns-muted ns-prose">Pick a subject, or search for a word you remember.</p>
         <div className="ns-field" style={{ maxWidth: "26rem", marginTop: "1.5rem" }}>
           <label htmlFor="ep-q">Search episodes</label>
           <input

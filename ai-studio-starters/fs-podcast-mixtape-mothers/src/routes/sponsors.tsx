@@ -43,8 +43,8 @@ function Sponsors() {
           </p>
           <h1 className="mm-d">Sponsor a side of the tape.</h1>
           <p className="lede">
-            We partner with a small number of brands that make family life easier. Every read is in{" "}
-            {BRAND.host}'s own voice, and only for products she would hand to a friend.
+            We partner with brands that make family life easier. If we would hand it to a friend, we
+            are glad to talk about it on the show.
           </p>
         </div>
       </section>
@@ -54,21 +54,18 @@ function Sponsors() {
             <div style={{ background: "var(--mm-mustard)" }}>
               <p className="mm-eyebrow">Side A</p>
               <h3>Opening read</h3>
-              <p>A host-read message before the first song of the episode. Set your price here.</p>
+              <p>A host-read message before the first song of the episode.</p>
             </div>
             <div>
               <p className="mm-eyebrow">Side B</p>
               <h3>Mid-tape read</h3>
-              <p>A longer story-led read at the turnover point. Set your price here.</p>
+              <p>A longer story-led read at the turnover point.</p>
             </div>
             <div>
               <p className="mm-eyebrow">Liner notes</p>
               <h3>Newsletter feature</h3>
-              <p>A short note in the email that goes out with each episode. Set your price here.</p>
+              <p>A short note in the letter we send to listeners.</p>
             </div>
-          </div>
-          <div className="mm-placeholder" style={{ marginTop: "1.5rem" }}>
-            Your sponsor's logo. Add past partners here only with their permission.
           </div>
         </div>
       </section>
@@ -79,13 +76,12 @@ function Sponsors() {
               Start a sponsorship conversation.
             </h2>
             <p style={{ maxWidth: "36ch" }}>
-              Tell us about your brand and timing. You will hear back within a week with the media
-              kit and open dates.
+              Tell us about your brand and timing. We reply by email with prices and open dates.
             </p>
           </div>
           {state === "ok" ? (
             <p className="mm-alert ok" role="status">
-              Thank you. Your inquiry is in, and a reply with the media kit is on its way.
+              Thank you. Your inquiry is in, and we will reply by email.
             </p>
           ) : (
             <form className="mm-form" onSubmit={onSubmit}>

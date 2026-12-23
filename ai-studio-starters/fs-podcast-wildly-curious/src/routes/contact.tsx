@@ -28,8 +28,8 @@ function Contact() {
           <div className="wc-side wc-prose">
             <p>Pick a reason so your note reaches the right pile.</p>
             <p>
-              <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
-              <br />
+              {BRAND.email && <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>}
+              {BRAND.email && BRAND.phone && <br />}
               {BRAND.phone}
             </p>
           </div>

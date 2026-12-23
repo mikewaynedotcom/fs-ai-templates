@@ -1,12 +1,13 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { BRAND } from "@/brand";
+import { BRAND, LISTEN_LINKS } from "@/brand";
+import { EPISODES } from "@/site/episodes";
 import "./site.css";
 
 const NAV = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
-  { to: "/episodes", label: "Episodes" },
+  { to: "/episodes", label: EPISODES.length > 0 ? "Episodes" : "Questions" },
   { to: "/sponsors", label: "Sponsors" },
   { to: "/contact", label: "Contact" },
 ] as const;
@@ -57,33 +58,39 @@ export function Layout({ children }: { children: ReactNode }) {
             <div>
               <h4>The show</h4>
               <p style={{ margin: 0, maxWidth: "30em" }}>
-                Interviews with women who build companies, hosted by {BRAND.host}. New conversations
-                most weeks.
+                Interviews with women who build companies.
+                {BRAND.host && ` Hosted by ${BRAND.host}.`}
               </p>
             </div>
             <div>
-              <h4>Listen</h4>
+              <h4>{LISTEN_LINKS.length > 0 ? "Listen" : "Pages"}</h4>
               <ul>
-                <li>
-                  <a href={BRAND.listen.apple}>Apple Podcasts</a>
-                </li>
-                <li>
-                  <a href={BRAND.listen.spotify}>Spotify</a>
-                </li>
-                <li>
-                  <a href={BRAND.listen.youtube}>YouTube</a>
-                </li>
+                {LISTEN_LINKS.map((l) => (
+                  <li key={l.label}>
+                    <a href={l.href}>{l.label}</a>
+                  </li>
+                ))}
+                {LISTEN_LINKS.length === 0 &&
+                  NAV.slice(1, 4).map((n) => (
+                    <li key={n.to}>
+                      <Link to={n.to}>{n.label}</Link>
+                    </li>
+                  ))}
               </ul>
             </div>
             <div>
               <h4>Reach us</h4>
               <ul>
-                <li>
-                  <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
-                </li>
-                <li>
-                  <a href={BRAND.instagramUrl}>{BRAND.instagram}</a>
-                </li>
+                {BRAND.email && (
+                  <li>
+                    <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
+                  </li>
+                )}
+                {BRAND.instagram && BRAND.instagramUrl && (
+                  <li>
+                    <a href={BRAND.instagramUrl}>{BRAND.instagram}</a>
+                  </li>
+                )}
                 <li>
                   <Link to="/contact">Pitch a guest</Link>
                 </li>
@@ -91,7 +98,7 @@ export function Layout({ children }: { children: ReactNode }) {
             </div>
           </div>
           <p style={{ fontSize: 14, color: "var(--fd-mute)", marginTop: 40 }}>
-            &copy; {new Date().getFullYear()} {BRAND.name}. Contact details shown are placeholders.
+            &copy; {new Date().getFullYear()} {BRAND.name}
           </p>
         </div>
       </footer>

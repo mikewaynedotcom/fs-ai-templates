@@ -1,4 +1,5 @@
-// PLACEHOLDER episodes. Replace with your real episodes (or load them from your RSS feed).
+// Published episodes, newest first. While this list is empty, Home and /episodes show the
+// subjects the show covers (SUBJECTS below). Add an episode and the episode layouts take over.
 export type Episode = {
   no: number;
   title: string;
@@ -16,61 +17,35 @@ export const TOPICS = [
   "Body and energy",
 ] as const;
 
-export const EPISODES: Episode[] = [
+export const EPISODES: Episode[] = [];
+
+type Subject = { topic: string; title: string; summary: string };
+
+/** What the show talks about. True with or without published episodes. */
+export const SUBJECTS: [Subject, ...Subject[]] = [
   {
-    no: 12,
-    title: "Sample episode: the first ninety days of something new",
     topic: "Starting over",
-    minutes: 42,
-    summary: "Placeholder summary. Replace with one or two plain sentences about the episode.",
+    title: "The first ninety days of something new",
+    summary: "What to do first, what can wait, and how to tell that it is working.",
   },
   {
-    no: 11,
-    title: "Sample episode: pricing your work when you feel new",
     topic: "Money",
-    minutes: 38,
-    summary: "Placeholder summary. Replace with one or two plain sentences about the episode.",
+    title: "Pricing your work when you feel new",
+    summary: "Charging for what you already know, even when the business card is brand new.",
   },
   {
-    no: 10,
-    title: "Sample episode: telling your family you are changing course",
     topic: "Confidence",
-    minutes: 35,
-    summary: "Placeholder summary. Replace with one or two plain sentences about the episode.",
+    title: "Telling your family you are changing course",
+    summary: "How to say it plainly, and what to do when the people you love are nervous.",
   },
   {
-    no: 9,
-    title: "Sample episode: leaving a long career on good terms",
     topic: "Work",
-    minutes: 47,
-    summary: "Placeholder summary. Replace with one or two plain sentences about the episode.",
+    title: "Leaving a long career on good terms",
+    summary: "Timing, goodbyes and the relationships worth carrying with you.",
   },
   {
-    no: 8,
-    title: "Sample episode: building a week that leaves room for rest",
     topic: "Body and energy",
-    minutes: 31,
-    summary: "Placeholder summary. Replace with one or two plain sentences about the episode.",
-  },
-  {
-    no: 7,
-    title: "Sample episode: a guest conversation about starting at sixty",
-    topic: "Starting over",
-    minutes: 51,
-    summary: "Placeholder summary. Replace with one or two plain sentences about the episode.",
-  },
-  {
-    no: 6,
-    title: "Sample episode: the savings conversation nobody has",
-    topic: "Money",
-    minutes: 40,
-    summary: "Placeholder summary. Replace with one or two plain sentences about the episode.",
-  },
-  {
-    no: 5,
-    title: "Sample episode: going back to school as the oldest in the room",
-    topic: "Work",
-    minutes: 44,
-    summary: "Placeholder summary. Replace with one or two plain sentences about the episode.",
+    title: "Building a week that leaves room for rest",
+    summary: "Planning around the energy you have now, with rest already on the calendar.",
   },
 ];

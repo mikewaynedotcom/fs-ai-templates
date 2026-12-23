@@ -123,7 +123,7 @@ export default function Book() {
               Thank you, <em>{v("name").split(" ")[0]}.</em>
             </h1>
             <aside className="note">
-              <sup>1</sup>Check your inbox for a reply within two business days.
+              <sup>1</sup>The reply will come to your inbox.
             </aside>
             <p className="lede illum">
               Your note about {v("event")} has reached Joanna's team. You will hear back with
@@ -147,7 +147,7 @@ export default function Book() {
             Tell her about <em>your gathering.</em>
           </h1>
           <aside className="note">
-            <sup>1</sup>Replies within two business days. No obligation.
+            <sup>1</sup>Replies come by email. No obligation.
           </aside>
           <p className="lede illum">
             A few details help Joanna check her calendar and suggest the right message. Anything you

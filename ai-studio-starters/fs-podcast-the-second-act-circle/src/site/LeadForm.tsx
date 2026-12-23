@@ -48,7 +48,7 @@ export function ContactForm() {
     return (
       <div className="sa-status sa-status-ok" role="status">
         <p className="sa-h3">Thank you. Your note is in.</p>
-        <p style={{ margin: 0 }}>We read every message and reply within a week.</p>
+        <p style={{ margin: 0 }}>We read every message and reply by email.</p>
         <button
           type="button"
           className="sa-link"

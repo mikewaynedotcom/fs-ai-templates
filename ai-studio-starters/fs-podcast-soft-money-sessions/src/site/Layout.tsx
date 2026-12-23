@@ -1,12 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { BRAND } from "@/brand";
+import { BRAND, LISTEN_LINKS } from "@/brand";
+import { EPISODES } from "@/site/episodes";
 import "./site.css";
 
 const NAV = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
-  { to: "/episodes", label: "Episodes" },
+  { to: "/episodes", label: EPISODES.length > 0 ? "Episodes" : "Topics" },
   { to: "/sponsors", label: "Sponsors" },
   { to: "/contact", label: "Contact" },
 ] as const;
@@ -54,16 +55,20 @@ export function Layout({ children }: { children: ReactNode }) {
             <div>
               <h4>The show</h4>
               <p style={{ margin: 0, maxWidth: 380 }}>
-                Calm money conversations for women. A new episode most weeks, hosted by {BRAND.host}
-                .
+                Calm money conversations for women, one topic at a time.
+                {BRAND.host && ` Hosted by ${BRAND.host}.`}
               </p>
             </div>
-            <div>
-              <h4>Listen</h4>
-              <a href={BRAND.listen.apple}>Apple Podcasts</a>
-              <a href={BRAND.listen.spotify}>Spotify</a>
-              <a href={BRAND.listen.youtube}>YouTube</a>
-            </div>
+            {LISTEN_LINKS.length > 0 && (
+              <div>
+                <h4>Listen</h4>
+                {LISTEN_LINKS.map((l) => (
+                  <a key={l.label} href={l.href}>
+                    {l.label}
+                  </a>
+                ))}
+              </div>
+            )}
             <div>
               <h4>Pages</h4>
               {NAV.map((n) => (
@@ -77,9 +82,9 @@ export function Layout({ children }: { children: ReactNode }) {
             <span>
               © {new Date().getFullYear()} {BRAND.name}
             </span>
-            <span>
-              {BRAND.email} · {BRAND.instagram}
-            </span>
+            {(BRAND.email || BRAND.instagram) && (
+              <span>{[BRAND.email, BRAND.instagram].filter(Boolean).join(" · ")}</span>
+            )}
           </div>
         </div>
       </footer>

@@ -1,62 +1,37 @@
-// PLACEHOLDER episodes. Replace with your real episode list.
+// Published episodes, newest first. While this list is empty, Home and /episodes show the
+// subjects the show covers (SUBJECTS below). Add an episode and the episode layouts take over.
 export type Episode = { no: number; title: string; summary: string; topic: string; length: string };
 export const TOPICS = ["Rest", "Work life", "Family", "Money", "Stories"] as const;
-export const EPISODES: Episode[] = [
+export const EPISODES: Episode[] = [];
+
+type Subject = { topic: string; title: string; summary: string };
+
+/** What the show talks about. True with or without published episodes. */
+export const SUBJECTS: [Subject, ...Subject[]] = [
   {
-    no: 12,
-    title: "Sample episode: sleeping when the sun is up",
+    topic: "Rest",
+    title: "Sleeping when the sun is up",
+    summary: "Blackout curtains, a wind-down routine and letting go of the guilt about napping.",
+  },
+  {
+    topic: "Work life",
+    title: "What a good handoff sounds like",
+    summary: "Passing on what matters at the end of a shift, and why it protects you.",
+  },
+  {
+    topic: "Family",
+    title: "Missing the school play",
     summary:
-      "Placeholder summary. Blackout curtains, a wind-down routine and the guilt of napping.",
-    topic: "Rest",
-    length: "38 min",
+      "Raising kids on a rotating schedule, and the small rituals that hold a week together.",
   },
   {
-    no: 11,
-    title: "Sample episode: the handoff report",
-    summary: "Placeholder summary. What a good handoff sounds like and why it protects you.",
-    topic: "Work life",
-    length: "44 min",
-  },
-  {
-    no: 10,
-    title: "Sample episode: missing the school play",
-    summary: "Placeholder summary. Parenting on a rotating schedule without the shame spiral.",
-    topic: "Family",
-    length: "41 min",
-  },
-  {
-    no: 9,
-    title: "Sample episode: night differential and your budget",
-    summary: "Placeholder summary. Planning around shift pay that changes month to month.",
     topic: "Money",
-    length: "35 min",
+    title: "Night differential and your budget",
+    summary: "Planning around shift pay that changes from month to month.",
   },
   {
-    no: 8,
-    title: "Sample episode: a 3 a.m. story from the floor",
-    summary: "Placeholder summary. A guest tells the shift she still thinks about.",
     topic: "Stories",
-    length: "29 min",
-  },
-  {
-    no: 7,
-    title: "Sample episode: eating well at odd hours",
-    summary: "Placeholder summary. Simple food that works at midnight.",
-    topic: "Rest",
-    length: "33 min",
-  },
-  {
-    no: 6,
-    title: "Sample episode: speaking up to a charge nurse",
-    summary: "Placeholder summary. Finding the words when something feels unsafe.",
-    topic: "Work life",
-    length: "47 min",
-  },
-  {
-    no: 5,
-    title: "Sample episode: friendships on the opposite clock",
-    summary: "Placeholder summary. Staying close to people who work days.",
-    topic: "Family",
-    length: "36 min",
+    title: "Three in the morning on the floor",
+    summary: "The moments night workers remember, told with every patient's privacy kept.",
   },
 ];

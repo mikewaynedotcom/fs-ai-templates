@@ -62,7 +62,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <footer className="cw-foot">
         <div className="f1">
           <b>Steady people steady rooms.</b>
-          <span>{BRAND.city}</span>
+          {BRAND.city && <span>{BRAND.city}</span>}
         </div>
         <div className="f2">
           {NAV.map((n) => (
@@ -73,11 +73,12 @@ export function Layout({ children }: { children: ReactNode }) {
           <Link to="/book">Book Celeste</Link>
         </div>
         <div className="f3">
-          <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
-          <a href={`tel:${BRAND.phone.replace(/[^0-9]/g, "")}`}>{BRAND.phone}</a>
+          {BRAND.email && <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>}
+          {BRAND.phone && <a href={`tel:${BRAND.phone.replace(/[^0-9]/g, "")}`}>{BRAND.phone}</a>}
+          {!BRAND.email && !BRAND.phone && <Link to="/book">Send a booking inquiry</Link>}
         </div>
         <small>
-          © {new Date().getFullYear()} {BRAND.name}. Placeholder contact details.
+          © {new Date().getFullYear()} {BRAND.name}
         </small>
       </footer>
     </div>

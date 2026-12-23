@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 import { Layout } from "@/site/Layout";
 import { Photo } from "@/lib/Photo";
 import { BRAND } from "@/brand";
-import { EPISODES, type Episode } from "@/site/episodes";
+import { EPISODES, SUBJECTS } from "@/site/episodes";
 import { submitLead } from "@/lib/leads";
 
 export const Route = createFileRoute("/")({
@@ -37,15 +37,15 @@ function Subscribe() {
             The Sunday edition
           </p>
           <h2 className="h2" id="sub-h">
-            One new story from the stoop, every Sunday morning.
+            A story from the stoop, in your inbox.
           </h2>
           <p style={{ margin: 0 }}>
-            A short letter with the week's episode and a note from {BRAND.host}.
+            A short letter from the show about a block and the people who hold it together.
           </p>
         </div>
         {state === "done" ? (
           <p role="status" style={{ fontFamily: "var(--display)", fontWeight: 700 }}>
-            You're on the list. Look for the first letter this Sunday.
+            You're on the list. Thank you for pulling up a step.
           </p>
         ) : (
           <form onSubmit={onSubmit}>
@@ -80,14 +80,14 @@ function Subscribe() {
 }
 
 function Home() {
-  const lead = EPISODES[0] as Episode;
+  const lead = EPISODES[0];
   const rest = EPISODES.slice(1);
   return (
     <Layout>
       <div className="wrap">
         <div className="sheet reveal">
           <article className="col c8">
-            <p className="kicker">This week on the stoop</p>
+            <p className="kicker">Brooklyn stories, told from the steps</p>
             <h1 className="h1">The block remembers everything. We just sit down and ask.</h1>
             <p className="deck" style={{ marginTop: "1.2rem" }}>
               {BRAND.name} is a podcast of Brooklyn neighborhood stories, told by the women who live
@@ -99,29 +99,43 @@ function Home() {
                 alt="Two women talking on a brownstone stoop in late golden light"
                 fetchPriority="high"
               />
-              <figcaption>
-                Late light on a Brooklyn stoop, where most of these conversations start.
-              </figcaption>
+              <figcaption>Late light on a stoop, a good hour for talking.</figcaption>
             </figure>
           </article>
           <aside className="col c4">
-            <p className="kicker">Latest episode</p>
-            <span className="sign">{lead.street}</span>
-            <h2 className="h3" style={{ marginTop: ".8rem", fontSize: "1.6rem" }}>
-              {lead.title}
-            </h2>
-            <p style={{ color: "var(--ink-soft)" }}>{lead.summary}</p>
-            <div className="player" aria-label="Episode player preview">
-              <span className="player-btn" aria-hidden="true" />
-              <div className="player-bar" />
-              <div className="player-meta">
-                <span>Ep. {lead.no}</span>
-                <span>{lead.length}</span>
-              </div>
-            </div>
-            <p className="placeholder-note" style={{ marginTop: ".6rem" }}>
-              Sample episode. Connect your feed to replace it.
-            </p>
+            {lead ? (
+              <>
+                <p className="kicker">Latest episode</p>
+                <span className="sign">{lead.street}</span>
+                <h2 className="h3" style={{ marginTop: ".8rem", fontSize: "1.6rem" }}>
+                  {lead.title}
+                </h2>
+                <p style={{ color: "var(--ink-soft)" }}>{lead.summary}</p>
+                <div className="player">
+                  <span className="player-btn" aria-hidden="true" />
+                  <div className="player-bar" />
+                  <div className="player-meta">
+                    <span>Ep. {lead.no}</span>
+                    <span>{lead.length}</span>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <>
+                <p className="kicker">Pull up a step</p>
+                <span className="sign">{BRAND.borough}</span>
+                <h2 className="h3" style={{ marginTop: ".8rem", fontSize: "1.6rem" }}>
+                  Who on your block knows everybody's story?
+                </h2>
+                <p style={{ color: "var(--ink-soft)" }}>
+                  She remembers who lived upstairs and what used to be on the corner. She is exactly
+                  who this show wants to sit down with.
+                </p>
+                <Link to="/contact" className="btn brick">
+                  Tell us about her
+                </Link>
+              </>
+            )}
             <div className="links-row" style={{ marginTop: "1.2rem" }}>
               {BRAND.listen.map((l) => (
                 <a key={l.label} className="btn" href={l.href} target="_blank" rel="noopener">
@@ -133,8 +147,8 @@ function Home() {
         </div>
 
         <div className="section-head">
-          <h2>From the back issues</h2>
-          <Link to="/episodes">All episodes</Link>
+          <h2>{lead ? "From the back issues" : "What we talk about"}</h2>
+          <Link to="/episodes">{lead ? "All episodes" : "All topics"}</Link>
         </div>
         <div className="sheet" style={{ paddingTop: "1.4rem" }}>
           {rest.slice(0, 3).map((ep, i) => (
@@ -149,6 +163,16 @@ function Home() {
               </p>
             </article>
           ))}
+          {!lead &&
+            SUBJECTS.slice(0, 3).map((s, i) => (
+              <article key={s.topic} className={`col ${i === 0 ? "c5" : "c3"}`}>
+                <span className={`sign${i === 0 ? " brick" : ""}`}>{s.topic}</span>
+                <h3 className="h3" style={{ marginTop: ".8rem" }}>
+                  {s.title}
+                </h3>
+                <p style={{ color: "var(--ink-soft)", margin: 0 }}>{s.summary}</p>
+              </article>
+            ))}
           <aside className="col c4" style={{ gridColumn: "span 4" }}>
             <figure className="fig tall">
               <Photo
@@ -162,8 +186,8 @@ function Home() {
         </div>
 
         <div className="section-head">
-          <h2>From the host's desk</h2>
-          <Link to="/about">About {BRAND.host}</Link>
+          <h2>Why we sit down and ask</h2>
+          <Link to="/about">About {BRAND.host || "the show"}</Link>
         </div>
         <div className="sheet">
           <div className="col c8 cols-text">
@@ -173,8 +197,8 @@ function Home() {
               get written down.
             </p>
             <p>
-              This show records them. Each episode is one conversation, usually on the steps where
-              the guest has been sitting for years, about the block she knows best.
+              This show records them. Each episode is one conversation with one guest, about the
+              block she knows best.
             </p>
             <p>
               Some weeks it is about food. Some weeks it is about rent, faith or a business that
@@ -184,7 +208,10 @@ function Home() {
             <p>If you have a neighbor who should be on the show, send her name our way.</p>
           </div>
           <aside className="col c4">
-            <div className="ph">Add a real listener note here, with her name and neighborhood.</div>
+            <h3 className="h3">Know a good storyteller?</h3>
+            <p style={{ color: "var(--ink-soft)" }}>
+              A first name, the block and one story she tells well is plenty to start with.
+            </p>
             <div style={{ marginTop: "1.2rem" }}>
               <Link to="/contact" className="btn brick">
                 Suggest a neighbor

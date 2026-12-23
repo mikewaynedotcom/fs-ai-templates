@@ -1,6 +1,6 @@
 // Original line illustrations for the template. Plain SVG: recolor through theme.css
 // (stroke uses currentColor, the accent uses var(--hl)). Hand lettering uses the Caveat font.
-import { BRAND, OFFER, money } from "@/brand";
+import { BRAND, HAS_LATER_PRICE, OFFER, money } from "@/brand";
 import { SKILLS } from "./content";
 
 const hand = { fontFamily: "var(--font-hand)", fontWeight: 600 } as const;
@@ -322,14 +322,18 @@ export function WrongSlot() {
   );
 }
 
-/** Price tag: founding price, then the later price. */
+const TAG_NOTE = HAS_LATER_PRICE
+  ? `then ${money(OFFER.laterPrice)}`
+  : `all ${OFFER.skillCount} skills`;
+
+/** Price tag: the price, then the later price once one is set. */
 export function PriceTag() {
   return (
     <svg
       className="pricetag"
       viewBox="0 0 260 200"
       role="img"
-      aria-label={`A price tag that reads ${money(OFFER.price)}, then ${money(OFFER.laterPrice)}.`}
+      aria-label={`A price tag that reads ${money(OFFER.price)}, ${TAG_NOTE}.`}
     >
       <g transform="rotate(-9 130 100)">
         <path
@@ -359,7 +363,9 @@ export function PriceTag() {
           fontWeight="600"
           fontSize="28"
           fill="var(--ink)"
-        >{`then ${money(OFFER.laterPrice)}`}</text>
+        >
+          {TAG_NOTE}
+        </text>
       </g>
       <path
         d="M40 98 C20 60 30 20 70 8"
@@ -582,49 +588,6 @@ export function StepArt({ n }: { n: number }) {
         stroke="var(--ink)"
         strokeWidth="3"
       />
-    </svg>
-  );
-}
-
-/** Placeholder portrait: swap for a real photo (see README). */
-export function PortraitPlaceholder() {
-  return (
-    <svg
-      viewBox="0 0 320 380"
-      className="portrait-ph"
-      role="img"
-      aria-label="Photo placeholder for the founder"
-    >
-      <rect
-        x="2"
-        y="2"
-        width="316"
-        height="376"
-        rx="12"
-        fill="var(--paper-deep)"
-        stroke="var(--ink)"
-        strokeWidth="3"
-        strokeDasharray="10 8"
-      />
-      <circle cx="160" cy="150" r="58" fill="none" stroke="var(--muted)" strokeWidth="3" />
-      <path
-        d="M70 300 C80 236 240 236 250 300"
-        fill="none"
-        stroke="var(--muted)"
-        strokeWidth="3"
-        strokeLinecap="round"
-      />
-      <text
-        x="160"
-        y="346"
-        textAnchor="middle"
-        fontFamily="var(--font-hand)"
-        fontWeight="600"
-        fontSize="28"
-        fill="var(--muted)"
-      >
-        Your photo here
-      </text>
     </svg>
   );
 }

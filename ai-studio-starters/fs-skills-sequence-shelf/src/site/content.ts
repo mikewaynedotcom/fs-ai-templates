@@ -1,5 +1,5 @@
 // EDIT: the product's skills, bonuses, matcher, lists and FAQ.
-// All copy here is PLACEHOLDER copy for a fictional skill bundle. Rewrite it for your product.
+// {brandName} and {refundDays} in the FAQ are filled in from src/brand.ts.
 import type { LucideIcon } from "lucide-react";
 import {
   CalendarClock,
@@ -113,7 +113,10 @@ export const MATCHER = {
 };
 
 export const STEPS = [
-  { title: "Add the skill to Claude.", body: "A short setup video walks you through it." },
+  {
+    title: "Add the skill to Claude.",
+    body: "Upload the skill file in Claude's settings. It takes a minute.",
+  },
   { title: "Answer its questions.", body: "They're about your offer and the people you sell to." },
   {
     title: "Paste the emails into your email tool.",
@@ -158,14 +161,14 @@ export const FAQ = [
   },
   {
     q: "How do I get it?",
-    a: "Right after checkout you get an email with a download link and the setup video.",
+    a: "Right after checkout you get an email with your download link.",
   },
   {
     q: "Who made these?",
-    a: "PLACEHOLDER: say who you are, what you sell and why you made these skills.",
+    a: "{brandName}. We write Claude skills for people who sell their own courses, coaching and downloads.",
   },
   {
     q: "What if it isn't for me?",
-    a: "Email us within {refundDays} days and we'll send your money back. No forms.",
+    a: "Write to us within {refundDays} days and we'll send your money back. No forms.",
   },
 ];

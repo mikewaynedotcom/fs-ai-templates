@@ -50,33 +50,42 @@ function Contact() {
           </p>
           <h1 className="mm-d">Send us a note.</h1>
           <p className="lede">
-            Guest pitches, sponsorships, speaking requests or a simple hello. Every message is read
-            by {BRAND.host}.
+            Guest pitches, sponsorships, speaking requests or a simple hello. Every message gets
+            read.
           </p>
         </div>
       </section>
       <section className="mm-sec">
         <div className="mm-wrap mm-two">
           <div className="mm-prose">
-            <p className="mm-eyebrow">Other ways to reach us</p>
-            <p>
-              <a className="mm-link" href={`mailto:${BRAND.email}`}>
-                {BRAND.email}
-              </a>
+            <p className="mm-eyebrow">
+              {BRAND.email || BRAND.phone ? "Other ways to reach us" : "What to send"}
             </p>
-            <p>{BRAND.phone}</p>
-            <p>
-              <a className="mm-link" href={BRAND.instagramUrl}>
-                {BRAND.instagram}
-              </a>
-            </p>
+            {BRAND.email && (
+              <p>
+                <a className="mm-link" href={`mailto:${BRAND.email}`}>
+                  {BRAND.email}
+                </a>
+              </p>
+            )}
+            {BRAND.phone && <p>{BRAND.phone}</p>}
+            {BRAND.instagram && BRAND.instagramUrl && (
+              <p>
+                <a className="mm-link" href={BRAND.instagramUrl}>
+                  {BRAND.instagram}
+                </a>
+              </p>
+            )}
+            {!BRAND.email && !BRAND.phone && (
+              <p>One song, and a line or two about where you were when it mattered.</p>
+            )}
           </div>
           {state === "ok" ? (
             <div className="mm-alert ok" role="status">
               <p className="mm-d" style={{ fontSize: "1.6rem", marginBottom: ".5rem" }}>
                 Got it. Thank you.
               </p>
-              <p style={{ margin: 0 }}>Your note is in. Expect a reply within a few days.</p>
+              <p style={{ margin: 0 }}>Your note is in. We reply by email.</p>
             </div>
           ) : (
             <form className="mm-form" onSubmit={onSubmit}>

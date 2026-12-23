@@ -10,11 +10,12 @@ export const Route = createFileRoute("/sponsors")({
   component: Sponsors,
 });
 
+// EDIT: swap in real figures, such as monthly downloads, once you have them.
 const STATS = [
-  { v: "00K", l: "Monthly downloads (add your real numbers)" },
-  { v: "00%", l: "Listeners who are women (add your real numbers)" },
-  { v: "00", l: "Episodes published (add your real numbers)" },
-  { v: "00%", l: "Newsletter open rate (add your real numbers)" },
+  { v: "Women", l: "Founders, and women getting ready to start" },
+  { v: "Long", l: "Conversations with time to explain the numbers" },
+  { v: "One", l: "Sponsor in each episode" },
+  { v: "Plain", l: "Talk about money, hiring and hard months" },
 ];
 
 function Sponsors() {
@@ -46,8 +47,8 @@ function Sponsors() {
       <section className="fd-hero">
         <div className="fd-wrap fd-hero-grid">
           <div className="fd-numeral" data-num="$">
-            <p className="fd-kicker">Media kit</p>
-            <h1 className="fd-h1">Sponsor a show women founders finish.</h1>
+            <p className="fd-kicker">Sponsors</p>
+            <h1 className="fd-h1">Sponsor a show for women who build companies.</h1>
             <p className="fd-lede" style={{ marginTop: 28 }}>
               One sponsor per episode, read by the host, in a show built for people making real
               decisions about their companies.
@@ -65,7 +66,7 @@ function Sponsors() {
       </section>
       <section className="fd-sec is-tight">
         <div className="fd-wrap">
-          <p className="fd-kicker">The audience · placeholders, add your real numbers</p>
+          <p className="fd-kicker">Who it is for</p>
           <div className="fd-stats">
             {STATS.map((s) => (
               <div className="fd-stat" key={s.l}>
@@ -87,26 +88,22 @@ function Sponsors() {
               <li>
                 <div>
                   <h3 className="fd-h3">Host-read mid-roll</h3>Sixty seconds in the host&rsquo;s own
-                  words, recorded fresh for each episode. Rate: add your price.
+                  words, recorded fresh for each episode.
                 </div>
               </li>
               <li>
                 <div>
                   <h3 className="fd-h3">Presenting sponsor for a season</h3>Your name on every
-                  episode in the season, plus the Friday letter. Rate: add your price.
+                  episode in the season, plus the letter.
                 </div>
               </li>
               <li>
                 <div>
-                  <h3 className="fd-h3">Newsletter feature</h3>A short paragraph in the Friday
-                  letter with one link. Rate: add your price.
+                  <h3 className="fd-h3">Newsletter feature</h3>A short paragraph in the letter with
+                  one link.
                 </div>
               </li>
             </ol>
-            <div className="fd-ph" style={{ marginTop: 32 }}>
-              <strong>Your sponsor&rsquo;s logo</strong>Past partners go here once you have
-              permission to name them.
-            </div>
           </div>
         </div>
       </section>
@@ -115,8 +112,8 @@ function Sponsors() {
           <div className="fd-numeral is-small" data-num="Q">
             <h2 className="fd-h2">Ask about dates.</h2>
             <p className="fd-lede">
-              Tell me about your company and what you hope listeners do next. I reply with open
-              dates and the full media kit.
+              Tell us about your company and what you hope listeners do next. We reply by email with
+              open dates and rates.
             </p>
           </div>
           <div className="fd-col-rule">
@@ -124,7 +121,7 @@ function Sponsors() {
               <div className="fd-ok" role="status">
                 <h3>Inquiry received.</h3>
                 <p style={{ margin: 0 }}>
-                  You&rsquo;ll hear back within three business days with dates and rates.
+                  Thank you. We&rsquo;ll reply by email with dates and rates.
                 </p>
               </div>
             ) : (
@@ -191,7 +188,8 @@ function Sponsors() {
                 </div>
                 {state === "err" && (
                   <p className="fd-err" role="alert">
-                    That didn&rsquo;t send. Please try again, or email {BRAND.email}.
+                    That didn&rsquo;t send. Please try again
+                    {BRAND.email && `, or email ${BRAND.email}`}.
                   </p>
                 )}
                 <div>

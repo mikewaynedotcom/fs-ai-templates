@@ -1,13 +1,14 @@
-// EDIT: your listings. Every figure below is a placeholder; replace them with the real
-// listing's numbers before you share the site. The slug is what goes in the open-house
-// link and QR code: /?openhouse=<slug>
+// EDIT: your listings and what the site shows without them. While LISTINGS is empty, the page
+// shows the section below it and keeps the listing sheet, the open-house guest book and the
+// printable door card out of sight. Add a listing and all of them appear. The slug is what
+// goes in the open-house link and QR code: /?openhouse=<slug>
 import type { Plan } from "./FloorPlan";
 
 export type Listing = {
   slug: string;
   title: string; // short name used everywhere, e.g. on the dashboard
   neighborhood: string;
-  address: string; // PLACEHOLDER
+  address: string;
   beds: string;
   baths: string;
   sqft: string;
@@ -20,40 +21,53 @@ export type Listing = {
   plan: Plan;
 };
 
-// EDIT: your agents. Names here are placeholders.
-export const AGENTS = ["Mara Linden", "Joelle Vey"];
+export const LISTINGS: Listing[] = [];
 
-export const LISTINGS: Listing[] = [
+/** What people can ask for when no listing is attached to the request. */
+export const REASONS = [
+  "I'm looking for a home to buy",
+  "I'm thinking about selling",
+  "I'd like advice on a building or a block",
+];
+
+/**
+ * Floor plans you see again and again on a brownstone block. These are guides to how homes are
+ * laid out, with no address or price. They show while LISTINGS is empty.
+ */
+export type HomeType = {
+  slug: string;
+  title: string;
+  kind: string;
+  note: string;
+  ask: string;
+  photo?: { name: string; alt: string; caption: string };
+  plan: Plan;
+};
+
+export const HOMES: HomeType[] = [
   {
-    slug: "parlor-duplex",
-    title: "Parlor-floor duplex",
-    neighborhood: "Clinton Hill",
-    address: "000 Placeholder Street, Unit 2",
-    beds: "3",
-    baths: "2",
-    sqft: "1,850",
-    price: "$1,895,000",
-    type: "Condominium in a four-unit brownstone",
-    openHouse: "Sunday, 12 to 2 pm",
-    agent: "Mara Linden",
+    slug: "parlor-floor",
+    title: "The parlor floor",
+    kind: "The grand floor of a brownstone, one flight up from the street",
+    note: "Tall ceilings and the best windows in the house. Living rooms tend to face the street, with bedrooms tucked behind the stairs.",
+    ask: "Ask how the rooms are heated, since tall ceilings take longer to warm.",
     photo: {
       name: "parlor-living-room.webp",
       alt: "A sunlit brownstone living room with ivory walls, a green velvet sofa, a brass floor lamp and tall wood-framed windows",
-      caption: "Living room, parlor floor. South light, around four in the afternoon.",
+      caption: "Tall windows and afternoon light, the reason people climb a stoop.",
     },
-    note: "Twelve-foot ceilings and two tall windows over a tree-lined block. The bedrooms sit one floor up, away from the street.",
     plan: {
       w: 420,
       h: 280,
       rooms: [
-        { x: 0, y: 0, w: 200, h: 150, label: "Living room", dim: "17'6\" × 15'" },
-        { x: 0, y: 150, w: 120, h: 130, label: "Dining", dim: "12' × 13'" },
-        { x: 120, y: 150, w: 80, h: 130, label: "Kitchen", dim: "8' × 13'" },
+        { x: 0, y: 0, w: 200, h: 150, label: "Living room" },
+        { x: 0, y: 150, w: 120, h: 130, label: "Dining" },
+        { x: 120, y: 150, w: 80, h: 130, label: "Kitchen" },
         { x: 200, y: 0, w: 50, h: 280, label: "Hall", stairs: true },
-        { x: 250, y: 0, w: 170, h: 150, label: "Bedroom", dim: "15' × 14'" },
+        { x: 250, y: 0, w: 170, h: 150, label: "Bedroom" },
         { x: 250, y: 150, w: 70, h: 75, label: "Bath" },
         { x: 250, y: 225, w: 70, h: 55, label: "Closet" },
-        { x: 320, y: 150, w: 100, h: 130, label: "Bedroom", dim: "10' × 12'" },
+        { x: 320, y: 150, w: 100, h: 130, label: "Bedroom" },
       ],
       doors: [
         { x: 200, y: 120, r: 24, side: "left" },
@@ -71,32 +85,25 @@ export const LISTINGS: Listing[] = [
     },
   },
   {
-    slug: "garden-two-bed",
-    title: "Garden-floor two-bedroom",
-    neighborhood: "Prospect Lefferts Gardens",
-    address: "000 Placeholder Avenue, Garden",
-    beds: "2",
-    baths: "1",
-    sqft: "1,100",
-    price: "$975,000",
-    type: "Co-op with a private garden",
-    openHouse: "Saturday, 11 am to 1 pm",
-    agent: "Joelle Vey",
+    slug: "garden-floor",
+    title: "The garden floor",
+    kind: "A few steps down from the sidewalk, with the yard out back",
+    note: "Long and quiet, and often the only floor with a door to the garden. The front rooms get less light, so visit in the morning.",
+    ask: "Ask who has the right to use the yard, and whether it is written down.",
     photo: {
       name: "kitchen-detail.webp",
       alt: "A kitchen corner with a stone counter, an aged brass bridge faucet, a bowl of pears and dark green cabinets",
-      caption: "Kitchen, garden floor. Honed stone, unlacquered brass.",
+      caption: "A garden-floor kitchen, close to the back door.",
     },
-    note: "A long, quiet floor that ends in a planted garden. The kitchen opens to the living room, and both bedrooms face the yard.",
     plan: {
       w: 420,
       h: 240,
       rooms: [
-        { x: 0, y: 0, w: 180, h: 240, label: "Living + kitchen", dim: "15' × 20'" },
-        { x: 180, y: 0, w: 120, h: 130, label: "Bedroom", dim: "10' × 11'" },
+        { x: 0, y: 0, w: 180, h: 240, label: "Living + kitchen" },
+        { x: 180, y: 0, w: 120, h: 130, label: "Bedroom" },
         { x: 180, y: 130, w: 60, h: 110, label: "Bath" },
         { x: 240, y: 130, w: 60, h: 110, label: "Hall" },
-        { x: 300, y: 0, w: 120, h: 240, label: "Bedroom", dim: "10' × 20'" },
+        { x: 300, y: 0, w: 120, h: 240, label: "Bedroom" },
       ],
       doors: [
         { x: 180, y: 95, r: 22, side: "left" },
@@ -113,27 +120,20 @@ export const LISTINGS: Listing[] = [
     },
   },
   {
-    slug: "top-floor-one-bed",
-    title: "Top-floor one-bedroom",
-    neighborhood: "Fort Greene",
-    address: "000 Placeholder Place, 4R",
-    beds: "1",
-    baths: "1",
-    sqft: "720",
-    price: "$649,000",
-    type: "Co-op, walk-up, skylight",
-    openHouse: "By appointment",
-    agent: "Mara Linden",
-    note: "Four flights up, with a skylight over the kitchen and open sky out the back windows. Photographs to follow.",
+    slug: "top-floor",
+    title: "The top floor",
+    kind: "The last flight of stairs, and the most sky",
+    note: "Lower ceilings, sometimes a skylight, and nobody walking overhead. Carry a bag of groceries up before you decide.",
+    ask: "Ask when the roof was last replaced and who pays for the next one.",
     plan: {
       w: 340,
       h: 250,
       rooms: [
-        { x: 0, y: 0, w: 200, h: 160, label: "Living room", dim: "16' × 13'" },
-        { x: 0, y: 160, w: 90, h: 90, label: "Kitchen", dim: "7' × 7'" },
+        { x: 0, y: 0, w: 200, h: 160, label: "Living room" },
+        { x: 0, y: 160, w: 90, h: 90, label: "Kitchen" },
         { x: 90, y: 160, w: 60, h: 90, label: "Bath" },
         { x: 150, y: 160, w: 50, h: 90, label: "Entry" },
-        { x: 200, y: 0, w: 140, h: 250, label: "Bedroom", dim: "11' × 13'" },
+        { x: 200, y: 0, w: 140, h: 250, label: "Bedroom" },
       ],
       doors: [
         { x: 200, y: 120, r: 22, side: "right" },
@@ -148,9 +148,10 @@ export const LISTINGS: Listing[] = [
   },
 ];
 
-export const FIRST: Listing = LISTINGS[0] as Listing;
+export const FIRST: Listing | undefined = LISTINGS[0];
 
-export const findListing = (slug: string | null | undefined) => LISTINGS.find((l) => l.slug === slug) ?? null;
+export const findListing = (slug: string | null | undefined) =>
+  LISTINGS.find((l) => l.slug === slug) ?? null;
 
 /** Next seven days of showing slots, starting tomorrow. */
 export function showingDays(from = new Date()) {

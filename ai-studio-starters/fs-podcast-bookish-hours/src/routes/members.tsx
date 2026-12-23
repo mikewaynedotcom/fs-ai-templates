@@ -10,12 +10,12 @@ export const Route = createFileRoute("/members")({
   component: Members,
 });
 
-// PLACEHOLDER schedule shown on the due-date card.
+// How a month in the reading club goes, shown on the due-date card.
 const DUE = [
-  { book: "Your January book", due: "Jan 30" },
-  { book: "Your February book", due: "Feb 27" },
-  { book: "Your March book", due: "Mar 27" },
-  { book: "", due: "" },
+  { book: "Pick up the book", due: "Week 1" },
+  { book: "Read to the halfway point", due: "Week 2" },
+  { book: "Finish, and mark a favorite page", due: "Week 3" },
+  { book: "Meet live and talk it over", due: "Week 4" },
 ];
 
 function Members() {
@@ -57,12 +57,12 @@ function Members() {
         <div className="split" style={{ alignItems: "start" }}>
           <div className="due">
             <h3>Date due</h3>
-            <div className="sub">{BRAND.name} reading club · sample schedule</div>
+            <div className="sub">{BRAND.name} reading club · how a month goes</div>
             <table>
               <thead>
                 <tr>
-                  <th scope="col">Book</th>
-                  <th scope="col">Meet by</th>
+                  <th scope="col">What to do</th>
+                  <th scope="col">When</th>
                 </tr>
               </thead>
               <tbody>
@@ -79,16 +79,15 @@ function Members() {
             <h2 className="display h-md">What membership includes</h2>
             <ul className="muted" style={{ paddingLeft: 20, display: "grid", gap: 8 }}>
               <li>The next book announced a month early</li>
-              <li>A live monthly discussion with {BRAND.host}</li>
+              <li>A live monthly discussion{BRAND.host && ` with ${BRAND.host}`}</li>
               <li>Members-only bonus episodes</li>
               <li>A reading guide for each book</li>
             </ul>
-            <p style={{ fontFamily: "var(--bh-display)", fontSize: 32, margin: "24px 0 4px" }}>
-              {BRAND.memberPrice}
-            </p>
-            <p className="muted" style={{ margin: 0, fontSize: 14 }}>
-              Placeholder price. Set yours in src/brand.ts.
-            </p>
+            {BRAND.memberPrice && (
+              <p style={{ fontFamily: "var(--bh-display)", fontSize: 32, margin: "24px 0 4px" }}>
+                {BRAND.memberPrice}
+              </p>
+            )}
           </div>
         </div>
       </div>

@@ -1,4 +1,4 @@
-// EDIT: the talks. Titles and promises are placeholders written for this template.
+// EDIT: the talks.
 export const TALKS = [
   {
     no: "I",

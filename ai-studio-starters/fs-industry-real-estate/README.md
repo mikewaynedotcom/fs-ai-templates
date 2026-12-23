@@ -1,9 +1,7 @@
 # Linden & Vey Realty: open-house template for a Brooklyn brokerage
 
 A working website and staff dashboard for a small real estate brokerage. Built on the
-standard AI Studio scaffold (TanStack Start, React 19, Vite). "Linden & Vey Realty" is a
-placeholder name, and every listing figure, agent name, phone number and address is a
-placeholder too.
+standard AI Studio scaffold (TanStack Start, React 19, Vite).
 
 **Direction: gallery listing sheet.** Full-bleed photography with a listing spec sheet
 beside it, a floor plan drawn as if by hand for every home, captions set like museum wall
@@ -71,9 +69,13 @@ Floor plans are data, not images: each listing has `rooms` (x, y, w, h, label,
 dimensions), `doors` and `windows` in plan units, and `FloorPlan.tsx` draws them with a
 slightly uneven pencil line.
 
-Placeholders that must be replaced before launch: every listing figure, agent names,
-contact details, the client quote block (dashed outline, "Add a real client quote here")
-and the footer line for your brokerage license and fair housing notice.
+**What the owner fills in.** A blank value (`""`) in `src/brand.ts` keeps that line off the
+page: phone, email, address, hours and the brokerage license line. New York requires the
+license line in brokerage advertising, so add it before the site goes public. `LISTINGS`
+starts empty. Until the first real listing is added, the home page shows a floor-plan guide to the ways Brooklyn homes are laid out, and the guest
+book, door card and "For agents" section stay hidden. Add a listing and they come back.
+Until AI Studio Cloud is on, a sent form is kept only in the visitor's own browser and does
+not reach you.
 
 ### Photo slots
 
@@ -83,7 +85,7 @@ and the footer line for your brokerage license and fair housing notice.
 | `buyer-listing-sheet.webp` | Open houses band | 1024×1536 |
 | `kitchen-detail.webp` | Second listing, guest book for that listing | 1024×1024 |
 
-The third listing intentionally shows a dashed "Listing photographs go here" slot.
+A listing without a photo shows its details on their own.
 
 ## Environment and secrets
 

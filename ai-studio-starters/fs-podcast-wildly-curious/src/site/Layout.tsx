@@ -1,12 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { BRAND } from "@/brand";
+import { BRAND, LISTEN_LINKS } from "@/brand";
+import { EPISODES } from "@/site/episodes";
 import "./theme.css";
 import "./site.css";
 
 const NAV = [
   { to: "/", label: "Home" },
-  { to: "/episodes", label: "Episodes" },
+  { to: "/episodes", label: EPISODES.length > 0 ? "Episodes" : "Questions" },
   { to: "/about", label: "About" },
   { to: "/sponsors", label: "Sponsors" },
   { to: "/contact", label: "Contact" },
@@ -63,19 +64,27 @@ export default function Layout({ children }: { children: ReactNode }) {
             Stay <Mark>curious</Mark>.
           </p>
           <div className="wc-foot-col">
-            <h2>Listen</h2>
-            <a href={BRAND.listen.apple}>Apple Podcasts</a>
-            <a href={BRAND.listen.spotify}>Spotify</a>
-            <a href={BRAND.listen.youtube}>YouTube</a>
+            <h2>{LISTEN_LINKS.length > 0 ? "Listen" : "The show"}</h2>
+            {LISTEN_LINKS.map((l) => (
+              <a key={l.label} href={l.href}>
+                {l.label}
+              </a>
+            ))}
+            {LISTEN_LINKS.length === 0 && (
+              <>
+                <Link to="/about">About</Link>
+                <Link to="/episodes">Questions we follow</Link>
+              </>
+            )}
           </div>
           <div className="wc-foot-col">
             <h2>Write in</h2>
-            <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
-            <span>{BRAND.instagram}</span>
+            {BRAND.email && <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>}
+            {BRAND.instagram && <span>{BRAND.instagram}</span>}
             <Link to="/contact">Pitch a guest</Link>
           </div>
           <p className="wc-foot-small">
-            © {new Date().getFullYear()} {BRAND.name}. Hosted by {BRAND.host}.
+            © {new Date().getFullYear()} {BRAND.name}.{BRAND.host && ` Hosted by ${BRAND.host}.`}
           </p>
         </div>
       </footer>

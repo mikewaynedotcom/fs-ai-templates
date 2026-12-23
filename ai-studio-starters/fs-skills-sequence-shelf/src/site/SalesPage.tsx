@@ -3,14 +3,21 @@
 // old way vs new way, how it works, founder letter, who it's for, buyer messages,
 // why now, questions, final call, footer. Copy lives in content.ts and brand.ts.
 import { useEffect, useRef, useState } from "react";
-import { BRAND, DEMO_VIDEO_URL, OFFER, money } from "@/brand";
+import {
+  BRAND,
+  BUYER_MESSAGES,
+  BUYER_QUOTE,
+  DEMO_VIDEO_URL,
+  HAS_LATER_PRICE,
+  OFFER,
+  money,
+} from "@/brand";
 import { BONUSES, FAQ, FOR_YOU, MATCHER, NOT_FOR_YOU, SKILLS, STEPS, type Skill } from "./content";
 import {
   BeforeAfter,
   FileStack,
   NewWayArt,
   OldWayArt,
-  PortraitPlaceholder,
   PriceTag,
   ShelfBox,
   StepArt,
@@ -33,8 +40,10 @@ export default function SalesPage() {
           Skip to content
         </a>
         <p className="offerbar">
-          All {OFFER.skillCount} skills for {money(OFFER.price)}. First {OFFER.foundingSeats} buyers
-          only, then {money(OFFER.laterPrice)}.
+          All {OFFER.skillCount} skills for {money(OFFER.price)}.{" "}
+          {HAS_LATER_PRICE
+            ? `First ${OFFER.foundingSeats} buyers only, then ${money(OFFER.laterPrice)}.`
+            : `One payment, plus ${OFFER.bonusCount} bonus skills.`}
         </p>
         <main id="main">
           <Hero />
@@ -52,7 +61,7 @@ export default function SalesPage() {
           <Steps />
           <Founder />
           <Fit />
-          <Messages />
+          {BUYER_MESSAGES.length > 0 && <Messages />}
           <WhyNow />
           <Questions />
           <FinalCall />
@@ -125,9 +134,7 @@ function Hero() {
         <li>Works in Claude</li>
         <li>{OFFER.refundDays}-day money back</li>
       </ul>
-      <p className="proof-slot" data-placeholder="true">
-        Add one short buyer quote here once you have a real one.
-      </p>
+      {BUYER_QUOTE && <p className="proof-slot">{BUYER_QUOTE}</p>}
     </header>
   );
 }
@@ -147,7 +154,11 @@ function Demo() {
             <DemoChat />
           )}
         </div>
-        <figcaption>Sample conversation. The offer in it is made up.</figcaption>
+        {!DEMO_VIDEO_URL && (
+          <figcaption>
+            An illustration of the Welcome sequence skill, writing for a meal-prep planner.
+          </figcaption>
+        )}
       </figure>
       <div className="demo-after">
         <p className="big-lines">
@@ -191,7 +202,9 @@ function OfferCard() {
             <span className="price-l">founding member price</span>
           </p>
           <p className="price-note">
-            Goes to {money(OFFER.laterPrice)} after the first {OFFER.foundingSeats} buyers.
+            {HAS_LATER_PRICE
+              ? `Goes to ${money(OFFER.laterPrice)} after the first ${OFFER.foundingSeats} buyers.`
+              : "One payment. The files are yours to keep."}
           </p>
           <Cta from="offer card" className="btn-block" />
           <Guarantee />
@@ -518,56 +531,51 @@ function Steps() {
 }
 
 function Founder() {
+  const { name, role, photo, stats } = BRAND.founder;
   return (
     <section className="wrap sec" aria-labelledby="founder-h">
-      <div className="founder">
-        <figure className="founder-photo">
-          <PortraitPlaceholder />
-          <figcaption>
-            <b>{BRAND.founder.name}</b>
-            <span>{BRAND.founder.role}</span>
-          </figcaption>
-        </figure>
+      <div className={`founder ${photo ? "" : "founder-solo"}`}>
+        {photo && (
+          <figure className="founder-photo">
+            <img src={photo} alt={name || BRAND.name} />
+            <figcaption>
+              <b>{name || BRAND.name}</b>
+              {role && <span>{role}</span>}
+            </figcaption>
+          </figure>
+        )}
         <div className="letter">
           <h2 id="founder-h" className="h2">
-            Why I made {BRAND.product}
+            Why {name ? "I" : "we"} made {BRAND.product}
           </h2>
-          <p className="ph-note">
-            Placeholder letter. Rewrite it in your own words before you publish.
-          </p>
-          <p>Hi, I'm {BRAND.founder.name}.</p>
           <p>
-            I write emails for my own offers, and for years I sent whatever email I happened to have
-            a template for.
+            Most email advice starts with a template. You open it, change the name of the offer and
+            send it, whether or not it fits the week you're having.
           </p>
-          <p>Nobody ever asked the question that mattered most:</p>
+          <p>A better place to start is a question:</p>
           <p className="letter-q">
             What is happening on my list right now, and which emails does that moment need?
           </p>
           <p>
-            So I turned each kind of sequence into its own Claude skill. One skill for each moment.
-            You pick the moment, and the skill writes the emails with you.
+            That question is how the shelf is organized. Each kind of sequence has its own Claude
+            skill. You pick the moment you're in, and the skill writes the emails with you.
           </p>
           <p className="sig">
-            {BRAND.founder.name}
-            <span>{BRAND.founder.role}</span>
+            {name || BRAND.name}
+            {role && <span>{role}</span>}
           </p>
         </div>
       </div>
-      <dl className="founder-stats" data-placeholder="true">
-        <div>
-          <dt>00</dt>
-          <dd>Placeholder: a real number you can back up</dd>
-        </div>
-        <div>
-          <dt>00</dt>
-          <dd>Placeholder: another real number</dd>
-        </div>
-        <div>
-          <dt>{OFFER.skillCount}</dt>
-          <dd>Sequence skills</dd>
-        </div>
-      </dl>
+      {stats.length > 0 && (
+        <dl className="founder-stats">
+          {stats.map((s) => (
+            <div key={s.label}>
+              <dt>{s.value}</dt>
+              <dd>{s.label}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </section>
   );
 }
@@ -614,15 +622,10 @@ function Messages() {
       <h2 id="msg-h" className="h2 center">
         What buyers are saying
       </h2>
-      <div className="msgs" data-placeholder="true">
-        {["tall", "short", "short"].map((k, i) => (
-          <figure key={i} className={`msg msg-${k}`}>
-            <span className="msg-ph">
-              Placeholder {i + 1}
-              <small>
-                Paste a screenshot of a real buyer message here. Ask permission and blur names.
-              </small>
-            </span>
+      <div className="msgs">
+        {BUYER_MESSAGES.map((m, i) => (
+          <figure key={m.src} className={`msg msg-${i % 3 === 0 ? "tall" : "short"}`}>
+            <img src={m.src} alt={m.alt} loading="lazy" />
           </figure>
         ))}
       </div>
@@ -640,12 +643,17 @@ function WhyNow() {
       <div className="now">
         <div>
           <p className="lede">
-            The first {OFFER.foundingSeats} buyers get all {OFFER.skillCount} skills for{" "}
-            {money(OFFER.price)}.
+            {HAS_LATER_PRICE
+              ? `The first ${OFFER.foundingSeats} buyers get all ${OFFER.skillCount} skills for ${money(OFFER.price)}.`
+              : `You get all ${OFFER.skillCount} skills for ${money(OFFER.price)}.`}
             <br />
             The {OFFER.bonusCount} bonus skills come with them.
-            <br />
-            After that, the price goes to {money(OFFER.laterPrice)}.
+            {HAS_LATER_PRICE && (
+              <>
+                <br />
+                After that, the price goes to {money(OFFER.laterPrice)}.
+              </>
+            )}
           </p>
           <p className="lede">
             If one sequence gets one reply from a buyer, the {money(OFFER.price)} is covered.
@@ -673,7 +681,11 @@ function Questions() {
               {f.q}
               <span className="faq-sign" aria-hidden="true" />
             </summary>
-            <p>{f.a.replaceAll("{refundDays}", String(OFFER.refundDays))}</p>
+            <p>
+              {f.a
+                .replaceAll("{refundDays}", String(OFFER.refundDays))
+                .replaceAll("{brandName}", BRAND.name)}
+            </p>
           </details>
         ))}
       </div>
@@ -719,8 +731,10 @@ function FinalCall() {
           needs this week.
         </p>
         <p>
-          <b>P.P.S.</b> If it isn't for you, email us within {OFFER.refundDays} days for a full
-          refund. The {money(OFFER.price)} price is for the first {OFFER.foundingSeats} buyers.
+          <b>P.P.S.</b> If it isn't for you, write to us within {OFFER.refundDays} days for a full
+          refund.
+          {HAS_LATER_PRICE &&
+            ` The ${money(OFFER.price)} price is for the first ${OFFER.foundingSeats} buyers.`}
         </p>
         <Cta from="p.s." />
       </div>
@@ -751,7 +765,8 @@ function StickyBar() {
       <p>
         <b>{BRAND.product}</b>
         <span>
-          {money(OFFER.price)} · then {money(OFFER.laterPrice)}
+          {money(OFFER.price)} ·{" "}
+          {HAS_LATER_PRICE ? `then ${money(OFFER.laterPrice)}` : "one payment"}
         </span>
       </p>
       <StickyCta tabbable={show} />

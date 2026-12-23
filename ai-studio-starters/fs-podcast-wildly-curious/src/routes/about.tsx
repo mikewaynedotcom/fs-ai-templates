@@ -15,20 +15,21 @@ function About() {
         <div className="wc-wrap wc-grid">
           <div className="wc-hero-text">
             <p className="wc-eyebrow">
-              <Stamp t="About" /> The host
+              <Stamp t="About" /> {BRAND.host ? "The host" : "The show"}
             </p>
             <h1 className="wc-display" style={{ fontSize: "clamp(48px, 7vw, 112px)" }}>
-              {BRAND.host}
+              {BRAND.host || "Go and look."}
             </h1>
             <p className="wc-hero-lede">
-              {BRAND.hostRole}. Replace this line with where you work, what you study and the
-              question that started the show.
+              {BRAND.hostRole && `${BRAND.hostRole}. `}
+              Wildly Curious is a podcast for people who stop on a walk to turn over a leaf and
+              wonder about it all the way home.
             </p>
           </div>
           <figure className="wc-hero-fig">
             <Photo
               name="host-meadow.webp"
-              alt="The host writing notes in a meadow"
+              alt="A woman writing notes in a meadow"
               width={1024}
               height={1536}
             />
@@ -42,16 +43,16 @@ function About() {
           </div>
           <div className="wc-main wc-prose">
             <p className="wc-lead">
-              Most science reaches us as a headline. I wanted the <Mark>slow version</Mark>, the one
-              with mud on its boots.
+              Most science reaches us as a headline. This is the <Mark>slow version</Mark>, with mud
+              on its boots.
             </p>
             <p>
-              Placeholder: tell your story here in a few short paragraphs. Where you grew up, the
-              first thing in nature that made you stop, and the path that took you into fieldwork.
+              You don't need a degree to notice that the frogs went quiet or that the oak dropped
+              its leaves late this year. You only need somebody to say that it's a good question.
             </p>
             <p>
-              Each episode follows one question. A guest who has spent years on it joins me, and we
-              walk it through plainly, so anyone can follow along.
+              Each episode follows one question. A guest who has spent years on it walks us through
+              what is known so far, and says so when nobody is sure yet.
             </p>
           </div>
         </div>
@@ -84,15 +85,13 @@ function About() {
                 <Stamp t="00:45:00" />
                 <div>
                   <h3>A transcript you can search</h3>
-                  <p>
-                    Every episode is published with timestamps, so the good parts are easy to share.
-                  </p>
+                  <p>Timestamps sit beside the words, so the good parts are easy to share.</p>
                 </div>
               </li>
             </ol>
             <p style={{ marginTop: 32 }}>
               <Link to="/contact" className="wc-textlink">
-                Invite me to speak or pitch a guest
+                Invite the show to speak, or pitch a guest
               </Link>
             </p>
           </div>
@@ -101,12 +100,13 @@ function About() {
       <section className="wc-section">
         <div className="wc-wrap wc-grid">
           <div className="wc-side">
-            <p className="wc-eyebrow">Credentials</p>
+            <p className="wc-eyebrow">Take part</p>
           </div>
           <div className="wc-main">
-            <div className="wc-ph">
-              Add your real degrees, institutions and published work here.
-            </div>
+            <h2 className="wc-h2">What have you been wondering about?</h2>
+            <Link to="/contact" className="wc-textlink">
+              Send us your question
+            </Link>
           </div>
         </div>
       </section>

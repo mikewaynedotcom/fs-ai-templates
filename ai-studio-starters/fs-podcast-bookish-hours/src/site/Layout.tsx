@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { BRAND } from "@/brand";
+import { BRAND, LISTEN_LINKS } from "@/brand";
 import "./site.css";
 
 const NAV = [
@@ -42,7 +42,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                 activeOptions={{ exact: true }}
                 onClick={() => setOpen(false)}
               >
-                {n.label}
+                {n.to === "/episodes" && EPISODES.length === 0 ? "What We Read" : n.label}
               </Link>
             ))}
             <Link
@@ -67,35 +67,48 @@ export default function Layout({ children }: { children: ReactNode }) {
               <p style={{ opacity: 0.8, maxWidth: "34ch" }}>{BRAND.tagline}</p>
             </div>
             <div>
-              <h4>Listen</h4>
+              <h4>{LISTEN_LINKS.length > 0 ? "Listen" : "Browse"}</h4>
               <ul>
-                <li>
-                  <a href={BRAND.listen.apple}>Apple Podcasts</a>
-                </li>
-                <li>
-                  <a href={BRAND.listen.spotify}>Spotify</a>
-                </li>
-                <li>
-                  <a href={BRAND.listen.youtube}>YouTube</a>
-                </li>
+                {LISTEN_LINKS.map((l) => (
+                  <li key={l.label}>
+                    <a href={l.href}>{l.label}</a>
+                  </li>
+                ))}
+                {LISTEN_LINKS.length === 0 && (
+                  <>
+                    <li>
+                      <Link to="/episodes">What we read</Link>
+                    </li>
+                    <li>
+                      <Link to="/members">Reading club</Link>
+                    </li>
+                  </>
+                )}
               </ul>
             </div>
             <div>
               <h4>Write in</h4>
               <ul>
                 <li>
-                  <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
+                  <Link to="/contact">Suggest a book</Link>
                 </li>
-                <li>{BRAND.phone}</li>
-                <li>
-                  <a href={BRAND.instagramUrl}>{BRAND.instagram}</a>
-                </li>
+                {BRAND.email && (
+                  <li>
+                    <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
+                  </li>
+                )}
+                {BRAND.phone && <li>{BRAND.phone}</li>}
+                {BRAND.instagram && BRAND.instagramUrl && (
+                  <li>
+                    <a href={BRAND.instagramUrl}>{BRAND.instagram}</a>
+                  </li>
+                )}
               </ul>
             </div>
           </div>
           <div className="ftr-base">
             <span>
-              © {new Date().getFullYear()} {BRAND.name}. Hosted by {BRAND.host}.
+              © {new Date().getFullYear()} {BRAND.name}.{BRAND.host && ` Hosted by ${BRAND.host}.`}
             </span>
             <Link to="/dashboard">Staff inbox</Link>
           </div>
@@ -112,10 +125,7 @@ export function EpisodeCard({ ep }: { ep: Episode }) {
         Episode {ep.no} · {ep.shelf}
       </div>
       <div className="card-body">
-        <h3>
-          {ep.title}
-          <span className="placeholder-tag">Sample</span>
-        </h3>
+        <h3>{ep.title}</h3>
         <p>{ep.note}</p>
       </div>
       <div className="card-meta">{ep.length}</div>
@@ -126,62 +136,50 @@ export function EpisodeCard({ ep }: { ep: Episode }) {
 
 export type Episode = { no: number; shelf: string; title: string; note: string; length: string };
 
-// PLACEHOLDER episodes. Replace with your real catalog.
-export const EPISODES: Episode[] = [
+// Published episodes, newest first. While this list is empty, Home and /episodes show the
+// shelves the show reads from (SHELVES below). Add an episode and the episode layouts take over.
+export const EPISODES: Episode[] = [];
+
+/** What the show reads. True with or without published episodes. */
+export const SHELVES = [
   {
-    no: 12,
     shelf: "Fiction",
-    title: "Sample episode: the slow-burn family novel",
-    note: "Your episode summary goes here. One or two plain sentences on the book and what the conversation covers.",
-    length: "52 min",
+    title: "The slow-burn family novel",
+    note: "Sisters, secrets and the dinner where it all comes out. We read these for the people.",
   },
   {
-    no: 11,
     shelf: "Memoir",
-    title: "Sample episode: a memoir about starting over",
-    note: "Your episode summary goes here. Who joined you and the question you kept coming back to.",
-    length: "47 min",
+    title: "A life started over",
+    note: "True stories about the year somebody changed her mind, or had it changed for her.",
   },
   {
-    no: 10,
     shelf: "Classics",
-    title: "Sample episode: rereading a classic at forty",
-    note: "Your episode summary goes here. What changed on the second read.",
-    length: "58 min",
+    title: "The one you read at sixteen",
+    note: "Second reads of old favorites, with a few more years to bring to the page.",
   },
   {
-    no: 9,
     shelf: "Mystery",
-    title: "Sample episode: the twist we argued about",
-    note: "Your episode summary goes here. Spoiler notes and timestamps can live here too.",
-    length: "44 min",
+    title: "The twist worth arguing about",
+    note: "Clues, red herrings and a fair warning before anyone gives the ending away.",
   },
   {
-    no: 8,
-    shelf: "Fiction",
-    title: "Sample episode: a debut that surprised us",
-    note: "Your episode summary goes here. Keep it short and specific.",
-    length: "49 min",
-  },
-  {
-    no: 7,
     shelf: "Author chat",
-    title: "Sample episode: a conversation with an author",
-    note: "Your episode summary goes here. Name your guest and their book.",
-    length: "61 min",
-  },
-  {
-    no: 6,
-    shelf: "Memoir",
-    title: "Sample episode: letters, diaries and private lives",
-    note: "Your episode summary goes here.",
-    length: "45 min",
-  },
-  {
-    no: 5,
-    shelf: "Classics",
-    title: "Sample episode: the book everyone pretends to have read",
-    note: "Your episode summary goes here.",
-    length: "55 min",
+    title: "Tea with the person who wrote it",
+    note: "Conversations about first drafts and the scene that nearly got cut.",
   },
 ];
+
+/** A shelf the show reads from, drawn as a library card. */
+export function ShelfCard({ item }: { item: (typeof SHELVES)[number] }) {
+  return (
+    <li className="card">
+      <div className="card-call">{item.shelf}</div>
+      <div className="card-body">
+        <h3>{item.title}</h3>
+        <p>{item.note}</p>
+      </div>
+      <div className="card-meta" />
+      <span className="card-hole" aria-hidden="true" />
+    </li>
+  );
+}

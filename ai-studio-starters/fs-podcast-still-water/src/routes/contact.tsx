@@ -41,20 +41,19 @@ function Contact() {
       <section className="sw-row">
         <p className="sw-note">
           Contact
-          <i>Every note is read by {BRAND.host}</i>
+          <i>Every note gets read</i>
         </p>
         <div className="sw-main">
           <h1>
             Write to <em>us</em>.
           </h1>
           <p className="sw-lede">
-            Guest ideas, sponsor questions and speaking requests all come here. Expect a reply
-            within a week.
+            Guest ideas, sponsor questions and speaking requests all come here. We reply by email.
           </p>
           {state === "ok" ? (
             <div className="sw-ok" role="status">
               <h3>Thank you. Your note arrived.</h3>
-              <p>We'll reply to the email you gave. If it's been a week, check your spam folder.</p>
+              <p>We'll reply to the email you gave.</p>
             </div>
           ) : (
             <form className="sw-form" onSubmit={onSubmit} style={{ marginTop: "2.5rem" }}>
@@ -111,15 +110,18 @@ function Contact() {
             Direct
           </p>
           <p className="sw-small" style={{ marginTop: ".75rem" }}>
-            <a className="sw-link" href={`mailto:${BRAND.email}`}>
-              {BRAND.email}
-            </a>
-            <br />
-            {BRAND.phone}
-            <br />
-            <a className="sw-link" href={BRAND.instagramUrl}>
-              {BRAND.instagram}
-            </a>
+            {BRAND.email && (
+              <a className="sw-link" style={{ display: "block" }} href={`mailto:${BRAND.email}`}>
+                {BRAND.email}
+              </a>
+            )}
+            {BRAND.phone && <span style={{ display: "block" }}>{BRAND.phone}</span>}
+            {BRAND.instagram && BRAND.instagramUrl && (
+              <a className="sw-link" style={{ display: "block" }} href={BRAND.instagramUrl}>
+                {BRAND.instagram}
+              </a>
+            )}
+            {!BRAND.email && !BRAND.phone && "Use the form and we'll write back by email."}
           </p>
         </div>
       </section>

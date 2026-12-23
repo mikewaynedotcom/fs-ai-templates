@@ -66,13 +66,16 @@ export function Layout({ children }: { children: ReactNode }) {
           </div>
           <div>
             <span className="jb-label">Contact</span>
-            <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
-            <a href={`tel:${BRAND.phone.replace(/\D/g, "")}`}>{BRAND.phone}</a>
-            <span style={{ display: "block", padding: ".2rem 0" }}>{BRAND.city}</span>
+            <Link to="/book">Send a booking inquiry</Link>
+            {BRAND.email && <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>}
+            {BRAND.phone && <a href={`tel:${BRAND.phone.replace(/\D/g, "")}`}>{BRAND.phone}</a>}
+            {BRAND.city && (
+              <span style={{ display: "block", padding: ".2rem 0" }}>{BRAND.city}</span>
+            )}
           </div>
         </div>
         <div className="jb-foot-base">
-          © {new Date().getFullYear()} {BRAND.name}. Placeholder contact details shown.
+          © {new Date().getFullYear()} {BRAND.name}
         </div>
       </footer>
     </div>

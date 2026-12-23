@@ -1,4 +1,5 @@
-// PLACEHOLDER episodes. Replace every entry with your real episodes.
+// Published episodes, newest first. While this list is empty, Home and /episodes show the
+// subjects the show covers (SUBJECTS below). Add an episode and the episode layouts take over.
 export type Episode = {
   n: number;
   title: string;
@@ -17,74 +18,37 @@ export const TOPICS = [
   "Product",
 ] as const;
 
-export const EPISODES: Episode[] = [
+export const EPISODES: Episode[] = [];
+
+type Subject = { topic: string; title: string; summary: string };
+
+/** What the show talks about. True with or without published episodes. */
+export const SUBJECTS: [Subject, ...Subject[]] = [
   {
-    n: 12,
-    title: "Sample episode: the year the first ten customers came in",
-    guest: "Guest name",
     topic: "First customers",
-    length: "54 min",
-    summary:
-      "Placeholder summary. Add two plain sentences on what the guest built and what listeners will take away.",
+    title: "Who bought first, and why?",
+    summary: "The people who said yes before there was much to look at.",
   },
   {
-    n: 11,
-    title: "Sample episode: raising a small round on her own terms",
-    guest: "Guest name",
     topic: "Money",
-    length: "61 min",
-    summary: "Placeholder summary. Describe the conversation in your own words.",
+    title: "How did you set your price?",
+    summary: "The first number, the nervous email, and the day it went up.",
   },
   {
-    n: 10,
-    title: "Sample episode: the first hire who changed the company",
-    guest: "Guest name",
     topic: "Hiring",
-    length: "47 min",
-    summary: "Placeholder summary. Describe the conversation in your own words.",
+    title: "Which hire changed the company?",
+    summary: "What the job was on paper, and what it became.",
   },
   {
-    n: 9,
-    title: "Sample episode: leading a team through a hard quarter",
-    guest: "Guest name",
     topic: "Leadership",
-    length: "58 min",
-    summary: "Placeholder summary. Describe the conversation in your own words.",
+    title: "What do you do with a hard quarter?",
+    summary: "What she told the team, and what she kept for the drive home.",
   },
   {
-    n: 8,
-    title: "Sample episode: building the product customers asked for",
-    guest: "Guest name",
     topic: "Product",
-    length: "52 min",
-    summary: "Placeholder summary. Describe the conversation in your own words.",
-  },
-  {
-    n: 7,
-    title: "Sample episode: pricing, and the day she doubled it",
-    guest: "Guest name",
-    topic: "Money",
-    length: "44 min",
-    summary: "Placeholder summary. Describe the conversation in your own words.",
-  },
-  {
-    n: 6,
-    title: "Sample episode: selling to people who already trust you",
-    guest: "Guest name",
-    topic: "First customers",
-    length: "50 min",
-    summary: "Placeholder summary. Describe the conversation in your own words.",
-  },
-  {
-    n: 5,
-    title: "Sample episode: writing the job description she wished she had",
-    guest: "Guest name",
-    topic: "Hiring",
-    length: "39 min",
-    summary: "Placeholder summary. Describe the conversation in your own words.",
+    title: "What did customers ask you to build?",
+    summary: "Listening closely, and choosing which requests to turn down.",
   },
 ];
-
-export const LATEST = EPISODES[0] as Episode;
 
 export const pad = (n: number) => String(n).padStart(2, "0");

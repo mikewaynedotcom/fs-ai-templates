@@ -2,12 +2,49 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import Layout from "@/site/Layout";
 import { BRAND } from "@/brand";
-import { EPISODES, TOPICS } from "@/site/episodes";
+import { EPISODES, SUBJECTS, TOPICS } from "@/site/episodes";
 
 export const Route = createFileRoute("/episodes")({
-  head: () => ({ meta: [{ title: `Episodes · ${BRAND.name}` }] }),
-  component: Episodes,
+  head: () => ({
+    meta: [{ title: `${EPISODES.length > 0 ? "Episodes" : "What we talk about"} · ${BRAND.name}` }],
+  }),
+  component: EPISODES.length > 0 ? Episodes : Topics,
 });
+
+/** Shown until the first episode is added. */
+function Topics() {
+  return (
+    <Layout>
+      <section className="sw-row">
+        <p className="sw-note">
+          Topics
+          <i>Faith and rest, a little at a time</i>
+        </p>
+        <div className="sw-main">
+          <h1>
+            What we <em>talk about</em>.
+          </h1>
+          <p className="sw-lede">
+            Each conversation begins in scripture and ends with something small you can carry into
+            the week.
+          </p>
+          <ul className="sw-eps" style={{ marginTop: "2.5rem" }}>
+            {SUBJECTS.map((s, i) => (
+              <li key={s.topic} className="sw-ep">
+                <span className="sw-ep-num">{i + 1}</span>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p className="sw-ep-meta">{s.topic}</p>
+                  <p style={{ marginTop: ".6rem" }}>{s.summary}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </Layout>
+  );
+}
 
 function Episodes() {
   const [topic, setTopic] = useState<string>("All");
@@ -26,7 +63,7 @@ function Episodes() {
       <section className="sw-row">
         <p className="sw-note">
           Episodes
-          <i>Sample list, replace with yours</i>
+          <i>Newest first</i>
         </p>
         <div className="sw-main">
           <h1>

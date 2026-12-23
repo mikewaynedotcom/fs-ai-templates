@@ -12,12 +12,12 @@ export function Footer() {
         <p>Claude is made by Anthropic. {BRAND.name} is not part of Anthropic.</p>
         <p className="foot-links">
           <span>
-            © {BRAND.year} {BRAND.legalName}
+            © {BRAND.year} {BRAND.legalName || BRAND.name}
           </span>
           <Link to="/terms">Terms</Link>
           <Link to="/privacy">Privacy</Link>
           <Link to="/refund">Refunds</Link>
-          <a href={`mailto:${BRAND.supportEmail}`}>{BRAND.supportEmail}</a>
+          {BRAND.supportEmail && <a href={`mailto:${BRAND.supportEmail}`}>{BRAND.supportEmail}</a>}
         </p>
       </div>
     </footer>

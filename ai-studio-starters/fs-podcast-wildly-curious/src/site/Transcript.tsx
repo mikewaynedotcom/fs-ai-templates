@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import type { Episode } from "./episodes";
+import type { Episode, QUESTIONS } from "./episodes";
 
 function highlight(text: string, marks: string[]) {
   const parts: (string | { m: string })[] = [text];
@@ -47,6 +47,25 @@ export function EpisodeRow({ ep }: { ep: Episode }) {
         </div>
         <Link to="/contact" className="wc-textlink">
           Ask about this episode
+        </Link>
+      </div>
+    </article>
+  );
+}
+
+/** A question the show follows, set like a transcript entry. Used until episodes are published. */
+export function QuestionRow({ item, n }: { item: (typeof QUESTIONS)[number]; n: number }) {
+  return (
+    <article className="wc-ep wc-grid">
+      <div className="wc-ep-meta">
+        <span className="wc-stamp">Q{n}</span>
+        <span>{item.topic}</span>
+      </div>
+      <div className="wc-ep-body">
+        <h3>{item.title}</h3>
+        <p>{item.note}</p>
+        <Link to="/contact" className="wc-textlink">
+          Send us your question
         </Link>
       </div>
     </article>

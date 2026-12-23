@@ -9,10 +9,11 @@ import { ListingLine } from "./TransitMap";
  * link shown under the code.
  */
 export default function QrCard() {
-  const [slug, setSlug] = useState(FIRST.slug);
+  const [slug, setSlug] = useState(FIRST?.slug ?? "");
   const [origin, setOrigin] = useState("");
   useEffect(() => setOrigin(window.location.origin), []);
   const listing = findListing(slug) ?? FIRST;
+  if (!listing) return null;
   const link = `${origin}/?openhouse=${listing.slug}`;
   const qr = `https://api.qrserver.com/v1/create-qr-code/?size=480x480&margin=0&color=14213D&bgcolor=F7F4EC&data=${encodeURIComponent(link)}`;
 

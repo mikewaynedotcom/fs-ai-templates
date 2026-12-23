@@ -11,20 +11,23 @@ export const Route = createFileRoute("/about")({
 function About() {
   return (
     <Layout>
-      <Band time="19:00" label="The host">
+      <Band time="19:00" label={BRAND.host ? "The host" : "The show"}>
         <div className="ns-split">
           <div>
-            <p className="ns-eyebrow">{BRAND.hostRole}</p>
+            <p className="ns-eyebrow">
+              {BRAND.hostRole || "A podcast for nurses and night workers"}
+            </p>
             <h1 className="ns-display ns-h2" style={{ fontSize: "clamp(2.6rem,6vw,5rem)" }}>
-              Hi, I'm {BRAND.host}.
+              {BRAND.host ? `Hi, I'm ${BRAND.host}.` : "Company for the night shift."}
             </h1>
             <div className="ns-prose">
               <p>
-                Placeholder bio. Write two or three short paragraphs about your years on nights, the
-                unit you worked and why you started the show.
+                Night Shift Notes is a podcast for nurses and everyone else who clocks in when the
+                rest of the house is going to bed.
               </p>
               <p>
-                Keep it in your own voice. Listeners want to know who is talking to them at 2 a.m.
+                It is easy to feel like the only one awake. Put this on and you'll have a voice in
+                the car that knows what a rotating schedule does to a Tuesday.
               </p>
             </div>
           </div>
@@ -45,13 +48,16 @@ function About() {
             Night workers carry a lot quietly. The show makes room to talk about it with people who
             understand the schedule.
           </p>
-          <p>Every guest has worked the hours. Nothing is scripted to sound polished.</p>
+          <p>We talk with people who have worked the hours, and we leave in the pauses.</p>
         </div>
       </Band>
-      <Band time="03:00" label="Credentials">
-        <h2 className="ns-display ns-h2">Background</h2>
-        <div className="ns-placeholder">
-          Add your real credentials, training and where you've worked
+      <Band time="03:00" label="Good to know">
+        <h2 className="ns-display ns-h2">Privacy comes first</h2>
+        <div className="ns-prose">
+          <p>
+            Stories from work are told without names or details that could point to a patient. The
+            show shares experience, and your own clinician is the right person for medical advice.
+          </p>
         </div>
       </Band>
       <Band time="07:00" label="Say hello" alt>

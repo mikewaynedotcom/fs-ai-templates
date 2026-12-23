@@ -1,9 +1,7 @@
 # Stoop & Key Realty: open-house template for a Brooklyn brokerage
 
 A working website and staff dashboard for a small real estate brokerage. Built on the
-standard AI Studio scaffold (TanStack Start, React 19, Vite). "Stoop & Key Realty" is a
-placeholder name, and every listing figure, agent name, phone number and address is a
-placeholder too.
+standard AI Studio scaffold (TanStack Start, React 19, Vite).
 
 **Direction: neighborhood route lines.** Homes for sale are organized along three colored
 route lines (navy, brick, mustard) with a station dot for each neighborhood. The hero holds
@@ -79,10 +77,13 @@ as a ringed stop when its `line` and `neighborhood` match a station; the same ro
 strip map under each listing and on the QR card. `src/site/TransitMap.tsx` draws it all and
 also holds the `Sign` (enamel header) component.
 
-Placeholders that must be replaced before launch: every listing figure, address and agent
-name, contact details, the client quote block (dashed outline, "Add a real client quote
-here"), the third listing's photo slot, and the footer line for your brokerage license and
-fair housing notice.
+**What the owner fills in.** A blank value (`""`) in `src/brand.ts` keeps that line off the
+page: phone, email, address, hours and the brokerage license line. New York requires the
+license line in brokerage advertising, so add it before the site goes public. `LISTINGS`
+starts empty. Until the first real listing is added, the home page shows a guide to the neighborhoods on the map, and the guest
+book, door card and "For agents" section stay hidden. Add a listing and they come back.
+Until AI Studio Cloud is on, a sent form is kept only in the visitor's own browser and does
+not reach you.
 
 ### Photo slots
 
@@ -92,7 +93,7 @@ fair housing notice.
 | `walkup-living-room.webp` | Second listing, sign-in page for that listing | 1536×1024 |
 | `open-house-window.webp` | Open houses band | 1024×1536 |
 
-The third listing intentionally shows a dashed "Listing photographs go here" slot.
+A listing without a photo shows its details on their own.
 
 ## Environment and secrets
 

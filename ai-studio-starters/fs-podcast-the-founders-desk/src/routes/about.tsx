@@ -14,17 +14,17 @@ function About() {
       <section className="fd-hero">
         <div className="fd-wrap fd-hero-grid">
           <div className="fd-numeral" data-num="01">
-            <p className="fd-kicker">About the host</p>
-            <h1 className="fd-h1">I ask founders the questions I needed answered.</h1>
+            <p className="fd-kicker">{BRAND.host ? "About the host" : "About the show"}</p>
+            <h1 className="fd-h1">Founders answer the questions you wish you could ask.</h1>
           </div>
           <figure style={{ margin: 0 }}>
             <Photo
               name="founder-studio.webp"
-              alt="Portrait of the host in her studio office"
+              alt="A woman standing in her studio office"
               className="fd-photo"
               style={{ aspectRatio: "4 / 5" }}
             />
-            <figcaption className="fd-cap">{BRAND.host}. Portrait placeholder.</figcaption>
+            {BRAND.host && <figcaption className="fd-cap">{BRAND.host}</figcaption>}
           </figure>
         </div>
       </section>
@@ -32,26 +32,22 @@ function About() {
         <div className="fd-wrap fd-spread">
           <div>
             <p className="fd-kicker">The short version</p>
-            <h2 className="fd-h2">{BRAND.host}</h2>
-            <div className="fd-ph">
-              <strong>Add your bio</strong>Two or three sentences on what you have built, who you
-              work with now, and why you started the show.
-            </div>
+            <h2 className="fd-h2">{BRAND.host || BRAND.name}</h2>
+            <p>
+              A podcast of long interviews with women who build companies, made for the woman who is
+              building one herself.
+            </p>
           </div>
           <div className="fd-col-rule">
             <p className="fd-drop">
-              The Founders&rsquo; Desk started as a notebook. Every time I met a woman running a
-              company, I wrote down what she told me about money, hiring and the hard months. The
-              notes were too useful to keep in a drawer.
+              Women who run companies trade the useful stuff in private, over coffee or in a late
+              text. What she paid herself in the first year. How she let someone go. This show asks
+              those questions out loud so more women can hear the answers.
             </p>
             <p>
               Each episode is one long conversation. We talk about real numbers when the guest is
               comfortable, the decisions she second-guessed, and the work that happens before anyone
               is watching.
-            </p>
-            <p>
-              Replace these paragraphs with your own story. Keep it in first person and keep it
-              plain.
             </p>
           </div>
         </div>
@@ -59,30 +55,25 @@ function About() {
       <section className="fd-sec">
         <div className="fd-wrap fd-spread is-flip">
           <div>
-            <p className="fd-kicker">How an episode is made</p>
+            <p className="fd-kicker">How a conversation goes</p>
             <ol className="fd-list">
-              <li>I read everything the guest has written and listen to every past interview.</li>
-              <li>
-                We talk for twenty minutes before recording, so the real conversation starts warm.
-              </li>
-              <li>We record for about ninety minutes and keep the best hour.</li>
+              <li>We read up on the guest first, so nobody has to recite her biography.</li>
+              <li>We talk a little before recording, and the real conversation starts warm.</li>
+              <li>She decides which numbers she is comfortable sharing.</li>
               <li>The guest sees the show notes before anything goes live.</li>
             </ol>
           </div>
           <figure className="fd-pull">
             <blockquote>
-              &ldquo;Placeholder quote from you about why these stories matter.&rdquo;
+              What did you know at the end of year one that nobody had told you?
             </blockquote>
-            <figcaption>Replace with a line in your own words</figcaption>
+            <figcaption>A question for every guest</figcaption>
           </figure>
         </div>
       </section>
       <section className="fd-sec is-tight">
         <div className="fd-wrap">
-          <div className="fd-ph">
-            <strong>Add a real listener note here</strong>Paste a message a listener actually sent
-            you, with their permission and their first name.
-          </div>
+          <p className="fd-lede">Know a founder other women should hear from?</p>
           <p style={{ marginTop: 40 }}>
             <Link to="/contact" className="fd-btn">
               Suggest a guest

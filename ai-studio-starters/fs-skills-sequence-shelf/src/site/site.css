@@ -139,15 +139,6 @@ mark.hl-sweep {
 .hl-text {
   color: var(--hl);
 }
-.ph-note {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  color: var(--muted);
-  border: 1.5px dashed var(--muted);
-  border-radius: 8px;
-  padding: 6px 10px;
-}
 
 /* --- buttons ------------------------------------------------------------ */
 .btn {
@@ -304,7 +295,7 @@ mark.hl-sweep {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   color: var(--muted);
-  border: 1.5px dashed #b7ae9f;
+  border: 1.5px solid #b7ae9f;
   border-radius: 10px;
   padding: 10px 14px;
 }
@@ -376,7 +367,7 @@ mark.hl-sweep {
   font-size: 1.25rem;
 }
 
-/* sample chat */
+/* drawn chat */
 .chat {
   background: #fbfaf7;
   border-radius: 12px;
@@ -1151,10 +1142,16 @@ mark.hl-sweep {
   position: sticky;
   top: 24px;
 }
-.portrait-ph {
+.founder-solo {
+  grid-template-columns: minmax(0, 40rem);
+  justify-content: center;
+}
+.founder-photo img,
+.msg img {
   display: block;
   width: 100%;
   height: auto;
+  border-radius: 12px;
 }
 .founder-photo figcaption {
   margin-top: 12px;
@@ -1177,9 +1174,6 @@ mark.hl-sweep {
   font-size: 1.125rem;
   line-height: 1.7;
   color: var(--ink-soft);
-}
-.letter .ph-note {
-  margin-bottom: 22px;
 }
 .letter-q {
   font-family: var(--font-display);
@@ -1291,7 +1285,7 @@ mark.hl-sweep {
     center/16px no-repeat;
 }
 
-/* --- messages (placeholders) -------------------------------------------- */
+/* --- buyer messages ----------------------------------------------------- */
 .msgs {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
@@ -1302,13 +1296,9 @@ mark.hl-sweep {
 }
 .msg {
   margin: 0;
-  border: 2px dashed #a79e8e;
+  border: 2px solid var(--ink);
   border-radius: 16px;
-  background: repeating-linear-gradient(
-    -45deg,
-    transparent 0 10px,
-    rgba(21, 20, 18, 0.035) 10px 20px
-  );
+  background: var(--card);
   display: grid;
   place-items: center;
   padding: 24px;
@@ -1317,21 +1307,6 @@ mark.hl-sweep {
 .msg-tall {
   grid-row: span 2;
   min-height: 320px;
-}
-.msg-ph {
-  font-family: var(--font-display);
-  font-weight: 800;
-  text-align: center;
-  color: var(--muted);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.msg-ph small {
-  font-family: var(--font-body);
-  font-weight: 500;
-  font-size: 0.875rem;
-  max-width: 30ch;
 }
 
 /* --- why now ------------------------------------------------------------ */

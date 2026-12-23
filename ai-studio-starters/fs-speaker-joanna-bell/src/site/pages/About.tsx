@@ -8,25 +8,21 @@ export default function About() {
         <section className="leaf" aria-labelledby="about">
           <span className="jb-label kicker">About Joanna</span>
           <h1 id="about" className="display">
-            I learned to listen <em>when I finally slowed down.</em>
+            It is easier to listen <em>once you slow down.</em>
           </h1>
           <aside className="note">
-            <sup>1</sup>Placeholder story. Replace with Joanna's own words and real facts.
+            <sup>1</sup>A note from Joanna to the woman in the third row.
           </aside>
           <p className="lede illum">
-            For years I said yes to everything and called it faithfulness. I served, I led, I
-            organized. Somewhere in the middle of all that doing, I stopped hearing the voice that
-            called me in the first place.
+            Saying yes to everything can feel a lot like faithfulness. You serve, you organize, you
+            bring the casserole. Somewhere in all that doing, it gets hard to hear the voice that
+            called you in the first place.
           </p>
           <p>
-            The way back was slow and ordinary: mornings in scripture, honest friends, a season of
-            saying no. What I found there is what I now carry into rooms full of women. Your calling
-            has not left you. You may just need a quieter place to hear it again.
+            The way back is usually slow and ordinary. A few verses before the house wakes up. A
+            friend who tells you the truth. That is what I carry into rooms full of women. Your
+            calling has not left you. You may just need a quieter place to hear it again.
           </p>
-          <div className="ph">
-            Add real bio facts here: hometown, family, ministry background, books or studies
-            written.
-          </div>
         </section>
 
         <section className="leaf" aria-labelledby="values">
@@ -50,7 +46,7 @@ export default function About() {
               <div>
                 <h3 className="h3">Honest stories</h3>
                 <p style={{ margin: 0 }}>
-                  I share real struggle, told with care, so women feel less alone in theirs.
+                  The hard parts get told with care, so women feel less alone in theirs.
                 </p>
               </div>
             </li>
@@ -72,7 +68,7 @@ export default function About() {
             How we will work together
           </h2>
           <aside className="note">
-            <sup>3</sup>Timelines below are typical. Adjust them to your real process.
+            <sup>3</sup>Three steps, with room for your questions at each one.
           </aside>
           <p>
             <strong>A first conversation.</strong> We talk about your women, your theme and what you
@@ -86,9 +82,6 @@ export default function About() {
             <strong>Ready on the day.</strong> I arrive early, keep to your schedule and stay for
             the women who want to talk afterward.
           </p>
-          <div className="ph" style={{ margin: "1.5rem 0 2rem" }}>
-            Add past events here (real names and dates only).
-          </div>
           <Link to="/book" className="btn">
             Ask about your date
           </Link>

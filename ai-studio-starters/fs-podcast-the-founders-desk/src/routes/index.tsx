@@ -1,10 +1,10 @@
 import { useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BRAND } from "@/brand";
+import { BRAND, LISTEN_LINKS } from "@/brand";
 import { Photo } from "@/lib/Photo";
 import { submitLead } from "@/lib/leads";
 import { Layout } from "@/site/Layout";
-import { EPISODES, LATEST, pad } from "@/site/episodes";
+import { EPISODES, SUBJECTS, pad } from "@/site/episodes";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [{ title: BRAND.title }] }),
@@ -12,13 +12,15 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const latest = LATEST;
+  const latest = EPISODES[0];
   return (
     <Layout>
       <section className="fd-hero">
         <div className="fd-wrap fd-hero-grid">
-          <div className="fd-numeral fd-rise" data-num={pad(latest.n)}>
-            <p className="fd-kicker">A podcast hosted by {BRAND.host}</p>
+          <div className="fd-numeral fd-rise" data-num={pad(latest?.n ?? 1)}>
+            <p className="fd-kicker">
+              {BRAND.host ? `A podcast hosted by ${BRAND.host}` : "A podcast for women founders"}
+            </p>
             <h1 className="fd-h1">Women who build companies, in their own words.</h1>
             <p className="fd-lede" style={{ marginTop: 32 }}>
               Long conversations with founders about the decisions behind the work. How the first
@@ -26,17 +28,18 @@ function Home() {
             </p>
             <div className="fd-hero-meta">
               <Link to="/episodes" className="fd-btn">
-                Listen to the latest
+                {latest ? "Listen to the latest" : "See what we ask"}
               </Link>
-              <a className="fd-link" href={BRAND.listen.apple}>
-                Apple
-              </a>
-              <a className="fd-link" href={BRAND.listen.spotify}>
-                Spotify
-              </a>
-              <a className="fd-link" href={BRAND.listen.youtube}>
-                YouTube
-              </a>
+              {LISTEN_LINKS.map((l) => (
+                <a key={l.label} className="fd-link" href={l.href}>
+                  {l.label}
+                </a>
+              ))}
+              {LISTEN_LINKS.length === 0 && (
+                <Link to="/contact" className="fd-link">
+                  Suggest a guest
+                </Link>
+              )}
             </div>
           </div>
           <figure style={{ margin: 0 }}>
@@ -46,35 +49,40 @@ function Home() {
               className="fd-photo"
               style={{ aspectRatio: "2 / 3" }}
             />
-            <figcaption className="fd-cap">
-              Photo placeholder. Swap in your own portrait.
-            </figcaption>
           </figure>
         </div>
       </section>
 
       <section className="fd-sec">
         <div className="fd-wrap fd-spread">
-          <div className="fd-numeral is-small" data-num={pad(latest.n)}>
-            <p className="fd-kicker">Latest episode · No. {pad(latest.n)}</p>
-            <h2 className="fd-h2">{latest.title}</h2>
+          <div className="fd-numeral is-small" data-num={pad(latest?.n ?? 2)}>
+            <p className="fd-kicker">
+              {latest ? `Latest episode · No. ${pad(latest.n)}` : "The first question"}
+            </p>
+            <h2 className="fd-h2">{latest ? latest.title : SUBJECTS[0].title}</h2>
           </div>
           <div className="fd-col-rule">
             <p className="fd-drop">
-              {latest.summary} This block is the place for a short paragraph that sets the scene:
-              who the guest is, the company she built, and the moment the conversation turns.
+              {latest
+                ? latest.summary
+                : "Every company has a first customer, and she usually remembers the day. It might have been a friend of a friend, or a stranger who took a chance on a website made over one weekend. We start there because the first yes says a lot about everything that follows."}
             </p>
-            <div className="fd-player" aria-label="Episode player design">
-              <span className="fd-play" aria-hidden="true" />
-              <div>
-                <strong style={{ fontFamily: "var(--fd-display)" }}>Episode {pad(latest.n)}</strong>{" "}
-                <small>· {latest.length}</small>
-                <div className="fd-wave" aria-hidden="true" />
+            {latest && (
+              <div className="fd-player">
+                <span className="fd-play" aria-hidden="true" />
+                <div>
+                  <strong style={{ fontFamily: "var(--fd-display)" }}>
+                    {`Episode ${pad(latest.n)}`}
+                  </strong>{" "}
+                  <small>· {latest.length}</small>
+                  <div className="fd-wave" aria-hidden="true" />
+                </div>
               </div>
-            </div>
+            )}
+
             <p style={{ marginTop: 28 }}>
               <Link to="/episodes" className="fd-link">
-                All episodes
+                {latest ? "All episodes" : "All questions"}
               </Link>
             </p>
           </div>
@@ -91,21 +99,17 @@ function Home() {
               style={{ aspectRatio: "3 / 2" }}
               loading="lazy"
             />
-            <figcaption className="fd-cap">In the studio. Photo placeholder.</figcaption>
           </figure>
           <figure className="fd-pull" style={{ alignSelf: "center" }}>
-            <blockquote>
-              &ldquo;Add a short line from a real guest here. One sentence that stopped you
-              mid-interview.&rdquo;
-            </blockquote>
-            <figcaption>Placeholder pull quote · Guest name, Episode 00</figcaption>
+            <blockquote>What would you do again, exactly the same way?</blockquote>
+            <figcaption>The question we close with</figcaption>
           </figure>
         </div>
       </section>
 
       <section className="fd-sec is-tight">
         <div className="fd-wrap">
-          <p className="fd-kicker">From the archive</p>
+          <p className="fd-kicker">{latest ? "From the archive" : "More of what we ask"}</p>
           <ol className="fd-eps">
             {EPISODES.slice(1, 4).map((e) => (
               <li className="fd-ep" key={e.n}>
@@ -123,6 +127,19 @@ function Home() {
                 </div>
               </li>
             ))}
+            {!latest &&
+              SUBJECTS.slice(1, 4).map((s, i) => (
+                <li className="fd-ep" key={s.topic}>
+                  <span className="fd-ep-n" aria-hidden="true">
+                    {i + 2}
+                  </span>
+                  <div>
+                    <h3>{s.title}</h3>
+                    <p>{s.summary}</p>
+                  </div>
+                  <div className="fd-ep-meta">{s.topic}</div>
+                </li>
+              ))}
           </ol>
         </div>
       </section>
@@ -153,18 +170,17 @@ function Subscribe() {
   return (
     <section className="fd-sec">
       <div className="fd-wrap fd-spread">
-        <div className="fd-numeral is-small" data-num="Fri">
-          <h2 className="fd-h2">One letter on Friday.</h2>
+        <div className="fd-numeral is-small" data-num="@">
+          <h2 className="fd-h2">A letter worth opening.</h2>
         </div>
         <div className="fd-col-rule">
           <p className="fd-lede">
-            The week&rsquo;s episode, the notes I kept from it, and a question for you to sit with.
-            Unsubscribe any time.
+            Notes from the show, and a question to take into your own company. Unsubscribe any time.
           </p>
           {state === "ok" ? (
             <div className="fd-ok" role="status">
               <h3>You&rsquo;re on the list.</h3>
-              <p style={{ margin: 0 }}>The next letter arrives Friday.</p>
+              <p style={{ margin: 0 }}>Thank you for reading along.</p>
             </div>
           ) : (
             <form className="fd-form" onSubmit={onSubmit} style={{ maxWidth: 520 }}>

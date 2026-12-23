@@ -1,13 +1,49 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Layout, Wave } from "@/site/Layout";
-import { EPISODES, TOPICS } from "@/site/episodes";
+import { EPISODES, SUBJECTS, TOPICS } from "@/site/episodes";
 import { BRAND } from "@/brand";
 
 export const Route = createFileRoute("/episodes")({
-  head: () => ({ meta: [{ title: `Episodes · ${BRAND.name}` }] }),
-  component: Episodes,
+  head: () => ({
+    meta: [{ title: `${EPISODES.length > 0 ? "Episodes" : "What we talk about"} · ${BRAND.name}` }],
+  }),
+  component: EPISODES.length > 0 ? Episodes : Subjects,
 });
+
+/** Shown until the first episode is added to src/site/episodes.ts. */
+function Subjects() {
+  return (
+    <Layout>
+      <section className="lb-page-head">
+        <p className="lb-kicker">Topics</p>
+        <h1 className="lb-display lb-display-sm">What we talk about.</h1>
+        <p className="lb-lede">
+          Every conversation starts with one woman and the work she left. These are the subjects we
+          keep coming back to.
+        </p>
+      </section>
+      <Wave className="lb-rule" />
+      <ol className="lb-spine lb-spine-full">
+        {SUBJECTS.map((s, i) => (
+          <li key={s.topic} className="lb-spine-item">
+            <span className="lb-spine-n">{i + 1}</span>
+            <div>
+              <p className="lb-spine-topic">{s.topic}</p>
+              <h2 className="lb-spine-title">{s.title}</h2>
+              <p className="lb-spine-sum">{s.note}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <section className="lb-notes">
+        <Link to="/contact" className="lb-arrow">
+          Tell us your story
+        </Link>
+      </section>
+    </Layout>
+  );
+}
 
 function Episodes() {
   const [topic, setTopic] = useState<string>("All");
@@ -27,9 +63,7 @@ function Episodes() {
       <section className="lb-page-head">
         <p className="lb-kicker">Episodes</p>
         <h1 className="lb-display lb-display-sm">Every second act, in order.</h1>
-        <p className="lb-lede">
-          These are sample episodes to show the layout. Replace them with your own.
-        </p>
+        <p className="lb-lede">Search by guest, or pick the subject you need today.</p>
       </section>
       <div className="lb-filters">
         <div className="lb-chips" role="group" aria-label="Filter by topic">

@@ -1,13 +1,14 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { BRAND } from "@/brand";
+import { BRAND, LISTEN_LINKS } from "@/brand";
+import { EPISODES } from "@/site/data";
 import "./theme.css";
 import "./site.css";
 
 const NAV = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
-  { to: "/episodes", label: "Episodes" },
+  { to: "/episodes", label: EPISODES.length > 0 ? "Episodes" : "Questions" },
   { to: "/sponsors", label: "Sponsors" },
 ] as const;
 
@@ -74,25 +75,26 @@ export function Layout({ children }: { children: ReactNode }) {
               </ul>
             </div>
             <div>
-              <p className="mm-eyebrow">Listen</p>
+              <p className="mm-eyebrow">{LISTEN_LINKS.length > 0 ? "Listen" : "Take part"}</p>
               <ul>
+                {LISTEN_LINKS.map((l) => (
+                  <li key={l.label}>
+                    <a href={l.href}>{l.label}</a>
+                  </li>
+                ))}
                 <li>
-                  <a href={BRAND.listen.apple}>Apple Podcasts</a>
+                  <Link to="/contact">Pitch your mixtape</Link>
                 </li>
-                <li>
-                  <a href={BRAND.listen.spotify}>Spotify</a>
-                </li>
-                <li>
-                  <a href={BRAND.listen.youtube}>YouTube</a>
-                </li>
-                <li>
-                  <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
-                </li>
+                {BRAND.email && (
+                  <li>
+                    <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
+                  </li>
+                )}
               </ul>
             </div>
           </div>
           <small>
-            © {new Date().getFullYear()} {BRAND.name}. Hosted by {BRAND.host}.
+            © {new Date().getFullYear()} {BRAND.name}.{BRAND.host && ` Hosted by ${BRAND.host}.`}
           </small>
         </div>
       </footer>
@@ -101,18 +103,25 @@ export function Layout({ children }: { children: ReactNode }) {
 }
 
 export function ListenLinks() {
+  if (LISTEN_LINKS.length === 0)
+    return (
+      <div className="mm-listen">
+        <Link className="mm-link" to="/episodes">
+          See what we ask
+        </Link>
+        <Link className="mm-link" to="/contact">
+          Pitch your mixtape
+        </Link>
+      </div>
+    );
   return (
     <div className="mm-listen">
       <span>Listen on</span>
-      <a className="mm-link" href={BRAND.listen.apple}>
-        Apple Podcasts
-      </a>
-      <a className="mm-link" href={BRAND.listen.spotify}>
-        Spotify
-      </a>
-      <a className="mm-link" href={BRAND.listen.youtube}>
-        YouTube
-      </a>
+      {LISTEN_LINKS.map((l) => (
+        <a key={l.label} className="mm-link" href={l.href}>
+          {l.label}
+        </a>
+      ))}
     </div>
   );
 }

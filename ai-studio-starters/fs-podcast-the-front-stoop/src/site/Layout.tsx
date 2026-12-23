@@ -1,13 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { BRAND } from "@/brand";
+import { EPISODES } from "@/site/episodes";
 import "./theme.css";
 import "./site.css";
 
 const NAV = [
   { to: "/", label: "Front Page" },
   { to: "/about", label: "About" },
-  { to: "/episodes", label: "Episodes" },
+  { to: "/episodes", label: EPISODES.length > 0 ? "Episodes" : "Topics" },
   { to: "/sponsors", label: "Sponsors" },
   { to: "/contact", label: "Contact" },
 ] as const;
@@ -42,7 +43,8 @@ export function Layout({ children }: { children: ReactNode }) {
               <em>The</em> Front Stoop
             </Link>
             <p className="mast-tag">
-              Neighborhood stories, told by the women who live them. Hosted by {BRAND.host}.
+              Neighborhood stories, told by the women who live them.
+              {BRAND.host && ` Hosted by ${BRAND.host}.`}
             </p>
           </div>
         </div>
@@ -101,12 +103,12 @@ export function Layout({ children }: { children: ReactNode }) {
           <div>
             <p className="foot-name">{BRAND.name}</p>
             <p>
-              A podcast about Brooklyn, block by block. Hosted by {BRAND.host}. Recorded on the
-              steps, mostly.
+              A podcast about Brooklyn, block by block.
+              {BRAND.host && ` Hosted by ${BRAND.host}.`}
             </p>
           </div>
           <div>
-            <h3>Listen</h3>
+            <h3>{BRAND.listen.length > 0 ? "Listen" : "The show"}</h3>
             <ul>
               {BRAND.listen.map((l) => (
                 <li key={l.label}>
@@ -115,15 +117,30 @@ export function Layout({ children }: { children: ReactNode }) {
                   </a>
                 </li>
               ))}
+              {BRAND.listen.length === 0 && (
+                <>
+                  <li>
+                    <Link to="/about">About</Link>
+                  </li>
+                  <li>
+                    <Link to="/episodes">What we talk about</Link>
+                  </li>
+                </>
+              )}
             </ul>
           </div>
           <div>
             <h3>Write in</h3>
             <ul>
+              {BRAND.email && (
+                <li>
+                  <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
+                </li>
+              )}
+              {BRAND.phone && <li>{BRAND.phone}</li>}
               <li>
-                <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
+                <Link to="/contact">Suggest a guest</Link>
               </li>
-              <li>{BRAND.phone}</li>
               <li>
                 <Link to="/sponsors">Sponsor the show</Link>
               </li>

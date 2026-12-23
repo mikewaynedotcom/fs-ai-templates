@@ -12,15 +12,15 @@ export const Route = createFileRoute("/sponsors")({
 const OPTIONS = [
   {
     title: "One episode",
-    body: "A short read by the host at the top of one episode, written with you. Set your own price here.",
+    body: "A short read by the host at the top of one episode, written with you.",
   },
   {
     title: "A season of Sundays",
-    body: "Your business on every episode for a season, plus a line in the Sunday letter. Set your own price here.",
+    body: "Your business on every episode for a season, plus a line in the letter to listeners.",
   },
   {
     title: "A block takeover",
-    body: "An episode built around your street, with a neighbor of your choosing as guest. Set your own price here.",
+    body: "An episode built around your street, with a neighbor of your choosing as guest.",
   },
 ];
 
@@ -58,14 +58,15 @@ function Sponsors() {
               Put your shop in front of the neighbors who already walk past it.
             </h1>
             <p className="deck" style={{ marginTop: "1rem" }}>
-              {BRAND.name} works with a small number of Brooklyn businesses each season. Bakeries,
-              bookshops, salons, clinics and the corner places people already love.
+              {BRAND.name} is a home for Brooklyn businesses that know their customers by name, from
+              the bakery on the corner to the salon two doors down.
             </p>
           </div>
           <div className="col c5">
-            <div className="ph">Your sponsor's logo goes here once the first season is booked.</div>
-            <p style={{ color: "var(--ink-soft)", fontSize: ".95rem" }}>
-              Add your real audience numbers here only when you have them from your host.
+            <h2 className="h3">Who is listening</h2>
+            <p style={{ color: "var(--ink-soft)" }}>
+              People who love this borough and like hearing it described by the women who know it
+              best. If your customers live nearby, they'll feel at home here.
             </p>
           </div>
         </div>
@@ -89,15 +90,15 @@ function Sponsors() {
         <div className="sheet">
           <div className="col c4">
             <p style={{ marginTop: 0 }}>
-              Tell us about your business and the neighborhood you serve. {BRAND.host} replies
-              personally with dates and rates.
+              Tell us about your business and the neighborhood you serve. We reply by email with
+              dates and rates.
             </p>
           </div>
           <div className="col c8">
             {state === "done" ? (
               <div className="notice" role="status">
                 <h3>Thank you. We have your inquiry.</h3>
-                <p style={{ margin: 0 }}>Expect a reply with dates and rates within a week.</p>
+                <p style={{ margin: 0 }}>The reply will come by email, with dates and rates.</p>
               </div>
             ) : (
               <form className="form" onSubmit={onSubmit}>
@@ -137,7 +138,10 @@ function Sponsors() {
                 {state === "error" && (
                   <div className="notice err" role="alert">
                     <h3>That didn't send.</h3>
-                    <p style={{ margin: 0 }}>Please try again, or email {BRAND.email}.</p>
+                    <p style={{ margin: 0 }}>
+                      Please try again
+                      {BRAND.email && `, or email ${BRAND.email}`}.
+                    </p>
                   </div>
                 )}
                 <div>

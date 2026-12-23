@@ -1,11 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { Layout, Rule } from "@/site/Layout";
-import { Ledger } from "@/site/Ledger";
-import { EPISODES } from "@/site/episodes";
+import { Ledger, SubjectLedger } from "@/site/Ledger";
+import { EPISODES, pad } from "@/site/episodes";
 import { Photo } from "@/lib/Photo";
 import { submitLead } from "@/lib/leads";
-import { BRAND } from "@/brand";
+import { BRAND, LISTEN_LINKS } from "@/brand";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [{ title: BRAND.title }] }),
@@ -13,6 +13,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
+  const latest = EPISODES[0];
   const [state, setState] = useState<"idle" | "busy" | "ok" | "err">("idle");
   async function subscribe(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -35,7 +36,7 @@ function Home() {
       <section className="sm-hero">
         <div className="sm-wrap sm-hero-grid">
           <div>
-            <p className="sm-eyebrow">A podcast for women · New episodes most weeks</p>
+            <p className="sm-eyebrow">A podcast for women</p>
             <h1 className="sm-display sm-h1" style={{ margin: "22px 0 28px" }}>
               Money, talked about quietly.
             </h1>
@@ -43,32 +44,48 @@ function Home() {
               {BRAND.name} is a calm hour about money. One topic per episode, plain words, and room
               to think. You can listen without a spreadsheet open.
             </p>
-            <div className="sm-player" aria-label="Latest episode">
-              <span className="sm-play" aria-hidden="true">
-                <svg width="16" height="18" viewBox="0 0 16 18">
-                  <path d="M2 1l13 8-13 8z" fill="#F4EEE2" />
-                </svg>
-              </span>
+            <div
+              className="sm-player"
+              style={latest ? undefined : { display: "block" }}
+              aria-label={latest ? "Latest episode" : "What the show asks"}
+            >
+              {latest && (
+                <span className="sm-play" aria-hidden="true">
+                  <svg width="16" height="18" viewBox="0 0 16 18">
+                    <path d="M2 1l13 8-13 8z" fill="#F4EEE2" />
+                  </svg>
+                </span>
+              )}
+
               <div>
-                <small>Latest · Episode 012 (sample)</small>
-                <div style={{ fontWeight: 500 }}>The money talk you keep postponing</div>
-                <div className="sm-track" />
+                <small>
+                  {latest ? `Latest · Episode ${pad(latest.no)}` : "A question we start with"}
+                </small>
+                <div style={{ fontWeight: 500 }}>
+                  {latest ? latest.title : "What did you learn about money at home?"}
+                </div>
+                {latest && <div className="sm-track" />}
               </div>
-              <small className="sm-num">38:00</small>
+              {latest && <small className="sm-num">{latest.length}</small>}
             </div>
             <p style={{ marginTop: 22, fontSize: 15 }}>
-              Listen on{" "}
-              <a className="sm-link" href={BRAND.listen.apple}>
-                Apple Podcasts
-              </a>
-              ,{" "}
-              <a className="sm-link" href={BRAND.listen.spotify}>
-                Spotify
-              </a>{" "}
-              or{" "}
-              <a className="sm-link" href={BRAND.listen.youtube}>
-                YouTube
-              </a>
+              {LISTEN_LINKS.length > 0 ? (
+                <>
+                  Listen on{" "}
+                  {LISTEN_LINKS.map((l, i) => (
+                    <span key={l.label}>
+                      {i > 0 && ", "}
+                      <a className="sm-link" href={l.href}>
+                        {l.label}
+                      </a>
+                    </span>
+                  ))}
+                </>
+              ) : (
+                <Link to="/episodes" className="sm-link">
+                  See what we talk about
+                </Link>
+              )}
             </p>
           </div>
           <figure style={{ margin: 0 }}>
@@ -78,7 +95,7 @@ function Home() {
               className="sm-hero-photo"
             />
             <figcaption className="sm-caption">
-              <span>{BRAND.host}, host</span>
+              <span>{BRAND.host ? `${BRAND.host}, host` : "Paper, a pen and an hour"}</span>
               <span className="sm-num">Vol. 01</span>
             </figcaption>
           </figure>
@@ -98,21 +115,18 @@ function Home() {
             }}
           >
             <div>
-              <p className="sm-eyebrow">Recent entries</p>
+              <p className="sm-eyebrow">{latest ? "Recent entries" : "What we talk about"}</p>
               <h2 className="sm-display sm-h2" style={{ marginTop: 12 }}>
                 The ledger
               </h2>
             </div>
             <Link to="/episodes" className="sm-link">
-              Every episode
+              {latest ? "Every episode" : "Every topic"}
             </Link>
           </div>
           <Rule />
           <div style={{ height: 18 }} />
-          <Ledger items={EPISODES.slice(0, 4)} />
-          <p className="sm-placeholder-note" style={{ marginTop: 14 }}>
-            Sample episodes. Replace in src/site/episodes.ts.
-          </p>
+          {latest ? <Ledger items={EPISODES.slice(0, 4)} /> : <SubjectLedger limit={4} />}
         </div>
       </section>
 
@@ -157,23 +171,15 @@ function Home() {
         </div>
       </section>
 
-      <section className="sm-section">
-        <div className="sm-wrap">
-          <div className="sm-ph">
-            Add a real listener note here, with her first name and permission.
-          </div>
-        </div>
-      </section>
-
       <section className="sm-band">
         <div className="sm-wrap sm-split" style={{ alignItems: "end" }}>
           <div>
             <p className="sm-eyebrow">The Sunday letter</p>
             <h2 className="sm-display sm-h2" style={{ marginTop: 12 }}>
-              New episodes, with notes, once a week.
+              A calm note about money.
             </h2>
             <p className="sm-lede" style={{ marginTop: 18 }}>
-              One email when an episode goes out. Show notes and the week's small step.
+              One email from the show, with notes from the conversation and a small step to try.
             </p>
           </div>
           <form className="sm-form" onSubmit={subscribe} aria-describedby="sub-status">
@@ -218,9 +224,7 @@ function Home() {
             </div>
             <div id="sub-status" aria-live="polite">
               {state === "ok" && (
-                <p className="sm-status ok">
-                  You're on the list. The next letter arrives with the next episode.
-                </p>
+                <p className="sm-status ok">You're on the list. Thank you for being here.</p>
               )}
               {state === "err" && (
                 <p className="sm-status err">
@@ -241,7 +245,7 @@ function Home() {
             loading="lazy"
           />
           <div className="sm-caption">
-            <span>The desk where the show is made</span>
+            <span>A lamp, a ledger and time to think</span>
             <span className="sm-num">p. 02</span>
           </div>
         </div>

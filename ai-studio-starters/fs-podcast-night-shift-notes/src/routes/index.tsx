@@ -2,9 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { Band, Layout } from "@/site/Layout";
 import { Photo } from "@/lib/Photo";
-import { BRAND } from "@/brand";
+import { BRAND, LISTEN_LINKS } from "@/brand";
 import { submitLead } from "@/lib/leads";
-import { EPISODES } from "@/site/episodes";
+import { EPISODES, SUBJECTS } from "@/site/episodes";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [{ title: BRAND.title }] }),
@@ -32,7 +32,7 @@ function Subscribe() {
   if (state === "done")
     return (
       <p className="ns-status" role="status">
-        You're on the list. The next episode note lands in your inbox.
+        You're on the list. Thank you, and sleep well.
       </p>
     );
   return (
@@ -47,10 +47,10 @@ function Subscribe() {
         required
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        placeholder="you@example.com"
+        placeholder="Your email"
       />
       <button className="ns-btn primary" disabled={state === "sending"}>
-        {state === "sending" ? "Adding you" : "Get episode notes"}
+        {state === "sending" ? "Adding you" : "Get the notes"}
       </button>
       {state === "error" && (
         <p className="ns-status err" role="alert" style={{ flexBasis: "100%" }}>
@@ -62,7 +62,7 @@ function Subscribe() {
 }
 
 function Home() {
-  const latest = EPISODES[0]!;
+  const latest = EPISODES[0];
   return (
     <Layout>
       <Band time="19:00" label="Clock in">
@@ -77,15 +77,21 @@ function Home() {
               for the drive home and the quiet hour after.
             </p>
             <div className="ns-listen">
-              <a className="ns-btn primary" href={BRAND.listen.apple}>
-                Listen on Apple Podcasts
-              </a>
-              <a className="ns-btn" href={BRAND.listen.spotify}>
-                Spotify
-              </a>
-              <a className="ns-btn" href={BRAND.listen.youtube}>
-                YouTube
-              </a>
+              {LISTEN_LINKS.map((l, i) => (
+                <a key={l.label} className={`ns-btn${i === 0 ? " primary" : ""}`} href={l.href}>
+                  {i === 0 ? `Listen on ${l.label}` : l.label}
+                </a>
+              ))}
+              {LISTEN_LINKS.length === 0 && (
+                <>
+                  <Link to="/episodes" className="ns-btn primary">
+                    See what we talk about
+                  </Link>
+                  <Link to="/contact" className="ns-btn">
+                    Pitch a story
+                  </Link>
+                </>
+              )}
             </div>
           </div>
           <div className="ns-hero-photo">
@@ -98,32 +104,32 @@ function Home() {
         </div>
       </Band>
 
-      <Band time="23:00" label="Latest episode" alt>
+      <Band time="23:00" label={latest ? "Latest episode" : "On the show"} alt>
         <p className="ns-eyebrow">
-          Episode {latest.no} · {latest.length}
+          {latest ? `Episode ${latest.no} · ${latest.length}` : SUBJECTS[0].topic}
         </p>
-        <h2 className="ns-display ns-h2">{latest.title}</h2>
-        <p className="ns-prose ns-muted">{latest.summary}</p>
-        <div
-          className="ns-player"
-          role="img"
-          aria-label="Episode player design. Connect your podcast host to play audio here."
-        >
-          <span className="ns-play" />
-          <div>
-            <div className="ns-display" style={{ fontSize: "1rem" }}>
-              {BRAND.name} · Episode {latest.no}
-            </div>
-            <div className="ns-track" />
-            <div className="ns-player-meta">
-              <span>Embed your player here</span>
-              <span>{latest.length}</span>
+        <h2 className="ns-display ns-h2">{latest ? latest.title : SUBJECTS[0].title}</h2>
+        <p className="ns-prose ns-muted">{latest ? latest.summary : SUBJECTS[0].summary}</p>
+        {latest && (
+          <div className="ns-player">
+            <span className="ns-play" aria-hidden="true" />
+            <div>
+              <div className="ns-display" style={{ fontSize: "1rem" }}>
+                {BRAND.name}
+                {` · Episode ${latest.no}`}
+              </div>
+              <div className="ns-track" aria-hidden="true" />
+              <div className="ns-player-meta">
+                <span>{latest.topic}</span>
+                <span>{latest.length}</span>
+              </div>
             </div>
           </div>
-        </div>
+        )}
+
         <p style={{ marginTop: "1.5rem" }}>
           <Link to="/episodes" className="ns-coral">
-            See every episode
+            {latest ? "See every episode" : "See every topic"}
           </Link>
         </p>
       </Band>
@@ -145,26 +151,36 @@ function Home() {
               people on a nine to five.
             </p>
             <p>
-              Each week {BRAND.host} sits down with a nurse, a nurse practitioner or another night
-              worker to talk plainly about what helps.
+              On this show, nurses and other night workers sit down and talk plainly about what
+              helps.
             </p>
             <p>
               <Link to="/about" className="ns-coral">
-                Meet the host
+                {BRAND.host ? "Meet the host" : "More about the show"}
               </Link>
             </p>
           </div>
         </div>
       </Band>
 
-      <Band time="05:30" label="Listener notes" alt>
+      <Band time="05:30" label="Your turn" alt>
         <h2 className="ns-display ns-h2">From the break room</h2>
-        <div className="ns-placeholder">Add a real listener note here, with their permission</div>
+        <p className="ns-prose ns-muted">
+          What gets you through the last two hours? Send us a note and tell us. A good tip deserves
+          to travel to the next unit.
+        </p>
+        <p>
+          <Link to="/contact" className="ns-coral">
+            Write to the show
+          </Link>
+        </p>
       </Band>
 
       <Band time="07:00" label="Clock out">
-        <h2 className="ns-display ns-h2">One email after each episode.</h2>
-        <p className="ns-muted ns-prose">Show notes, the links we mentioned and nothing else.</p>
+        <h2 className="ns-display ns-h2">A short note from the show.</h2>
+        <p className="ns-muted ns-prose">
+          Helpful links and ideas for life on nights. Unsubscribe whenever you like.
+        </p>
         <Subscribe />
       </Band>
     </Layout>

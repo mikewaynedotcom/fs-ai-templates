@@ -4,9 +4,15 @@ A one-page sales site for a bundle of Claude skills, with a working checkout ste
 thank-you page, legal pages and a private buyers dashboard. It is a FunnelStreams AI Studio
 project (TanStack Start) and runs as soon as it is pushed.
 
-The Sequence Shelf, Fernhill Studio, "Your Name", every price and every contact detail are
-placeholders. There are no testimonials, ratings or statistics: the buyer-message slots, the
-founder numbers ("00") and the founder letter are marked as placeholders on the page.
+## What the owner fills in
+A blank value in `src/brand.ts` keeps that line or section off the page: support email, registered
+business name, founder name, photo and numbers, the later price and number of founding seats, the
+buyer quote and buyer messages. There are no testimonials, ratings or statistics on the page.
+The founding price (`OFFER.price`) and the refund promise (`OFFER.refundDays`) are the owner's to confirm.
+
+The terms, privacy and refund pages are a plain-language start, not legal advice. Have a lawyer
+read them before you sell. Until AI Studio Cloud is on, a sent form is kept only in the visitor's
+own browser and does not reach you, so turn Cloud on and set `CHECKOUT.url` before you share the site.
 
 ## Design
 Warm paper page, ink type, one highlighter accent, hard offset shadows and hand-lettered
@@ -16,7 +22,7 @@ Type: Schibsted Grotesk (display), Hanken Grotesk (text), Caveat (hand notes), I
 Palette: paper #F4EFE6, ink #151412, highlighter #CDEB5A. Change them in `src/site/theme.css`.
 
 Motion: highlighter sweep on the headline, skill cards that flip over as they scroll in,
-count-up numbers, a sample Claude conversation that types itself out, and a sticky price bar
+count-up numbers, a drawn Claude conversation that types itself out, and a sticky price bar
 that appears after the hero and hides at the final offer. All of it turns off for visitors
 who ask for reduced motion.
 
@@ -26,7 +32,7 @@ who ask for reduced motion.
   old way and new way, how it works, founder letter, who it's for, buyer messages,
   why now, questions, final offer and P.S.
 - `/thanks` Thank-you page. Point your checkout's success URL here.
-- `/terms`, `/privacy`, `/refund` Template legal text, marked as such on the page.
+- `/terms`, `/privacy`, `/refund` Plain-language legal pages.
 - `/dashboard` Buyers board (staff only).
 
 ## How the checkout step works
@@ -53,8 +59,7 @@ Every "Get instant access" button opens one dialog that asks for a first name an
 2. `src/site/content.ts`: the skills (name, when it fits, the emails it writes, icon),
    bonuses, matcher answers, steps, who it's for, FAQ.
 3. `src/site/theme.css`: colors and fonts.
-4. Replace every dashed placeholder: buyer quote, buyer messages, founder photo
-   (`PortraitPlaceholder` in `src/site/SalesPage.tsx`), founder numbers and letter.
+4. Buyer quote, buyer messages, founder photo and numbers: add them in `src/brand.ts` when you have real ones.
 5. Have the legal pages reviewed. `public/favicon.svg`.
 
 ## Checks

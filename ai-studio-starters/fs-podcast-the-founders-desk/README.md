@@ -1,13 +1,23 @@
 # The Founders' Desk · podcast website template
 
 A five-page website for an interview podcast with women who build companies, plus a private staff inbox.
-Built on TanStack Start (React 19, Vite). Show name, host ("Your Name") and all contact details are placeholders.
+Built on TanStack Start (React 19, Vite).
+
+## What the owner fills in
+A blank value (`""`) in `src/brand.ts` keeps that line, link or section off the page, so the site reads as finished
+before every detail is in: host name, email, phone, instagram, instagramUrl, apple, spotify, youtube.
+
+- Episodes: `EPISODES` starts empty. Until the first real episode is added, the home and episode pages show what the
+  show covers. Add one and the player, list, filter and search come back on their own.
+- Listener notes, press and sponsor logos: add only real ones, with permission.
+- Forms: until AI Studio Cloud is on, a sent form is kept only in the visitor's own browser and does not reach you.
+  Turn Cloud on before you share the site.
 
 ## Pages
-- `/` Home: latest episode spread, studio photo with a placeholder pull quote, archive, Friday-letter signup
-- `/about` About the host: bio placeholder, how an episode is made
-- `/episodes` Episodes: numbered index with topic filter and search (sample episodes, marked "Sample")
-- `/sponsors` Media kit: placeholder audience numbers ("add your real numbers"), placements, sponsor inquiry form
+- `/` Home: latest episode spread, studio photo, archive, Friday-letter signup
+- `/about` About the host: how an episode is made
+- `/episodes` Episodes: numbered index with topic filter and search
+- `/sponsors` Media kit: placements, sponsor inquiry form
 - `/contact` Contact form with a reason choice: be a guest, sponsor the show, speaking, general
 - `/dashboard` Staff inbox (locked by `STAFF_PASSCODE`)
 
@@ -20,7 +30,6 @@ Shared header, mobile menu and footer: `src/site/Layout.tsx`. Styles: `src/site/
 - Photos: `src/lib/photo-sources.ts`, then `node scripts/fetch-images.mjs` to save them into `public/images/`
 - Signature detail: giant outlined numerals behind headlines, set with `className="fd-numeral" data-num="12"`
 
-Replace every dashed placeholder box, the pull quotes and the media-kit numbers with real ones before launch.
 Never publish invented testimonials, listener numbers or sponsor names.
 
 ## Forms

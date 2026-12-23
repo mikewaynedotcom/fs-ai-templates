@@ -1,13 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { BRAND } from "@/brand";
+import { BRAND, LISTEN_LINKS } from "@/brand";
+import { EPISODES } from "@/site/episodes";
 import "./theme.css";
 import "./site.css";
 
 const NAV = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
-  { to: "/episodes", label: "Episodes" },
+  { to: "/episodes", label: EPISODES.length > 0 ? "Episodes" : "Topics" },
   { to: "/sponsors", label: "Sponsors" },
   { to: "/contact", label: "Contact" },
 ] as const;
@@ -89,7 +90,7 @@ export function Layout({ children }: { children: ReactNode }) {
               {BRAND.name}
             </p>
             <p className="ns-muted" style={{ maxWidth: "26rem" }}>
-              A podcast for nurses and night workers. New episodes for the drive home.
+              A podcast for nurses and night workers. Made for the drive home.
             </p>
           </div>
           <div>
@@ -103,25 +104,26 @@ export function Layout({ children }: { children: ReactNode }) {
             </ul>
           </div>
           <div>
-            <p className="ns-eyebrow">Listen</p>
+            <p className="ns-eyebrow">{LISTEN_LINKS.length > 0 ? "Listen" : "Take part"}</p>
             <ul>
+              {LISTEN_LINKS.map((l) => (
+                <li key={l.label}>
+                  <a href={l.href}>{l.label}</a>
+                </li>
+              ))}
               <li>
-                <a href={BRAND.listen.apple}>Apple Podcasts</a>
+                <Link to="/contact">Pitch a story</Link>
               </li>
-              <li>
-                <a href={BRAND.listen.spotify}>Spotify</a>
-              </li>
-              <li>
-                <a href={BRAND.listen.youtube}>YouTube</a>
-              </li>
-              <li>
-                <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
-              </li>
+              {BRAND.email && (
+                <li>
+                  <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
+                </li>
+              )}
             </ul>
           </div>
         </div>
         <p className="ns-fine">
-          © {new Date().getFullYear()} {BRAND.name}. Hosted by {BRAND.host}.
+          © {new Date().getFullYear()} {BRAND.name}.{BRAND.host && ` Hosted by ${BRAND.host}.`}
         </p>
       </footer>
     </div>

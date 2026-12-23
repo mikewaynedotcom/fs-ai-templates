@@ -4,8 +4,8 @@ import { BRAND } from "@/brand";
 import { Photo } from "@/lib/Photo";
 import { submitLead } from "@/lib/leads";
 import { Layout, ListenLinks } from "@/site/Layout";
-import { JCard } from "@/site/JCard";
-import { EPISODES } from "@/site/data";
+import { JCard, QuestionCard } from "@/site/JCard";
+import { EPISODES, SUBJECTS } from "@/site/data";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [{ title: BRAND.title }] }),
@@ -35,7 +35,7 @@ function Subscribe() {
   if (state === "ok")
     return (
       <p className="mm-alert ok" role="status">
-        You're on the list. The next liner notes arrive with the next episode.
+        You're on the list. Thank you for pressing play.
       </p>
     );
   return (
@@ -70,6 +70,7 @@ function Subscribe() {
 }
 
 function Home() {
+  const published = EPISODES.length > 0;
   const sideA = EPISODES.filter((e) => e.side === "A").slice(0, 4);
   const sideB = EPISODES.filter((e) => e.side === "B").slice(0, 4);
   return (
@@ -78,7 +79,9 @@ function Home() {
         <div className="mm-wrap mm-hero-grid">
           <div>
             <p className="mm-eyebrow" style={{ color: "var(--mm-teal)" }}>
-              A podcast hosted by {BRAND.host}
+              {BRAND.host
+                ? `A podcast hosted by ${BRAND.host}`
+                : "A podcast about motherhood and music"}
             </p>
             <h1 className="mm-d">
               Every mother has a <em>mixtape.</em>
@@ -117,6 +120,14 @@ function Home() {
                     <span className="rt">{e.runtime}</span>
                   </li>
                 ))}
+                {!published &&
+                  SUBJECTS.filter((q) => q.side === "A").map((q, i) => (
+                    <li key={q.title}>
+                      <span className="n">{i + 1}</span>
+                      <span className="t">{q.title}</span>
+                      <span className="rt">{q.topic}</span>
+                    </li>
+                  ))}
               </ol>
             </div>
             <div className="mm-side">
@@ -135,6 +146,14 @@ function Home() {
                     <span className="rt">{e.runtime}</span>
                   </li>
                 ))}
+                {!published &&
+                  SUBJECTS.filter((q) => q.side === "B").map((q, i) => (
+                    <li key={q.title}>
+                      <span className="n">{i + 1}</span>
+                      <span className="t">{q.title}</span>
+                      <span className="rt">{q.topic}</span>
+                    </li>
+                  ))}
               </ol>
             </div>
           </div>
@@ -144,20 +163,23 @@ function Home() {
       <section className="mm-sec">
         <div className="mm-wrap">
           <div className="mm-sec-head">
-            <h2 className="mm-d">Recent tapes</h2>
+            <h2 className="mm-d">{published ? "Recent tapes" : "Questions we ask"}</h2>
             <p>
-              Sample episodes shown here. Swap in your own titles, guests and run times when you
-              launch.
+              {published
+                ? "One mother and her songs, a conversation at a time."
+                : "Guests build their mixtape by answering these. Which one would you start with?"}
             </p>
           </div>
           <div className="mm-jgrid">
             {EPISODES.slice(0, 5).map((e) => (
               <JCard key={e.n} ep={e} />
             ))}
+            {!published &&
+              SUBJECTS.map((q, i) => <QuestionCard key={q.title} item={q} n={i + 1} />)}
           </div>
           <p style={{ marginTop: "2.5rem" }}>
             <Link className="mm-link" to="/episodes">
-              See every episode
+              {published ? "See every episode" : "See all the questions"}
             </Link>
           </p>
         </div>
@@ -174,10 +196,9 @@ function Home() {
           />
           <div>
             <p className="mm-eyebrow">The liner notes</p>
-            <h2 className="mm-d">A short letter with every new episode.</h2>
+            <h2 className="mm-d">A short letter with a good song in it.</h2>
             <p style={{ maxWidth: "40ch" }}>
-              The full guest playlist, a few lines from the conversation and the song {BRAND.host}{" "}
-              has on repeat that week.
+              A few lines from the show, and a song worth playing while you make dinner.
             </p>
             <Subscribe />
           </div>
@@ -188,17 +209,17 @@ function Home() {
         <div className="mm-wrap mm-two">
           <div>
             <p className="mm-eyebrow" style={{ color: "var(--mm-tomato-ink)" }}>
-              From listeners
+              Your turn
             </p>
             <h2 className="mm-d" style={{ fontSize: "clamp(2rem,4vw,3rem)" }}>
-              Notes from the people listening.
+              Which song is yours?
             </h2>
           </div>
           <div style={{ display: "grid", gap: "1rem" }}>
-            <div className="mm-placeholder">
-              Add a real listener note here, with her first name and permission.
-            </div>
-            <div className="mm-placeholder">Add a second real listener note here.</div>
+            <p style={{ margin: 0 }}>
+              Somewhere there is a song that takes you straight back to a crib, a carpool line or a
+              hospital hallway. Tell us which one, and what was happening while it played.
+            </p>
             <p>
               <Link className="mm-link" to="/contact">
                 Bring your own mixtape to the show

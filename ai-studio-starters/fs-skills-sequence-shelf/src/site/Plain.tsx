@@ -1,5 +1,5 @@
 // Simple pages: thank-you, terms, privacy and refunds.
-// The legal text is PLACEHOLDER template text, not legal advice. Have it reviewed before you publish.
+// The legal pages are a plain-language start. Have a lawyer read them before you sell (see README).
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { BRAND, OFFER } from "@/brand";
@@ -38,11 +38,15 @@ function Shell({
   );
 }
 
-const Draft = () => (
-  <p className="ph-note">
-    Template text. Replace it with your own policy and have it reviewed before you publish.
-  </p>
-);
+/** Where to write: the support address, or a reply to the receipt until one is set. */
+const Write = ({ start = "write to" }: { start?: string }) =>
+  BRAND.supportEmail ? (
+    <>
+      {start} <a href={`mailto:${BRAND.supportEmail}`}>{BRAND.supportEmail}</a>
+    </>
+  ) : (
+    <>{start === "Write to" ? "Reply to your receipt email" : "reply to your receipt email"}</>
+  );
 
 export function Thanks() {
   return (
@@ -63,8 +67,15 @@ export function Thanks() {
         ))}
       </ol>
       <p>
-        No email after ten minutes? Check spam, then write to{" "}
-        <a href={`mailto:${BRAND.supportEmail}`}>{BRAND.supportEmail}</a> and we'll send it again.
+        No email after ten minutes? Check your spam folder
+        {BRAND.supportEmail ? (
+          <>
+            , then write to <a href={`mailto:${BRAND.supportEmail}`}>{BRAND.supportEmail}</a> and
+            we'll send it again.
+          </>
+        ) : (
+          " and your promotions tab."
+        )}
       </p>
     </Shell>
   );
@@ -73,7 +84,6 @@ export function Thanks() {
 export function Terms() {
   return (
     <Shell kicker="Legal" title="Terms of sale">
-      <Draft />
       <h2>What you're buying</h2>
       <p>
         A digital download: {OFFER.skillCount} Claude skill files and {OFFER.bonusCount} bonus skill
@@ -96,7 +106,13 @@ export function Terms() {
       </p>
       <h2>Contact</h2>
       <p>
-        {BRAND.legalName} · <a href={`mailto:${BRAND.supportEmail}`}>{BRAND.supportEmail}</a>
+        {BRAND.legalName || BRAND.name}
+        {BRAND.supportEmail && (
+          <>
+            {" · "}
+            <a href={`mailto:${BRAND.supportEmail}`}>{BRAND.supportEmail}</a>
+          </>
+        )}
       </p>
     </Shell>
   );
@@ -105,7 +121,6 @@ export function Terms() {
 export function Privacy() {
   return (
     <Shell kicker="Legal" title="Privacy">
-      <Draft />
       <h2>What we collect</h2>
       <p>
         Your first name and email when you start checkout, and the payment details you enter on our
@@ -115,8 +130,7 @@ export function Privacy() {
       <p>To send your download, your receipt and updates about the product you bought.</p>
       <h2>Your choices</h2>
       <p>
-        Every email has an unsubscribe link. To see or delete what we hold about you, write to{" "}
-        <a href={`mailto:${BRAND.supportEmail}`}>{BRAND.supportEmail}</a>.
+        Every email has an unsubscribe link. To see or delete what we hold about you, <Write />.
       </p>
     </Shell>
   );
@@ -125,14 +139,13 @@ export function Privacy() {
 export function Refund() {
   return (
     <Shell kicker="Legal" title="Refunds">
-      <Draft />
       <p className="lede">
-        If {BRAND.product} isn't for you, email us within {OFFER.refundDays} days of buying and
+        If {BRAND.product} isn't for you, write to us within {OFFER.refundDays} days of buying and
         we'll refund every cent.
       </p>
       <p>
-        Write to <a href={`mailto:${BRAND.supportEmail}`}>{BRAND.supportEmail}</a> from the email
-        you bought with. You don't need to give a reason.
+        <Write start="Write to" />
+        {BRAND.supportEmail && " from the email you bought with"}. You don't need to give a reason.
       </p>
     </Shell>
   );

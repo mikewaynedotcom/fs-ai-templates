@@ -2,7 +2,7 @@
 // for each stop. It is an original diagram, not a real transit map. Route data lives in
 // listings.ts (MAP); this file only draws it.
 import type { ElementType, ReactNode } from "react";
-import { LISTINGS, MAP, type LineColor, type Station } from "./listings";
+import { HOODS, LISTINGS, MAP, type LineColor, type Station } from "./listings";
 
 const LABEL_GAP = 20;
 
@@ -21,11 +21,7 @@ function labelPos(s: Station, big: boolean) {
 }
 
 /** The whole neighborhood map, used in the hero. Listing stops link to their listing. */
-export function SystemMap({
-  title = "Map of the neighborhoods where we have homes for sale",
-}: {
-  title?: string;
-}) {
+export function SystemMap({ title = "Map of the neighborhoods we cover" }: { title?: string }) {
   return (
     <svg className="sk-map" viewBox="0 0 1000 560" role="img" aria-labelledby="sk-map-title">
       <title id="sk-map-title">{title}</title>
@@ -40,6 +36,10 @@ export function SystemMap({
       {MAP.flatMap((r) =>
         r.stations.map((s) => {
           const listing = LISTINGS.find((l) => l.line === r.color && l.neighborhood === s.name);
+          const hood =
+            LISTINGS.length === 0
+              ? HOODS.find((h) => h.line === r.color && h.neighborhood === s.name)
+              : undefined;
           const lp = labelPos(s, Boolean(listing));
           const key = `${r.color}-${s.name}`;
           if (listing) {
@@ -72,6 +72,32 @@ export function SystemMap({
                   className="sk-map__sub"
                 >
                   {listing.beds} bed · {listing.price}
+                </text>
+              </a>
+            );
+          }
+          if (hood) {
+            return (
+              <a
+                key={key}
+                href={`#hood-${hood.slug}`}
+                className="sk-map__stop sk-map__stop--home"
+                aria-label={`${s.name}: ${hood.title}`}
+              >
+                <circle cx={s.x} cy={s.y} r={17} className="sk-map__ring" />
+                <circle
+                  cx={s.x}
+                  cy={s.y}
+                  r={6}
+                  className={`sk-map__core sk-map__core--${r.color}`}
+                />
+                <text
+                  x={s.label === "w" ? lp.x - 8 : s.label === "e" ? lp.x + 8 : lp.x}
+                  y={s.label === "n" ? lp.y - 8 : lp.y}
+                  textAnchor={lp.anchor}
+                  className="sk-map__label sk-map__label--home"
+                >
+                  {s.name}
                 </text>
               </a>
             );
@@ -135,12 +161,20 @@ export function StripMap({
 }
 
 /** A listing's own line: every neighborhood on its route, its own stop ringed. */
-export function ListingLine({ line, neighborhood }: { line: LineColor; neighborhood: string }) {
+export function ListingLine({
+  line,
+  neighborhood,
+  here: hereLabel = "This home",
+}: {
+  line: LineColor;
+  neighborhood: string;
+  here?: string;
+}) {
   const route = MAP.find((r) => r.color === line);
   if (!route) return null;
   const stops = route.stations.map((s) => ({
     name: s.name,
-    ...(s.name === neighborhood ? { sub: "This home" } : {}),
+    ...(s.name === neighborhood ? { sub: hereLabel } : {}),
   }));
   const here = Math.max(
     0,
@@ -151,7 +185,7 @@ export function ListingLine({ line, neighborhood }: { line: LineColor; neighborh
       stops={stops}
       here={here}
       color={line}
-      label={`${route.name}: neighborhoods near this home`}
+      label={`${route.name}: neighborhoods near ${neighborhood}`}
     />
   );
 }

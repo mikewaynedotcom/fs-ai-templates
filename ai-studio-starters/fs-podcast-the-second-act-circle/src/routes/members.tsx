@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BRAND } from "@/brand";
-import { Layout, MemberCard, Placeholder, Split } from "@/site/Layout";
+import { Layout, MemberCard, Split } from "@/site/Layout";
 import { EmailCapture } from "@/site/LeadForm";
 
 export const Route = createFileRoute("/members")({
@@ -17,7 +17,7 @@ function Members() {
           <h1 className="sa-display">Your seat in the circle.</h1>
         </div>
         <div style={{ justifySelf: "end", width: "100%", maxWidth: "30rem" }}>
-          <MemberCard number="No. 001" />
+          <MemberCard />
         </div>
       </header>
       <Split kicker="What members get" title="Inside the circle">
@@ -26,8 +26,8 @@ function Members() {
             <div>
               <h3 className="sa-h3">A live circle every month</h3>
               <p>
-                Ninety minutes on video with {BRAND.host} and the other members. Bring what you are
-                working on.
+                Time on video with {BRAND.host || "your host"} and the other members. Bring what you
+                are working on.
               </p>
             </div>
           </li>
@@ -48,18 +48,16 @@ function Members() {
           <li>
             <div>
               <h3 className="sa-h3">Small on purpose</h3>
-              <p>Membership opens a few times a year so the room stays easy to know.</p>
+              <p>Seats open in rounds, so the room stays easy to know.</p>
             </div>
           </li>
         </ol>
       </Split>
-      <Split kicker="Membership" title="One simple price" tone="blush">
-        <p className="sa-price">{BRAND.memberPrice}</p>
-        <p>Placeholder price. Cancel any time. Set your real price in src/brand.ts.</p>
-        <div style={{ marginTop: "2rem" }}>
-          <Placeholder>Add a real member note here, with her permission.</Placeholder>
-        </div>
-      </Split>
+      {BRAND.memberPrice && (
+        <Split kicker="Membership" title="One simple price" tone="blush">
+          <p className="sa-price">{BRAND.memberPrice}</p>
+        </Split>
+      )}
       <Split kicker="The waitlist" title="Hear first when doors open" tone="plum" id="waitlist">
         <p>Add your name and we will email you when the next round of seats opens.</p>
         <EmailCapture

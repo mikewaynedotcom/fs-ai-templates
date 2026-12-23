@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BRAND } from "@/brand";
 import { Photo } from "@/lib/Photo";
-import { Layout, Placeholder, Split } from "@/site/Layout";
+import { Layout, Split } from "@/site/Layout";
 
 export const Route = createFileRoute("/about")({
   head: () => ({ meta: [{ title: `About · ${BRAND.name}` }] }),
@@ -13,12 +13,12 @@ function About() {
     <Layout>
       <header className="sa-page-hero">
         <div>
-          <p className="sa-kicker">About the host</p>
-          <h1 className="sa-display">{BRAND.host}</h1>
+          <p className="sa-kicker">{BRAND.host ? "About the host" : "About the show"}</p>
+          <h1 className="sa-display">{BRAND.host || "Company for the second act."}</h1>
         </div>
         <p className="sa-lede">
-          Host of {BRAND.name}. Replace this line with one sentence about who you are and what you
-          started over yourself.
+          {BRAND.name} is a podcast and a members circle for women who are starting something new
+          later in life.
         </p>
       </header>
       <Split kicker="The story" title="Why this show exists">
@@ -29,25 +29,24 @@ function About() {
             loading="lazy"
             style={{ aspectRatio: "4 / 3" }}
           />
-          <figcaption>Replace with a portrait of the host.</figcaption>
         </figure>
         <p>
-          Placeholder story. Write three or four short paragraphs in your own voice: the moment you
-          decided to begin again, what was harder than you expected, and why you wanted other women
-          in the room with you.
+          Starting over at fifty can be a quiet business. Friends are settled, the family is used to
+          the old you, and most advice was written for somebody half your age.
         </p>
         <p>
-          Keep it plain and specific. A real detail from your own life does more than a list of
-          credentials.
+          This show puts other women in the room. They talk about the moment they decided to begin
+          again and about the parts that turned out harder than they expected. The circle is where
+          you get to talk back.
         </p>
       </Split>
       <Split kicker="What you can expect" title="How the show works" tone="blush">
         <ol className="sa-rows">
           <li>
             <div>
-              <h3 className="sa-h3">A new episode every week</h3>
+              <h3 className="sa-h3">Solo episodes and guests</h3>
               <p>
-                Solo episodes with one practical idea, and guest conversations with women who
+                Some episodes share one practical idea. Others are conversations with women who
                 started over.
               </p>
             </div>
@@ -60,13 +59,14 @@ function About() {
           </li>
         </ol>
       </Split>
-      <Split kicker="Credentials" title="Background">
-        <Placeholder>
-          Add your real background here: past work, training, books or press you can link to.
-        </Placeholder>
+      <Split kicker="Get in touch" title="Bring this conversation to your group">
+        <p>
+          Women's groups, libraries and workplaces can invite the show to speak about beginning
+          again. Send a note with the date and the kind of room you have.
+        </p>
         <p style={{ marginTop: "2rem" }}>
           <Link to="/contact" className="sa-btn">
-            Invite {BRAND.host} to speak
+            Invite {BRAND.host || "the show"} to speak
           </Link>
         </p>
       </Split>

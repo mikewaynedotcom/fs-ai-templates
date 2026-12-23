@@ -21,11 +21,13 @@ function Contact() {
       <Wave className="lb-rule" />
       <section className="lb-split">
         <aside className="lb-aside">
-          <p className="lb-label">Direct</p>
-          <p>
-            <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
-          </p>
-          <p>{BRAND.phone}</p>
+          {(BRAND.email || BRAND.phone) && <p className="lb-label">Direct</p>}
+          {BRAND.email && (
+            <p>
+              <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
+            </p>
+          )}
+          {BRAND.phone && <p>{BRAND.phone}</p>}
           <p className="lb-label">Guest pitches</p>
           <p>
             Tell us her story in a few lines: what she did before, what she does now, and the age

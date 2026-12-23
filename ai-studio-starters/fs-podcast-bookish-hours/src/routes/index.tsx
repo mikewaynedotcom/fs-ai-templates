@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
-import Layout, { EPISODES, EpisodeCard } from "@/site/Layout";
+import Layout, { EPISODES, EpisodeCard, SHELVES, ShelfCard } from "@/site/Layout";
 import { Photo } from "@/lib/Photo";
-import { BRAND } from "@/brand";
+import { BRAND, LISTEN_LINKS } from "@/brand";
 import { submitLead } from "@/lib/leads";
 
 export const Route = createFileRoute("/")({
@@ -11,6 +11,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
+  const published = EPISODES.length > 0;
   return (
     <Layout>
       <div className="wrap">
@@ -26,8 +27,8 @@ function Home() {
               <div className="plate-rule">A book club podcast</div>
             </div>
             <p className="lede" style={{ marginTop: 40 }}>
-              One book at a time, read slowly and talked through honestly. New episodes every week,
-              and a members club that reads along each month.
+              One book at a time, read slowly and talked through honestly. There is a members club
+              too, for anyone who wants to read along.
             </p>
             <div
               style={{
@@ -45,12 +46,16 @@ function Home() {
                 Join the reading club
               </Link>
             </div>
-            <div className="listen" aria-label="Listen on">
-              <span className="muted">Listen on</span>
-              <a href={BRAND.listen.apple}>Apple Podcasts</a>
-              <a href={BRAND.listen.spotify}>Spotify</a>
-              <a href={BRAND.listen.youtube}>YouTube</a>
-            </div>
+            {LISTEN_LINKS.length > 0 && (
+              <div className="listen" aria-label="Listen on">
+                <span className="muted">Listen on</span>
+                {LISTEN_LINKS.map((l) => (
+                  <a key={l.label} href={l.href}>
+                    {l.label}
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
           <figure className="hero-photo" style={{ margin: 0 }}>
             <Photo
@@ -58,8 +63,7 @@ function Home() {
               alt="A woman reading in an armchair by lamp light, headphones around her neck, books stacked beside her"
             />
             <figcaption>
-              <span>Hosted by {BRAND.host}</span>
-              <span>New episodes weekly</span>
+              <span>{BRAND.host ? `Hosted by ${BRAND.host}` : "A chair, a lamp, a good book"}</span>
             </figcaption>
           </figure>
         </section>
@@ -69,24 +73,25 @@ function Home() {
         <div className="wrap">
           <div className="section-head">
             <div>
-              <div className="eyebrow">Recently shelved</div>
+              <div className="eyebrow">{published ? "Recently shelved" : "From our shelves"}</div>
               <h2 className="display h-lg" style={{ marginTop: 10 }}>
-                Latest episodes
+                {published ? "Latest episodes" : "What we read"}
               </h2>
             </div>
             <p className="muted" style={{ margin: 0, maxWidth: "48ch" }}>
-              Every episode is filed like a library card, by number and shelf. Pick a shelf you love
-              or start at the top.
+              Everything here is filed like a library card. Pick a shelf you love, or start at the
+              top.
             </p>
           </div>
           <ul className="catalog">
             {EPISODES.slice(0, 3).map((ep) => (
               <EpisodeCard key={ep.no} ep={ep} />
             ))}
+            {!published && SHELVES.slice(0, 3).map((s) => <ShelfCard key={s.shelf} item={s} />)}
           </ul>
           <p style={{ marginTop: 28 }}>
             <Link to="/episodes" className="link-arrow">
-              See the full catalog
+              {published ? "See the full catalog" : "See every shelf"}
             </Link>
           </p>
         </div>
@@ -102,11 +107,11 @@ function Home() {
           <div>
             <div className="eyebrow">The reading club</div>
             <h2 className="display h-lg" style={{ margin: "10px 0 18px" }}>
-              Read along with us each month
+              Read along with us
             </h2>
             <p className="muted" style={{ maxWidth: "46ch" }}>
-              Members get the next book a month early, a monthly live discussion, and a quiet place
-              to share notes in the margins.
+              Members hear about the next book early and join the live discussion at the end. There
+              is a quiet place to share notes in between.
             </p>
             <Link to="/members" className="btn" style={{ marginTop: 18 }}>
               See membership
@@ -118,10 +123,16 @@ function Home() {
       <section className="section">
         <div className="wrap split">
           <div>
-            <div className="eyebrow">Listener notes</div>
-            <div className="dashed" style={{ marginTop: 16 }}>
-              Add a real listener note here, with their name and permission.
-            </div>
+            <div className="eyebrow">Your turn to pick</div>
+            <h2 className="display h-md" style={{ margin: "10px 0 12px" }}>
+              Which book should we read?
+            </h2>
+            <p className="muted" style={{ maxWidth: "46ch" }}>
+              Tell us the one you keep pressing on your friends, and why you can't let it go.
+            </p>
+            <Link to="/contact" className="link-arrow">
+              Suggest a book
+            </Link>
           </div>
           <Subscribe />
         </div>
@@ -153,7 +164,7 @@ function Subscribe() {
   if (state === "ok")
     return (
       <div className="ok" role="status">
-        <strong>You're on the list.</strong> The next book announcement lands in your inbox first.
+        <strong>You're on the list.</strong> Thank you for reading along.
       </div>
     );
   return (

@@ -49,14 +49,15 @@ function Contact() {
               Write to the show.
             </h1>
             <p className="ns-prose ns-muted">
-              Pitch a story, ask about sponsoring or invite {BRAND.host} to speak. Replies usually
-              go out within a week.
+              Pitch a story, ask about sponsoring or invite the show to speak. We reply by email.
             </p>
-            <p className="ns-muted">
-              {BRAND.email}
-              <br />
-              {BRAND.phone}
-            </p>
+            {(BRAND.email || BRAND.phone) && (
+              <p className="ns-muted">
+                {BRAND.email}
+                {BRAND.email && BRAND.phone && <br />}
+                {BRAND.phone}
+              </p>
+            )}
           </div>
           {state === "done" ? (
             <div className="ns-status" role="status">
@@ -111,7 +112,8 @@ function Contact() {
               </div>
               {state === "error" && (
                 <p className="ns-status err" role="alert">
-                  Your message didn't send. Please try again, or email {BRAND.email}.
+                  Your message didn't send. Please try again
+                  {BRAND.email && `, or email ${BRAND.email}`}.
                 </p>
               )}
               <div>

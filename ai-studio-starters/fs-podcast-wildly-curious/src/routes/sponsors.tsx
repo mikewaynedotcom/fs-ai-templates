@@ -21,8 +21,8 @@ function Sponsors() {
               Support <Mark>slow science</Mark>.
             </h1>
             <p className="wc-hero-lede">
-              We work with a small number of sponsors whose work fits a curious, outdoors-minded
-              audience. Reads are written and voiced by the host.
+              We work with sponsors whose work suits people who like to be outside with a question
+              on their mind.
             </p>
           </div>
         </div>
@@ -38,9 +38,7 @@ function Sponsors() {
                 <Stamp t="00:00:30" />
                 <div>
                   <h3>Opening read</h3>
-                  <p>
-                    A short host-read mention before the first question. Placeholder: set your rate.
-                  </p>
+                  <p>A short mention before the first question.</p>
                 </div>
               </li>
               <li>
@@ -67,7 +65,7 @@ function Sponsors() {
       <section className="wc-section">
         <div className="wc-wrap wc-grid">
           <div className="wc-side">
-            <p className="wc-eyebrow">Current partners</p>
+            <p className="wc-eyebrow">A good fit</p>
           </div>
           <div
             className="wc-main"
@@ -77,22 +75,22 @@ function Sponsors() {
               gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
             }}
           >
-            <div className="wc-ph">Your sponsor's logo</div>
-            <div className="wc-ph">Your sponsor's logo</div>
+            <p>Makers of field guides, boots, binoculars and garden tools.</p>
+            <p>Museums, parks and programs that get people outdoors.</p>
           </div>
         </div>
       </section>
       <section className="wc-section">
         <div className="wc-wrap wc-grid">
           <div className="wc-side">
-            <p className="wc-eyebrow">Ask for the media kit</p>
+            <p className="wc-eyebrow">Get in touch</p>
           </div>
           <div className="wc-main">
             <h2 className="wc-h2">Tell us about your brand.</h2>
             <LeadForm
               source="sponsors"
               defaultReason="sponsor"
-              submitLabel="Request the media kit"
+              submitLabel="Send inquiry"
               reasons={[{ value: "sponsor", label: "Sponsor" }]}
               extra={[
                 { name: "company", label: "Company" },

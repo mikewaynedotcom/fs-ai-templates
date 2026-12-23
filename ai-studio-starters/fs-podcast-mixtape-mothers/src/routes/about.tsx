@@ -14,12 +14,14 @@ function About() {
       <section className="mm-phero">
         <div className="mm-wrap">
           <p className="mm-eyebrow" style={{ color: "var(--mm-teal)" }}>
-            About the host
+            {BRAND.host ? "About the host" : "About the show"}
           </p>
-          <h1 className="mm-d">Hi, I'm {BRAND.host}.</h1>
+          <h1 className="mm-d">
+            {BRAND.host ? `Hi, I'm ${BRAND.host}.` : "One guest, one mixtape."}
+          </h1>
           <p className="lede">
-            Write two sentences here about who you are, how many children you are raising, and the
-            first tape you ever made.
+            Mixtape Mothers is a podcast about motherhood, told through the songs that were playing
+            while it happened.
           </p>
         </div>
       </section>
@@ -33,9 +35,6 @@ function About() {
               height={1024}
               style={{ width: "100%", border: "2px solid var(--mm-ink)", display: "block" }}
             />
-            <div className="mm-placeholder" style={{ marginTop: "1rem" }}>
-              Add a real portrait of the host here.
-            </div>
           </div>
           <div className="mm-prose">
             <h2
@@ -54,8 +53,8 @@ function About() {
               moments. Then we talk about the life that sits around each track.
             </p>
             <p>
-              Replace this paragraph with your own story: what you do outside the show, where you
-              live, and what you hope listeners carry away.
+              You don't need to know anything about music to enjoy it. If a song has ever made you
+              pull the car over, you already have plenty to say.
             </p>
           </div>
         </div>

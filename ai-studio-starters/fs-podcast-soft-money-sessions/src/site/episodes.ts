@@ -1,64 +1,37 @@
-// PLACEHOLDER episodes. Replace with your real episode list.
+// Published episodes, newest first. While this list is empty, Home and /episodes show the
+// subjects the show covers (SUBJECTS below). Add an episode and the episode layouts take over.
 export type Episode = { no: number; title: string; summary: string; topic: string; length: string };
 
 export const TOPICS = ["All", "Spending", "Saving", "Debt", "Family", "Investing"] as const;
 
-export const EPISODES: Episode[] = [
+export const EPISODES: Episode[] = [];
+
+/** What the show talks about. True with or without published episodes. */
+export const SUBJECTS = [
   {
-    no: 12,
-    title: "Sample episode: the money talk you keep postponing",
-    summary: "Placeholder summary. Write two plain sentences on what a listener will take away.",
+    title: "The money talk you keep postponing",
+    summary: "How to open it with a partner or a parent, and what to say first.",
     topic: "Family",
-    length: "38 min",
   },
   {
-    no: 11,
-    title: "Sample episode: a spending plan that feels kind",
-    summary: "Placeholder summary. Describe the one idea this conversation turns on.",
+    title: "A spending plan that feels kind",
+    summary: "Deciding where the money goes before the month decides for you.",
     topic: "Spending",
-    length: "42 min",
   },
   {
-    no: 10,
-    title: "Sample episode: paying down a balance without panic",
-    summary: "Placeholder summary. Name the guest and her area of work if there is one.",
+    title: "Paying down a balance without panic",
+    summary: "Picking an order, keeping a little breathing room, and staying with it.",
     topic: "Debt",
-    length: "35 min",
   },
   {
-    no: 9,
-    title: "Sample episode: your first index fund, slowly",
-    summary: "Placeholder summary. Keep it to what the episode covers.",
-    topic: "Investing",
-    length: "47 min",
-  },
-  {
-    no: 8,
-    title: "Sample episode: an emergency fund you can live with",
-    summary: "Placeholder summary. A short note on why this matters.",
+    title: "An emergency fund you can live with",
+    summary: "What it is for, and how to build one on an ordinary paycheck.",
     topic: "Saving",
-    length: "31 min",
   },
   {
-    no: 7,
-    title: "Sample episode: splitting costs in a partnership",
-    summary: "Placeholder summary. Replace with your own description.",
-    topic: "Family",
-    length: "44 min",
-  },
-  {
-    no: 6,
-    title: "Sample episode: the monthly money date",
-    summary: "Placeholder summary. Replace with your own description.",
-    topic: "Spending",
-    length: "29 min",
-  },
-  {
-    no: 5,
-    title: "Sample episode: retirement accounts in plain words",
-    summary: "Placeholder summary. Replace with your own description.",
+    title: "Index funds and retirement accounts in plain words",
+    summary: "What each one does, and the questions to ask before you open one.",
     topic: "Investing",
-    length: "51 min",
   },
 ];
 

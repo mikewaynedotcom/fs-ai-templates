@@ -10,11 +10,20 @@ export const Route = createFileRoute("/sponsors")({
   component: Sponsors,
 });
 
+// EDIT: add rows such as monthly downloads or age range once you have real figures.
 const AUDIENCE = [
-  { label: "Who listens", value: "Add a plain description of your listener." },
-  { label: "Monthly downloads", value: "Add your real number from your host." },
-  { label: "Age range", value: "Add from your listener survey." },
-  { label: "Where they live", value: "Add top regions from your host." },
+  {
+    label: "Who the show is for",
+    value: "Women who want to feel steady about money and like to take their time with it.",
+  },
+  {
+    label: "What they come for",
+    value: "One money question per conversation, explained in plain words.",
+  },
+  {
+    label: "What fits here",
+    value: "Products and services that treat a woman and her money with respect.",
+  },
 ];
 
 function Sponsors() {
@@ -55,8 +64,8 @@ function Sponsors() {
               A quiet room, and a listener who trusts it.
             </h1>
             <p className="sm-lede">
-              {BRAND.name} takes a small number of sponsors each season. Every read is written and
-              voiced by {BRAND.host}.
+              {BRAND.name} works with sponsors whose product belongs in a calm conversation. Each
+              message is read in the show's own voice.
             </p>
           </div>
           <Photo
@@ -74,18 +83,13 @@ function Sponsors() {
             <h2 className="sm-display sm-h2" style={{ marginTop: 12 }}>
               Who you'd be talking to.
             </h2>
-            <p className="sm-placeholder-note" style={{ marginTop: 16 }}>
-              Fill in real figures only. Leave a row out rather than guess.
-            </p>
           </div>
           <div className="sm-ledger">
             {AUDIENCE.map((a, i) => (
               <div className="sm-entry" key={a.label} style={{ gridTemplateColumns: "1fr 64px" }}>
                 <div>
                   <h3>{a.label}</h3>
-                  <p className="sm-ph" style={{ padding: "10px 14px", marginTop: 8 }}>
-                    {a.value}
-                  </p>
+                  <p>{a.value}</p>
                 </div>
                 <span className="sm-no">{String(i + 1).padStart(2, "0")}</span>
               </div>
@@ -96,10 +100,14 @@ function Sponsors() {
       <section className="sm-section">
         <div className="sm-wrap sm-split">
           <div>
-            <p className="sm-eyebrow">Past partners</p>
-            <div className="sm-ph" style={{ marginTop: 16, minHeight: 120 }}>
-              Your sponsor's logo. Add only partners who have agreed to be listed.
-            </div>
+            <p className="sm-eyebrow">How it works</p>
+            <h2 className="sm-display sm-h2" style={{ marginTop: 12 }}>
+              Start with a short note.
+            </h2>
+            <p style={{ marginTop: 16 }}>
+              Tell us what you make and who it helps. If it suits the show, we'll write back about
+              timing and price.
+            </p>
           </div>
           <form className="sm-form" onSubmit={send}>
             <p className="sm-eyebrow">Sponsor inquiry</p>
@@ -145,13 +153,13 @@ function Sponsors() {
             <div aria-live="polite">
               {state === "ok" && (
                 <p className="sm-status ok">
-                  Thank you. Your inquiry is in, and a reply with the media kit will follow by
-                  email.
+                  Thank you. Your inquiry is in, and the reply will come by email.
                 </p>
               )}
               {state === "err" && (
                 <p className="sm-status err">
-                  The inquiry didn't send. Please try again, or email {BRAND.email}.
+                  The inquiry didn't send. Please try again
+                  {BRAND.email && `, or email ${BRAND.email}`}.
                 </p>
               )}
             </div>

@@ -1,12 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { BRAND } from "@/brand";
+import { BRAND, LISTEN_LINKS } from "@/brand";
+import { EPISODES } from "@/site/episodes";
 import "./site.css";
 
 const NAV = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
-  { to: "/episodes", label: "Episodes" },
+  { to: "/episodes", label: EPISODES.length > 0 ? "Episodes" : "Topics" },
   { to: "/community", label: "Community" },
   { to: "/contact", label: "Contact" },
 ] as const;
@@ -53,7 +54,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             Still Water
           </Link>
           <p className="sw-small" style={{ color: "inherit", opacity: 0.75, marginTop: ".5rem" }}>
-            Hosted by {BRAND.host}
+            {BRAND.host ? `Hosted by ${BRAND.host}` : "A podcast on faith and rest"}
           </p>
         </div>
         <p
@@ -80,21 +81,24 @@ export default function Layout({ children }: { children: ReactNode }) {
           </span>
         </p>
         <ul>
+          {LISTEN_LINKS.map((l) => (
+            <li key={l.label}>
+              <a href={l.href}>{l.label}</a>
+            </li>
+          ))}
           <li>
-            <a href={BRAND.listen.apple}>Apple Podcasts</a>
+            <Link to="/community">Join the circle</Link>
           </li>
           <li>
-            <a href={BRAND.listen.spotify}>Spotify</a>
-          </li>
-          <li>
-            <a href={BRAND.listen.youtube}>YouTube</a>
-          </li>
-          <li>
-            <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
+            {BRAND.email ? (
+              <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
+            ) : (
+              <Link to="/contact">Write to the show</Link>
+            )}
           </li>
         </ul>
         <small>
-          © {new Date().getFullYear()} {BRAND.name}. Contact details are placeholders.
+          © {new Date().getFullYear()} {BRAND.name}
         </small>
       </footer>
     </div>

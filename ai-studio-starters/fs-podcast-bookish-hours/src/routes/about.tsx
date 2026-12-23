@@ -12,25 +12,26 @@ function About() {
   return (
     <Layout>
       <div className="wrap" style={{ padding: "72px 0 24px" }}>
-        <div className="eyebrow">About the host</div>
+        <div className="eyebrow">{BRAND.host ? "About the host" : "About the show"}</div>
         <h1 className="display h-xl" style={{ margin: "10px 0 0", maxWidth: "12ch" }}>
-          {BRAND.host}
+          {BRAND.host || "Read slowly, talk freely."}
         </h1>
       </div>
       <section className="wrap split" style={{ paddingBottom: 88, alignItems: "start" }}>
         <Photo
           name="reader-armchair.webp"
-          alt="The host reading by lamp light"
+          alt="A woman reading in an armchair by lamp light"
           style={{ aspectRatio: "4/5" }}
         />
         <div>
           <p className="lede" style={{ maxWidth: "40ch" }}>
-            Write two or three sentences here about who you are and why you started the show. Keep
-            it warm and specific.
+            Bookish Hours is a book club you can take on a walk. One book at a time, and good
+            company while you read it.
           </p>
           <p className="muted">
-            This is placeholder copy. Tell listeners the first book that made you a reader, what you
-            read on a slow Sunday, and the kind of conversation they can expect each week.
+            Finishing a great book with nobody to call about it is a small heartbreak. This show is
+            the phone call. We say what we loved, admit what we skimmed, and leave room for you to
+            disagree.
           </p>
           <div className="plate" style={{ marginTop: 40, maxWidth: 440 }}>
             <span className="corner c1" />
@@ -39,18 +40,20 @@ function About() {
             <span className="corner c4" />
             <div className="plate-label">How the show works</div>
             <ol style={{ margin: "16px 0 0", paddingLeft: 20, display: "grid", gap: 8 }}>
-              <li>We announce a book on the first of the month.</li>
-              <li>Weekly episodes go chapter by chapter.</li>
-              <li>Members meet live at the end of the month.</li>
+              <li>We pick a book and tell you early, so the library has time.</li>
+              <li>We talk it through a few chapters at a time.</li>
+              <li>Members meet live once everyone has reached the last page.</li>
             </ol>
           </div>
         </div>
       </section>
       <section className="section">
         <div className="wrap split">
-          <div className="dashed">
-            Add a real press mention or a listener note here, with permission.
-          </div>
+          <Photo
+            name="shelf-plant.webp"
+            alt="A shelf of well-worn books beside a small trailing plant"
+            loading="lazy"
+          />
           <div>
             <h2 className="display h-md">Want to talk books on the show?</h2>
             <p className="muted">

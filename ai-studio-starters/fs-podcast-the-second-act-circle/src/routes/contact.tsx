@@ -3,6 +3,17 @@ import { BRAND } from "@/brand";
 import { Layout, Split } from "@/site/Layout";
 import { ContactForm } from "@/site/LeadForm";
 
+/** Only the contact details filled in on src/brand.ts. */
+const DIRECT = [
+  { label: "Email", text: BRAND.email, href: `mailto:${BRAND.email}` },
+  {
+    label: "Phone",
+    text: BRAND.phone,
+    href: `tel:${BRAND.phone.replace(/[^0-9+]/g, "")}`,
+  },
+  { label: "Instagram", text: BRAND.instagram, href: BRAND.instagramUrl },
+].filter((d) => d.text && d.href);
+
 export const Route = createFileRoute("/contact")({
   head: () => ({ meta: [{ title: `Contact · ${BRAND.name}` }] }),
   component: Contact,
@@ -21,37 +32,25 @@ function Contact() {
           inbox. Pick a reason so your note reaches the right pile.
         </p>
       </header>
-      <Split kicker="Send a note" title="We reply within a week">
+      <Split kicker="Send a note" title="We read every one">
         <ContactForm />
       </Split>
-      <Split kicker="Other ways in" title="Direct details" tone="blush">
-        <ol className="sa-rows">
-          <li>
-            <div>
-              <h3 className="sa-h3">Email</h3>
-              <a className="sa-link" href={`mailto:${BRAND.email}`}>
-                {BRAND.email}
-              </a>
-            </div>
-          </li>
-          <li>
-            <div>
-              <h3 className="sa-h3">Phone</h3>
-              <a className="sa-link" href={`tel:${BRAND.phone.replace(/[^0-9+]/g, "")}`}>
-                {BRAND.phone}
-              </a>
-            </div>
-          </li>
-          <li>
-            <div>
-              <h3 className="sa-h3">Instagram</h3>
-              <a className="sa-link" href={BRAND.instagramUrl}>
-                {BRAND.instagram}
-              </a>
-            </div>
-          </li>
-        </ol>
-      </Split>
+      {DIRECT.length > 0 && (
+        <Split kicker="Other ways in" title="Direct details" tone="blush">
+          <ol className="sa-rows">
+            {DIRECT.map((d) => (
+              <li key={d.label}>
+                <div>
+                  <h3 className="sa-h3">{d.label}</h3>
+                  <a className="sa-link" href={d.href}>
+                    {d.text}
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Split>
+      )}
     </Layout>
   );
 }

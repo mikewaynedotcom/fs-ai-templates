@@ -41,7 +41,7 @@ export default function LeadForm({
     return (
       <div className="wc-note" role="status">
         <h3>Thank you. Your note arrived.</h3>
-        <p>We read every message and reply within a week.</p>
+        <p>We read every message and reply by email.</p>
       </div>
     );
   return (

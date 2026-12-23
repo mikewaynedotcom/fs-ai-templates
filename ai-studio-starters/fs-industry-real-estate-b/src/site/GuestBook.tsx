@@ -162,14 +162,10 @@ export default function GuestBook({ listing, onExit }: { listing: Listing; onExi
           <Sign as="p" tone="navy" size="lg" dot={listing.line}>
             {listing.neighborhood}
           </Sign>
-          {listing.photo ? (
+          {listing.photo && (
             <figure className="sk-book__photo">
               <Photo name={listing.photo.name} alt={listing.photo.alt} />
             </figure>
-          ) : (
-            <div className="sk-slot sk-book__photo" role="note">
-              Listing photographs go here
-            </div>
           )}
           <h1 className="sk-book__title">{listing.title}</h1>
           <p className="sk-book__address">{listing.address}</p>

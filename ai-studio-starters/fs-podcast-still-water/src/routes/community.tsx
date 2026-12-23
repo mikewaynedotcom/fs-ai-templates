@@ -45,8 +45,8 @@ function Community() {
             Cameras optional.
           </p>
           <p>
-            Placeholder details. Say when it meets, how long, whether it is free, and how many women
-            each circle holds.
+            Tell us the time of day that works for you, and we'll write with the next gathering and
+            how to join.
           </p>
         </div>
         <div className="sw-aside">

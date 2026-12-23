@@ -2,8 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { Layout, Wave } from "@/site/Layout";
 import { Photo } from "@/lib/Photo";
-import { EPISODES } from "@/site/episodes";
-import { BRAND } from "@/brand";
+import { EPISODES, SUBJECTS } from "@/site/episodes";
+import { BRAND, LISTEN_LINKS } from "@/brand";
 import { submitLead } from "@/lib/leads";
 
 export const Route = createFileRoute("/")({
@@ -33,7 +33,7 @@ function Subscribe() {
   if (state === "done")
     return (
       <p className="lb-success-title" role="status">
-        You are on the list. The next letter arrives Sunday.
+        You are on the list. Thank you for being here.
       </p>
     );
   return (
@@ -59,12 +59,14 @@ function Subscribe() {
 }
 
 function Home() {
-  const latest = EPISODES[0]!;
+  const latest = EPISODES[0];
   return (
     <Layout>
       <section className="lb-hero">
         <div className="lb-hero-copy">
-          <p className="lb-kicker">A weekly podcast · Hosted by {BRAND.host}</p>
+          <p className="lb-kicker">
+            A podcast for second starts{BRAND.host && ` · Hosted by ${BRAND.host}`}
+          </p>
           <h1 className="lb-display">
             Some of us <em>bloom late.</em> We bloom anyway.
           </h1>
@@ -73,10 +75,21 @@ function Home() {
             doubt, and what the second act actually looks like from the inside.
           </p>
           <div className="lb-listen">
-            <span className="lb-label">Listen on</span>
-            <a href={BRAND.listen.apple}>Apple Podcasts</a>
-            <a href={BRAND.listen.spotify}>Spotify</a>
-            <a href={BRAND.listen.youtube}>YouTube</a>
+            {LISTEN_LINKS.length > 0 ? (
+              <>
+                <span className="lb-label">Listen on</span>
+                {LISTEN_LINKS.map((l) => (
+                  <a key={l.label} href={l.href}>
+                    {l.label}
+                  </a>
+                ))}
+              </>
+            ) : (
+              <>
+                <Link to="/about">About the show</Link>
+                <Link to="/episodes">What we talk about</Link>
+              </>
+            )}
           </div>
         </div>
         <figure className="lb-hero-photo">
@@ -86,21 +99,26 @@ function Home() {
             width={1024}
             height={1536}
           />
-          <figcaption>Recorded at a kitchen table, most Tuesdays.</figcaption>
         </figure>
       </section>
 
       <section className="lb-now">
-        <p className="lb-label">Newest episode · No. {latest.n}</p>
-        <div className="lb-player" aria-label="Episode player (design element)">
-          <span className="lb-play" aria-hidden="true" />
+        <p className="lb-label">
+          {latest ? `Newest episode · No. ${latest.n}` : "The question we always ask"}
+        </p>
+        <div className="lb-player" style={latest ? undefined : { display: "block" }}>
+          {latest && <span className="lb-play" aria-hidden="true" />}
           <div>
-            <p className="lb-player-title">{latest.title}</p>
+            <p className="lb-player-title">
+              {latest ? latest.title : "What would you do if you started today?"}
+            </p>
             <p className="lb-player-meta">
-              {latest.guest} · {latest.minutes} min
+              {latest
+                ? `${latest.guest} · ${latest.minutes} min`
+                : "Every guest answers it from the other side of the change."}
             </p>
           </div>
-          <Wave className="lb-player-wave" />
+          {latest && <Wave className="lb-player-wave" />}
         </div>
       </section>
 
@@ -108,10 +126,10 @@ function Home() {
 
       <section className="lb-spine-wrap">
         <div className="lb-spine-intro">
-          <h2 className="lb-h2">Recent episodes</h2>
-          <p>Every guest started something new after forty. Each one tells it plainly.</p>
+          <h2 className="lb-h2">{latest ? "Recent episodes" : "What we talk about"}</h2>
+          <p>Our guests started something new after forty, and they tell it plainly.</p>
           <Link to="/episodes" className="lb-arrow">
-            All episodes
+            {latest ? "All episodes" : "All topics"}
           </Link>
         </div>
         <ol className="lb-spine">
@@ -127,6 +145,17 @@ function Home() {
               </div>
             </li>
           ))}
+          {!latest &&
+            SUBJECTS.slice(0, 4).map((s, i) => (
+              <li key={s.topic} className="lb-spine-item">
+                <span className="lb-spine-n">{i + 1}</span>
+                <div>
+                  <p className="lb-spine-topic">{s.topic}</p>
+                  <h3 className="lb-spine-title">{s.title}</h3>
+                  <p className="lb-spine-meta">{s.note}</p>
+                </div>
+              </li>
+            ))}
         </ol>
       </section>
 
@@ -139,27 +168,22 @@ function Home() {
           height={1024}
         />
         <div className="lb-host-copy">
-          <p className="lb-label">From the host</p>
+          <p className="lb-label">Why this show</p>
           <p className="lb-quote">
-            I changed careers at forty-something with no map. This show is the map I wanted. Real
-            women, real numbers, and the parts nobody posts about.
+            Changing careers at forty-something rarely comes with a map. This show asks women who
+            made it across to draw theirs, including the parts nobody posts about.
           </p>
-          <p className="lb-sign">{BRAND.host}</p>
+          {BRAND.host && <p className="lb-sign">{BRAND.host}</p>}
           <Link to="/about" className="lb-arrow">
             Read the longer story
           </Link>
         </div>
       </section>
 
-      <section className="lb-notes">
-        <div className="lb-placeholder">Add a real listener note here, with her permission.</div>
-        <div className="lb-placeholder">Add a second listener note here.</div>
-      </section>
-
       <section className="lb-letter">
         <div>
           <h2 className="lb-h2">The Sunday letter</h2>
-          <p>One short email each week with the new episode and one useful idea from it.</p>
+          <p>A short email from the show, with one useful idea you can try that week.</p>
         </div>
         <Subscribe />
       </section>

@@ -2,12 +2,55 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Layout } from "@/site/Layout";
 import { BRAND } from "@/brand";
-import { EPISODES, TOPICS } from "@/site/episodes";
+import { EPISODES, SUBJECTS, TOPICS } from "@/site/episodes";
 
 export const Route = createFileRoute("/episodes")({
-  head: () => ({ meta: [{ title: `Episodes · ${BRAND.name}` }] }),
-  component: Episodes,
+  head: () => ({
+    meta: [{ title: `${EPISODES.length > 0 ? "Episodes" : "What we talk about"} · ${BRAND.name}` }],
+  }),
+  component: EPISODES.length > 0 ? Episodes : Topics,
 });
+
+/** Shown until the first episode is added to src/site/episodes.ts. */
+function Topics() {
+  return (
+    <Layout>
+      <div className="wrap">
+        <div className="sheet reveal" style={{ paddingBottom: "1rem" }}>
+          <div className="col c8">
+            <p className="kicker">Topics</p>
+            <h1 className="h1">What people talk about on the stoop.</h1>
+          </div>
+          <div className="col c4">
+            <p style={{ margin: 0, color: "var(--ink-soft)" }}>
+              Every block has its own version of these stories. If one of them sounds like a
+              neighbor of yours, tell us about her.
+            </p>
+          </div>
+        </div>
+        <div style={{ marginTop: "1rem", borderTop: "1px solid var(--rule)" }}>
+          {SUBJECTS.map((s, i) => (
+            <article key={s.topic} className="ep">
+              <div className="ep-no">{i + 1}</div>
+              <div>
+                <h2 className="h3">{s.title}</h2>
+                <p>{s.summary}</p>
+              </div>
+              <div className="ep-side">
+                <span className="sign brick">{s.topic}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p style={{ padding: "2rem 0 3rem", margin: 0 }}>
+          <Link to="/contact" className="btn brick">
+            Suggest a guest
+          </Link>
+        </p>
+      </div>
+    </Layout>
+  );
+}
 
 function Episodes() {
   const [topic, setTopic] = useState<string>("All");
@@ -31,8 +74,7 @@ function Episodes() {
           </div>
           <div className="col c4">
             <p style={{ margin: 0, color: "var(--ink-soft)" }}>
-              The episodes below are samples. Swap them for your own in src/site/episodes.ts, or
-              load them from your podcast feed.
+              Pick a subject, or search for a word you remember from the story.
             </p>
           </div>
         </div>
@@ -69,7 +111,6 @@ function Episodes() {
               <div>
                 <h2 className="h3">{ep.title}</h2>
                 <p>{ep.summary}</p>
-                <span className="placeholder-note">Sample episode</span>
               </div>
               <div className="ep-side">
                 <span className="sign">{ep.street}</span>

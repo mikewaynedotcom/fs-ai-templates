@@ -49,23 +49,21 @@ function Contact() {
             <h1 className="fd-h1">Write to the desk.</h1>
             <p className="fd-lede" style={{ marginTop: 28 }}>
               Guest pitches, sponsorships, speaking requests and notes from listeners all land here.
-              I read every one and reply within a week.
+              Every one gets read, and we reply by email.
             </p>
             <p style={{ marginTop: 32, color: "var(--fd-mute)", fontSize: 16 }}>
-              {BRAND.email}
-              <br />
-              {BRAND.phone}
-              <br />
-              {BRAND.city}
+              {[BRAND.email, BRAND.phone].filter(Boolean).map((line) => (
+                <span key={line} style={{ display: "block" }}>
+                  {line}
+                </span>
+              ))}
             </p>
           </div>
           <div className="fd-col-rule">
             {state === "ok" ? (
               <div className="fd-ok" role="status">
                 <h3>Thank you. It&rsquo;s here.</h3>
-                <p style={{ margin: 0 }}>
-                  Your note reached the inbox. Expect a reply within a week.
-                </p>
+                <p style={{ margin: 0 }}>Your note is in. We reply by email.</p>
               </div>
             ) : (
               <form className="fd-form" onSubmit={onSubmit}>
@@ -136,7 +134,8 @@ function Contact() {
                 </div>
                 {state === "err" && (
                   <p className="fd-err" role="alert">
-                    Something went wrong sending that. Please try again, or email {BRAND.email}.
+                    Something went wrong sending that. Please try again
+                    {BRAND.email && `, or email ${BRAND.email}`}.
                   </p>
                 )}
                 <div>

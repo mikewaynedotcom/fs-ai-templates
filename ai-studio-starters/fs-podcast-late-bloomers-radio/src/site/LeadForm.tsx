@@ -50,7 +50,7 @@ export function LeadForm({
     return (
       <div className="lb-success" role="status">
         <p className="lb-success-title">Thank you. Your note is in.</p>
-        <p>You will hear back by email within a few days.</p>
+        <p>The show replies by email.</p>
         <button className="lb-link-btn" onClick={() => setState("idle")}>
           Send another
         </button>

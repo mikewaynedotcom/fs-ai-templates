@@ -1,4 +1,4 @@
-// A sample Claude conversation that plays when it scrolls into view.
+// A drawn Claude conversation that plays when it scrolls into view.
 // Replace with a real screen recording by setting DEMO_VIDEO_URL in src/brand.ts.
 import { useEffect, useState } from "react";
 import { useInView, reducedMotion } from "./hooks";
@@ -8,7 +8,7 @@ type Line =
   | { who: "claude"; text: string; tag?: string }
   | { who: "email"; n: number; subject: string; preview: string };
 
-// Sample offer, made up for the demo. EDIT freely.
+// EDIT freely. The caption under it says this is an illustration.
 const SCRIPT: Line[] = [
   { who: "you", text: "Write my welcome sequence." },
   {
@@ -56,7 +56,7 @@ export function DemoChat() {
   }, [seen]);
 
   return (
-    <div className="chat" ref={ref} aria-label="Sample conversation with a Claude skill">
+    <div className="chat" ref={ref} aria-label="A conversation with the Welcome sequence skill">
       <div className="chat-bar" aria-hidden="true">
         <span />
         <span />

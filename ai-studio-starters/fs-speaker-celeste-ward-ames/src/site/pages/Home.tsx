@@ -30,20 +30,9 @@ export default function Home() {
           <figure style={{ margin: 0 }}>
             <Photo
               name="celeste-stage.webp"
-              alt="Celeste Ward-Ames speaking on a dimly lit stage"
+              alt="A woman speaking on a dimly lit stage"
               style={{ width: "100%", aspectRatio: "2 / 3", objectFit: "cover", display: "block" }}
             />
-            <figcaption
-              className="muted"
-              style={{
-                fontSize: 12,
-                marginTop: 10,
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-              }}
-            >
-              Placeholder portrait · replace with her own photo
-            </figcaption>
           </figure>
         </div>
       </section>
@@ -57,11 +46,11 @@ export default function Home() {
           <p className="drop lede">
             Most leadership talks ask women to do more. Celeste's talks start somewhere else: with
             the person at the front of the room, how she carries pressure, and how her steadiness
-            spreads to the team behind her. Planners book her when they want an audience to leave
-            calmer, clearer and ready to lead on Monday morning.
+            spreads to the team behind her. They suit an audience that needs to leave calmer, with
+            something to use on Monday morning.
           </p>
           <Link to="/about" className="more" style={{ color: "var(--oxblood)" }}>
-            Read her story
+            Read more about her approach
           </Link>
         </div>
       </section>
@@ -90,20 +79,20 @@ export default function Home() {
       </section>
 
       <section className="sec" aria-labelledby="h-proof">
-        <Cue n="04" title="Audience voices" note="Real words only." />
+        <Cue n="04" title="After the applause" note="What people take home." />
         <div className="body">
           <h2 id="h-proof" className="h-m" style={{ marginBottom: 24 }}>
-            What planners say
+            What your audience leaves with
           </h2>
           <div className="two">
-            <div className="ph">
-              <strong>Add a real client quote here</strong>A sentence from an event planner, with
-              her name, role and event.
-            </div>
-            <div className="ph">
-              <strong>Add past events here</strong>List organizations and conferences she has spoken
-              for, once confirmed.
-            </div>
+            <p>
+              <strong>A way to settle before the hard meeting.</strong> A short practice they can do
+              in the hallway, with nobody noticing.
+            </p>
+            <p>
+              <strong>Words for their team.</strong> Plain things to say when the plan changes and
+              everyone is looking at them.
+            </p>
           </div>
         </div>
       </section>
@@ -122,8 +111,8 @@ export default function Home() {
             Bring her to your event.
           </h2>
           <p className="lede" style={{ color: "var(--bone)" }}>
-            Share your date, audience and format. Her team replies within two business days with
-            availability and next steps.
+            Share your date, audience and format. Her team replies by email with availability and
+            next steps.
           </p>
           <Link to="/book" className="btn" style={{ marginTop: 16 }}>
             Send a booking inquiry

@@ -6,10 +6,7 @@ const VALUES = [
     "Calm is a skill",
     "Steadiness can be learned and practiced. Every talk gives people a way to practice it.",
   ],
-  [
-    "Respect the room",
-    "Each audience gets a talk shaped around its own pressures, not a recording played live.",
-  ],
+  ["Respect the room", "Each audience gets a talk shaped around the pressures it lives with."],
   ["Plain words", "No jargon and no hype. Ideas people can repeat to their team the next day."],
 ] as const;
 
@@ -17,34 +14,28 @@ export default function About() {
   return (
     <Layout>
       <section className="hero" aria-labelledby="h-about">
-        <Cue n="01" title="Enter the speaker" note="Her story, in her words." />
+        <Cue n="01" title="Enter the speaker" note="What she cares about." />
         <h1 id="h-about" className="h-xl">
-          I learned steadiness <em>the hard way.</em>
+          Steadiness is something <em>you can learn.</em>
         </h1>
       </section>
 
       <section className="sec" aria-labelledby="h-story">
-        <Cue n="02" title="The story" note="Placeholder bio facts are marked." />
+        <Cue n="02" title="The idea" note="Where every talk begins." />
         <div className="body-n">
           <h2 id="h-story" className="h-m" style={{ marginBottom: 24 }}>
             A note from Celeste
           </h2>
           <p className="drop lede">
-            For years I was the person people called when things went wrong. I was good at it, and
-            it was quietly wearing me down. The turning point came when I noticed my team was
-            mirroring me. When I was rushed, they were rushed. When I was steady, they found their
-            footing.
+            If you lead people, you are probably the one they call when things go wrong. You may be
+            very good at it, and it may be wearing you down. Watch your team on one of those days.
+            When you rush, they rush. When you slow your voice, they find their footing.
           </p>
           <p>
             That is the idea behind every talk I give. A leader's inner weather becomes the climate
-            of the room. I now spend my working life helping women leaders build a center that
-            holds, so the people around them can do their best work.
+            of the room. I help women leaders build a center that holds, so the people around them
+            can do their best work.
           </p>
-          <div className="ph" style={{ marginTop: 28 }}>
-            <strong>Placeholder bio facts</strong>
-            Add her real background here: past roles, years of leadership experience, education and
-            any published work. Nothing in this template is a claim about a real person.
-          </div>
         </div>
       </section>
 

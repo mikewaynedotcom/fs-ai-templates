@@ -1,11 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import Layout, { Mark, Stamp } from "@/site/Layout";
-import { EPISODES } from "@/site/episodes";
-import { EpisodeRow } from "@/site/Transcript";
+import { EPISODES, QUESTIONS } from "@/site/episodes";
+import { EpisodeRow, QuestionRow } from "@/site/Transcript";
 import { Photo } from "@/lib/Photo";
 import { submitLead } from "@/lib/leads";
-import { BRAND } from "@/brand";
+import { BRAND, LISTEN_LINKS } from "@/brand";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [{ title: BRAND.title }] }),
@@ -36,7 +36,7 @@ function Subscribe() {
     return (
       <div className="wc-note" role="status">
         <h3>You are on the list.</h3>
-        <p>New episodes and field notes will reach your inbox.</p>
+        <p>Thank you. Keep looking closely.</p>
       </div>
     );
   return (
@@ -67,6 +67,7 @@ function Subscribe() {
 }
 
 function Home() {
+  const published = EPISODES.length > 0;
   return (
     <Layout>
       <section className="wc-hero">
@@ -79,24 +80,32 @@ function Home() {
               Wildly <em>Curious</em>
             </h1>
             <p className="wc-hero-lede">
-              One question, taken out into the field and brought back home. Every episode comes with
-              the <Mark>full transcript</Mark> and timestamps, so you can find the moment you loved.
+              One question, taken out into the field and brought back home. We follow it
+              <Mark>slowly</Mark>, in words anyone can use on their next walk.
             </p>
             <div className="wc-listen">
-              <a href={BRAND.listen.apple}>Apple Podcasts</a>
-              <a href={BRAND.listen.spotify}>Spotify</a>
-              <a href={BRAND.listen.youtube}>YouTube</a>
+              {LISTEN_LINKS.map((l) => (
+                <a key={l.label} href={l.href}>
+                  {l.label}
+                </a>
+              ))}
+              {LISTEN_LINKS.length === 0 && (
+                <>
+                  <Link to="/episodes">Questions we follow</Link>
+                  <Link to="/contact">Send us yours</Link>
+                </>
+              )}
             </div>
           </div>
           <figure className="wc-hero-fig">
             <Photo
               name="host-meadow.webp"
-              alt="The host kneeling in a meadow, writing in a field notebook"
+              alt="A woman kneeling in a meadow, writing in a field notebook"
               width={1024}
               height={1536}
             />
             <figcaption>
-              <Stamp t="Fig. 1" /> {BRAND.host}, in the field.
+              <Stamp t="Fig. 1" /> A meadow and an empty page.
             </figcaption>
           </figure>
         </div>
@@ -105,11 +114,15 @@ function Home() {
       <section className="wc-section">
         <div className="wc-wrap wc-grid">
           <div className="wc-side">
-            <p className="wc-eyebrow">Latest, from the transcript</p>
+            <p className="wc-eyebrow">
+              {published ? "Latest, from the transcript" : "On our list"}
+            </p>
           </div>
           <div className="wc-main">
             <h2 className="wc-h2">
-              Read the <Mark>good part</Mark> first.
+              {published ? "Read the " : "It starts with a "}
+              <Mark>{published ? "good part" : "good question"}</Mark>
+              {published ? " first." : "."}
             </h2>
           </div>
         </div>
@@ -118,10 +131,14 @@ function Home() {
             {EPISODES.slice(0, 3).map((ep) => (
               <EpisodeRow key={ep.n} ep={ep} />
             ))}
+            {!published &&
+              QUESTIONS.slice(0, 3).map((item, i) => (
+                <QuestionRow key={item.title} item={item} n={i + 1} />
+              ))}
           </div>
           <p style={{ marginTop: 28 }}>
             <Link to="/episodes" className="wc-textlink">
-              Every episode
+              {published ? "Every episode" : "Every question"}
             </Link>
           </p>
         </div>
@@ -137,7 +154,7 @@ function Home() {
               height={1024}
             />
             <figcaption>
-              <Stamp t="00:12:40" /> Episode 12, the fern that opens on its own schedule.
+              <Stamp t="Fig. 2" /> A fern, opening on its own schedule.
             </figcaption>
           </figure>
           <div className="wc-prose" style={{ gridColumn: "9 / span 4", alignSelf: "end" }}>
@@ -145,11 +162,11 @@ function Home() {
               The show is made for people who still stop on a walk to look closer.
             </p>
             <p>
-              {BRAND.host} is a field scientist. She brings the notebook, the questions and the
-              guests who spend their lives with plants, animals, water and weather.
+              Guests spend their working lives with plants, animals, water and weather. They bring
+              what they know, and they answer the questions you were too shy to ask on the tour.
             </p>
             <Link to="/about" className="wc-textlink">
-              Meet the host
+              {BRAND.host ? "Meet the host" : "About the show"}
             </Link>
           </div>
         </div>
@@ -158,10 +175,13 @@ function Home() {
       <section className="wc-section">
         <div className="wc-wrap wc-grid">
           <div className="wc-side">
-            <p className="wc-eyebrow">Listener notes</p>
+            <p className="wc-eyebrow">Your turn</p>
           </div>
           <div className="wc-main">
-            <div className="wc-ph">Add a real listener note here, with their permission.</div>
+            <h2 className="wc-h2">Seen something you can't explain?</h2>
+            <Link to="/contact" className="wc-textlink">
+              Send us your question
+            </Link>
           </div>
         </div>
       </section>
@@ -172,7 +192,7 @@ function Home() {
             <p className="wc-eyebrow">Field notes by email</p>
           </div>
           <div className="wc-main">
-            <h2 className="wc-h2">One letter when a new episode is out.</h2>
+            <h2 className="wc-h2">A short letter from the field.</h2>
             <Subscribe />
           </div>
         </div>

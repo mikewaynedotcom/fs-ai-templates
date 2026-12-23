@@ -1,13 +1,23 @@
 # The Second Act Circle (podcast + members site template)
 
 A five-page website for a podcast with a paid members community for women starting something new.
-Show name and host ("Your Name") are placeholders. Built on AI Studio (TanStack Start, React 19, Vite).
+Built on AI Studio (TanStack Start, React 19, Vite).
+
+## What the owner fills in
+A blank value (`""`) in `src/brand.ts` keeps that line, link or section off the page, so the site reads as finished
+before every detail is in: host name, phone, email, city, instagram, instagramUrl, apple, spotify, youtube, member price.
+
+- Episodes: `EPISODES` starts empty. Until the first real episode is added, the home and episode pages show what the
+  show covers. Add one and the player, list, filter and search come back on their own.
+- Listener notes, press and sponsor logos: add only real ones, with permission.
+- Forms: until AI Studio Cloud is on, a sent form is kept only in the visitor's own browser and does not reach you.
+  Turn Cloud on before you share the site.
 
 ## Pages
 - `/` Home: split hero with photo and the membership card, latest episode player (static design), who it is for, members teaser, Sunday letter signup
-- `/about` About the host (story and background are placeholders)
-- `/episodes` Episodes with topic filter and search (sample episodes in `src/site/episodes-data.ts`)
-- `/members` What members get, placeholder price, waitlist form, membership card
+- `/about` About the host
+- `/episodes` Episodes with topic filter and search (add episodes in `src/site/episodes-data.ts`)
+- `/members` What members get,  waitlist form, membership card
 - `/contact` Contact form with a reason: be a guest, sponsor the show, speaking, something else
 - `/dashboard` Staff inbox (locked by `STAFF_PASSCODE`)
 

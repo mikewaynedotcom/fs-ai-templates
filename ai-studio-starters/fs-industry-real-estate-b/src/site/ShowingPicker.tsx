@@ -1,6 +1,14 @@
 import { useMemo, useState } from "react";
 import { submitLead } from "@/lib/leads";
-import { FIRST, LISTINGS, SHOWING_TIMES, findListing, showingDays, type Listing } from "./listings";
+import {
+  FIRST,
+  LISTINGS,
+  REASONS,
+  SHOWING_TIMES,
+  findListing,
+  showingDays,
+  type Listing,
+} from "./listings";
 
 type Contact = { name: string; email: string; phone: string };
 
@@ -22,7 +30,8 @@ export default function ShowingPicker({
   idPrefix?: string;
 }) {
   const days = useMemo(() => showingDays(), []);
-  const [slug, setSlug] = useState(initial?.slug ?? FIRST.slug);
+  const [slug, setSlug] = useState(initial?.slug ?? FIRST?.slug ?? "");
+  const [reason, setReason] = useState(REASONS[0] ?? "");
   const [day, setDay] = useState<string | null>(null);
   const [time, setTime] = useState<string | null>(null);
   const [form, setForm] = useState<Contact>(contact ?? { name: "", email: "", phone: "" });
@@ -58,11 +67,15 @@ export default function ShowingPicker({
         email: form.email.trim(),
         ...(form.phone.trim() ? { phone: form.phone.trim() } : {}),
         details: {
-          listing: `${listing.title}, ${listing.neighborhood}`,
-          listing_slug: listing.slug,
+          ...(listing
+            ? {
+                listing: `${listing.title}, ${listing.neighborhood}`,
+                listing_slug: listing.slug,
+                host_agent: listing.agent,
+              }
+            : { listing: reason, listing_slug: "" }),
           slot: `${day} ${time}`,
           slot_label: slotLabel,
-          host_agent: listing.agent,
           booked_from: origin,
         },
         source: origin === "open-house" ? "open house" : "website",
@@ -77,13 +90,13 @@ export default function ShowingPicker({
   if (state === "done") {
     return (
       <div className="sk-showing sk-showing--done" role="status">
-        <p className="sk-kicker">Showing requested</p>
+        <p className="sk-kicker">{listing ? "Showing requested" : "Time requested"}</p>
         <p className="sk-showing__confirm">{slotLabel}</p>
         <p className="sk-showing__where">
-          {listing.title}, {listing.neighborhood}
+          {listing ? `${listing.title}, ${listing.neighborhood}` : reason}
         </p>
         <p>
-          {listing.agent} will confirm by email{form.phone ? " or text" : ""} within a few hours. If
+          {listing ? listing.agent : "We"} will confirm by email{form.phone ? " or text" : ""}. If
           the time doesn't work, we'll offer the closest one that does.
         </p>
       </div>
@@ -92,7 +105,21 @@ export default function ShowingPicker({
 
   return (
     <div className="sk-showing">
-      {!initial && (
+      {!listing && (
+        <div className="sk-field">
+          <label htmlFor={`${idPrefix}-reason`}>How can we help?</label>
+          <select
+            id={`${idPrefix}-reason`}
+            value={reason}
+            onChange={(e) => setReason(e.target.value)}
+          >
+            {REASONS.map((r) => (
+              <option key={r}>{r}</option>
+            ))}
+          </select>
+        </div>
+      )}
+      {listing && !initial && (
         <div className="sk-field">
           <label htmlFor={`${idPrefix}-listing`}>Which home?</label>
           <select id={`${idPrefix}-listing`} value={slug} onChange={(e) => setSlug(e.target.value)}>
@@ -202,9 +229,11 @@ export default function ShowingPicker({
           {state === "sending" ? "Sending…" : "Request this time"}
         </button>
         <p className="sk-hint">
-          {slotLabel
-            ? `${slotLabel} at ${listing.title.toLowerCase()}`
-            : "Showings run about thirty minutes."}
+          {!slotLabel
+            ? "Plan on about thirty minutes."
+            : listing
+              ? `${slotLabel} at ${listing.title.toLowerCase()}`
+              : slotLabel}
         </p>
       </div>
     </div>

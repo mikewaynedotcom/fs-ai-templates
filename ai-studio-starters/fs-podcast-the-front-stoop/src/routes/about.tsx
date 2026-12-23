@@ -14,50 +14,47 @@ function About() {
       <div className="wrap">
         <div className="sheet reveal">
           <div className="col c7">
-            <p className="kicker">Meet the host</p>
-            <h1 className="h1">{BRAND.host} grew up listening from the bottom step.</h1>
+            <p className="kicker">{BRAND.host ? "Meet the host" : "About the show"}</p>
+            <h1 className="h1">The best seat on the block is the bottom step.</h1>
             <p className="deck" style={{ marginTop: "1rem" }}>
-              Replace this with your own story. Keep it short and specific: the block, the people
-              and the reason you started recording.
+              The Front Stoop is a podcast about Brooklyn blocks and the women who know them by
+              heart.
             </p>
             <p className="byline" style={{ marginTop: "1.4rem" }}>
-              By {BRAND.host} · {BRAND.borough}
+              {BRAND.host && `By ${BRAND.host} · `}
+              {BRAND.borough}
             </p>
             <div className="cols-text" style={{ marginTop: "1.4rem" }}>
               <p className="dropcap">
-                Placeholder story. My grandmother's stoop was the neighborhood's front desk. Anyone
-                who needed directions, a recommendation or the latest news stopped there first, and
-                I sat one step below and listened.
+                On a lot of streets, one stoop works as the front desk. Anyone who needs directions,
+                a recommendation or the latest news stops there first, and the woman sitting on it
+                usually has an answer.
               </p>
               <p>
-                Placeholder story. Years later, the block had changed and most of those stories had
-                gone with the people who told them. I bought a recorder and started asking.
+                Blocks change, and the stories tend to leave with the people who told them. This
+                show asks for them while the neighbors who remember are still around to tell it
+                right.
               </p>
               <p>
-                Placeholder story. The show is small on purpose. One guest, one conversation and
-                enough time to let her finish the story the way she wants to tell it.
+                The show is small on purpose. One guest sits down for one conversation, with enough
+                time to finish the story the way she wants to tell it.
               </p>
-              <p>Add a sentence here about what you do when you are not recording.</p>
             </div>
           </div>
           <aside className="col c5">
-            <div
-              className="ph"
-              style={{
-                aspectRatio: "4 / 5",
-                display: "grid",
-                placeItems: "center",
-                textAlign: "center",
-              }}
-            >
-              Add a portrait of {BRAND.host} here, ideally on your own stoop.
-            </div>
+            <figure className="fig">
+              <Photo
+                name="stoop-golden-hour.webp"
+                alt="Two women talking on a brownstone stoop in late golden light"
+                style={{ aspectRatio: "4 / 5", objectFit: "cover" }}
+              />
+            </figure>
             <div className="section-head" style={{ marginTop: "1.6rem" }}>
               <h2>How the show works</h2>
             </div>
             <ol style={{ paddingLeft: "1.2rem", margin: "1rem 0 0" }}>
               <li style={{ marginBottom: ".7rem" }}>
-                A neighbor is suggested, often by another guest.
+                A neighbor gets suggested, often by someone who loves her stories.
               </li>
               <li style={{ marginBottom: ".7rem" }}>
                 We meet first, without a microphone, over coffee.
@@ -81,7 +78,7 @@ function About() {
           </figure>
           <div className="col c4">
             <p className="kicker">Know someone?</p>
-            <h2 className="h2">Every guest so far came from a neighbor's suggestion.</h2>
+            <h2 className="h2">The best guests come from a neighbor's suggestion.</h2>
             <Link to="/contact" className="btn brick">
               Suggest a guest
             </Link>

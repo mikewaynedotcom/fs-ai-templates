@@ -26,7 +26,7 @@ function WorkWithMe() {
           <h2 className="lb-h2">Coaching</h2>
           <p>
             One-to-one sessions for women weighing a change. We work on the plan, the money runway
-            and the first steps. Describe your format and price here.
+            and the first steps.
           </p>
         </article>
         <article className="lb-offer lb-offer-alt">
@@ -34,16 +34,14 @@ function WorkWithMe() {
           <h2 className="lb-h2">Speaking</h2>
           <p>
             Talks and workshops for associations, employers and conferences on changing careers
-            after forty. List your talk titles here.
+            after forty.
           </p>
         </article>
       </section>
       <section className="lb-split">
         <aside className="lb-aside">
           <p className="lb-label">How it works</p>
-          <p>
-            Send a short note. I read each one and reply by email with next steps and availability.
-          </p>
+          <p>Send a short note. The reply comes by email, with next steps and availability.</p>
         </aside>
         <LeadForm
           reasons={[

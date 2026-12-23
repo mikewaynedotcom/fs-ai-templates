@@ -1,19 +1,26 @@
-// EDIT: everything a buyer changes to rebrand lives here and in src/site/theme.css.
-// Show name, host and contact values below are placeholders.
+// EDIT: everything an owner changes to rebrand lives here and in src/site/theme.css.
+// A blank value ("") keeps that line, link or section off the page until it is filled in.
 export const BRAND = {
   name: "Still Water",
-  host: "Your Name", // PLACEHOLDER
+  host: "",
   title: "Still Water · A podcast on faith and rest for busy women",
   description:
-    "Still Water is a weekly podcast on faith and rest for women who carry a lot. Quiet conversations, scripture, and permission to slow down.",
+    "Still Water is a podcast on faith and rest for women who carry a lot. Quiet conversations, scripture, and permission to slow down.",
   themeColor: "#3E4630",
-  phone: "(212) 555-0147", // PLACEHOLDER
-  email: "hello@example.com", // PLACEHOLDER
-  instagram: "@yourhandle", // PLACEHOLDER
-  instagramUrl: "https://instagram.com/", // PLACEHOLDER
+  phone: "",
+  email: "",
+  instagram: "",
+  instagramUrl: "",
   listen: {
-    apple: "https://podcasts.apple.com/", // PLACEHOLDER
-    spotify: "https://open.spotify.com/", // PLACEHOLDER
-    youtube: "https://youtube.com/", // PLACEHOLDER
+    apple: "",
+    spotify: "",
+    youtube: "",
   },
 };
+
+/** Only the listen links that have been filled in. */
+export const LISTEN_LINKS = [
+  { label: "Apple Podcasts", href: BRAND.listen.apple },
+  { label: "Spotify", href: BRAND.listen.spotify },
+  { label: "YouTube", href: BRAND.listen.youtube },
+].filter((link) => link.href);

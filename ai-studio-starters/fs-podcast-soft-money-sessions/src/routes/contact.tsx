@@ -50,30 +50,37 @@ function Contact() {
               Write to the show.
             </h1>
             <p className="sm-lede">
-              Every note is read by {BRAND.host}. Replies usually go out within a week.
+              Pitch a guest, ask about sponsoring, or send in a money question. Replies come by
+              email.
             </p>
             <div className="sm-rows" style={{ marginTop: 40 }}>
-              <div className="sm-row">
-                <span className="sm-num">E</span>
-                <div>
-                  <b>Email</b>
-                  <p>{BRAND.email}</p>
+              {BRAND.email && (
+                <div className="sm-row">
+                  <span className="sm-num">E</span>
+                  <div>
+                    <b>Email</b>
+                    <p>{BRAND.email}</p>
+                  </div>
                 </div>
-              </div>
-              <div className="sm-row">
-                <span className="sm-num">P</span>
-                <div>
-                  <b>Phone</b>
-                  <p>{BRAND.phone}</p>
+              )}
+              {BRAND.phone && (
+                <div className="sm-row">
+                  <span className="sm-num">P</span>
+                  <div>
+                    <b>Phone</b>
+                    <p>{BRAND.phone}</p>
+                  </div>
                 </div>
-              </div>
-              <div className="sm-row">
-                <span className="sm-num">I</span>
-                <div>
-                  <b>Instagram</b>
-                  <p>{BRAND.instagram}</p>
+              )}
+              {BRAND.instagram && (
+                <div className="sm-row">
+                  <span className="sm-num">I</span>
+                  <div>
+                    <b>Instagram</b>
+                    <p>{BRAND.instagram}</p>
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           </div>
           <form className="sm-form" onSubmit={send}>
@@ -126,7 +133,8 @@ function Contact() {
               )}
               {state === "err" && (
                 <p className="sm-status err">
-                  Your message didn't send. Please try again, or email {BRAND.email}.
+                  Your message didn't send. Please try again
+                  {BRAND.email && `, or email ${BRAND.email}`}.
                 </p>
               )}
             </div>

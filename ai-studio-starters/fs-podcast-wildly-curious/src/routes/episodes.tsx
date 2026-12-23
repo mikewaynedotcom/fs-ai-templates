@@ -1,14 +1,47 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import Layout, { Mark, Stamp } from "@/site/Layout";
-import { EPISODES, TOPICS } from "@/site/episodes";
-import { EpisodeRow } from "@/site/Transcript";
+import { EPISODES, QUESTIONS, TOPICS } from "@/site/episodes";
+import { EpisodeRow, QuestionRow } from "@/site/Transcript";
 import { BRAND } from "@/brand";
 
 export const Route = createFileRoute("/episodes")({
-  head: () => ({ meta: [{ title: `Episodes · ${BRAND.name}` }] }),
-  component: Episodes,
+  head: () => ({
+    meta: [
+      { title: `${EPISODES.length > 0 ? "Episodes" : "Questions we follow"} · ${BRAND.name}` },
+    ],
+  }),
+  component: EPISODES.length > 0 ? Episodes : Topics,
 });
+
+/** Shown until the first episode is added. */
+function Topics() {
+  return (
+    <Layout>
+      <section className="wc-hero">
+        <div className="wc-wrap wc-grid">
+          <div className="wc-hero-text" style={{ gridColumn: "1 / -1" }}>
+            <p className="wc-eyebrow">
+              <Stamp t="Questions" /> Plants, animals, water and weather
+            </p>
+            <h1 className="wc-display" style={{ fontSize: "clamp(52px, 8vw, 128px)" }}>
+              Start with a good <Mark>question</Mark>.
+            </h1>
+          </div>
+        </div>
+      </section>
+      <section className="wc-section">
+        <div className="wc-wrap">
+          <div className="wc-eps">
+            {QUESTIONS.map((item, i) => (
+              <QuestionRow key={item.title} item={item} n={i + 1} />
+            ))}
+          </div>
+        </div>
+      </section>
+    </Layout>
+  );
+}
 
 function Episodes() {
   const [topic, setTopic] = useState<(typeof TOPICS)[number]>("All");
@@ -27,7 +60,7 @@ function Episodes() {
         <div className="wc-wrap wc-grid">
           <div className="wc-hero-text" style={{ gridColumn: "1 / -1" }}>
             <p className="wc-eyebrow">
-              <Stamp t={`${EPISODES.length} episodes`} /> Sample list, replace with your own
+              <Stamp t={`${EPISODES.length} episodes`} /> Newest first
             </p>
             <h1 className="wc-display" style={{ fontSize: "clamp(52px, 8vw, 128px)" }}>
               Every <Mark>episode</Mark>, by the minute.

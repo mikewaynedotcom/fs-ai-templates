@@ -49,7 +49,7 @@ function Sponsors() {
         </h1>
         <p className="ns-prose ns-muted">
           We work with brands that make night work easier: sleep, food, comfort, care and money.
-          Every read is in the host's voice.
+          Every message is read in the show's own voice.
         </p>
       </Band>
       <Band time="23:00" label="Placements" alt>
@@ -61,22 +61,19 @@ function Sponsors() {
             </li>
           ))}
         </ul>
-        <div className="ns-placeholder" style={{ marginTop: "2rem" }}>
-          Your sponsor's logo
-        </div>
-        <p className="ns-muted" style={{ fontSize: "1rem" }}>
-          Add your real audience numbers and rates here when you share a media kit.
+        <p className="ns-muted" style={{ fontSize: "1rem", marginTop: "2rem" }}>
+          Tell us which placement fits and we'll write back with dates and rates.
         </p>
       </Band>
       <Band time="03:00" label="Inquire">
         {state === "done" ? (
           <p className="ns-status" role="status">
-            Thank you. We'll send the media kit to your email.
+            Thank you. Your inquiry is in, and we'll reply by email.
           </p>
         ) : (
           <form className="ns-form" onSubmit={onSubmit}>
             <h2 className="ns-display" style={{ fontSize: "2rem", margin: 0 }}>
-              Request the media kit
+              Ask about sponsoring
             </h2>
             <div className="ns-field">
               <label htmlFor="s-name">Your name</label>

@@ -1,10 +1,15 @@
+import { Link } from "@tanstack/react-router";
+import { BRAND } from "@/brand";
 import { useState } from "react";
 import { Layout } from "../Layout";
 
 const SHORT_BIO =
   "Joanna Bell is a faith and purpose speaker who helps women hear their calling again. She speaks at women's conferences, retreats and church gatherings with scripture, honest stories and room to breathe.";
 const LONG_BIO =
-  "Joanna Bell is a faith and purpose speaker for women's conferences and retreats. After years of saying yes to everything and calling it faithfulness, she found her way back to a quieter, steadier walk with God. Today she brings that message to women who are faithful, capable and tired: your calling has not left you. Her talks blend careful teaching from scripture, honest personal stories and space for reflection. [PLACEHOLDER: add real background, books, ministry roles and home city.]";
+  "Joanna Bell is a faith and purpose speaker for women's conferences and retreats. She speaks to women who are faithful, capable and tired, and her message to them is that their calling has not left them. Her talks pair careful teaching from scripture with honest stories, and they leave space to sit quietly and respond.";
+
+const INTRO =
+  "If you came in tired today, you are in the right room. Our speaker has a gentle word for women who carry a great deal and rarely say so. She opens scripture slowly, and she leaves you time to sit with it. Please welcome Joanna Bell.";
 
 function CopyBlock({ label, text }: { label: string; text: string }) {
   const [done, setDone] = useState(false);
@@ -48,15 +53,21 @@ export default function MediaKit() {
             Everything your team needs <em>to introduce Joanna.</em>
           </h1>
           <aside className="note">
-            <sup>1</sup>Bios, photos, topics and tech needs, ready to copy.
+            <sup>1</sup>Bios, an introduction, topics and tech needs, ready to copy.
           </aside>
           <p className="lede illum">
             Use these materials in your program, on your event page and in your announcements. If
-            you need something not listed here, ask and it will be sent the same week.
+            you need something not listed here, please ask.
           </p>
-          <a className="btn" href="#" aria-disabled="true" onClick={(e) => e.preventDefault()}>
-            Download one-sheet (add PDF)
-          </a>
+          {BRAND.oneSheet ? (
+            <a className="btn" href={BRAND.oneSheet}>
+              Download the one-sheet
+            </a>
+          ) : (
+            <Link to="/book" className="btn">
+              Ask about your date
+            </Link>
+          )}
         </section>
 
         <section className="leaf" aria-labelledby="bios">
@@ -65,27 +76,29 @@ export default function MediaKit() {
             Short and long bio
           </h2>
           <aside className="note left">
-            <sup>2</sup>Bio text is placeholder copy. Replace before use.
+            <sup>2</sup>Short for the program, long for the event page.
           </aside>
           <CopyBlock label="Short bio" text={SHORT_BIO} />
           <CopyBlock label="Long bio" text={LONG_BIO} />
         </section>
 
-        <section className="leaf" aria-labelledby="photos">
-          <span className="jb-label kicker">Headshots and video</span>
-          <h2 id="photos" className="h2">
-            Photos and a speaking reel
+        <section className="leaf" aria-labelledby="intro">
+          <span className="jb-label kicker">On stage</span>
+          <h2 id="intro" className="h2">
+            How to introduce her
           </h2>
           <aside className="note">
-            <sup>3</sup>Provide high-resolution files with photographer credit.
+            <sup>3</sup>Read it as written, or put it in your own words.
           </aside>
-          <div className="ph-grid">
-            <div className="ph tall">Add headshot (portrait) here</div>
-            <div className="ph tall">Add headshot (on stage) here</div>
-          </div>
-          <div className="ph tall" style={{ marginTop: "1rem", minHeight: "20rem" }}>
-            Add speaking reel video here (YouTube or Vimeo embed)
-          </div>
+          <CopyBlock label="Introduction" text={INTRO} />
+          {BRAND.reel && (
+            <iframe
+              src={BRAND.reel}
+              title={`${BRAND.name} speaking reel`}
+              allowFullScreen
+              style={{ width: "100%", aspectRatio: "16 / 9", border: 0 }}
+            />
+          )}
         </section>
 
         <section className="leaf" aria-labelledby="topics">
