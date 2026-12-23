@@ -12,7 +12,7 @@
   outline: 2px solid var(--sa-plum);
   outline-offset: 3px;
 }
-.sa a { color: inherit; }
+:where(.sa) a { color: inherit; }
 .sa-skip { position: absolute; left: -999px; top: 0; }
 .sa-skip:focus { left: 1rem; top: 1rem; z-index: 50; background: var(--sa-paper); padding: 0.5rem 1rem; }
 

@@ -2,7 +2,7 @@
 
 .fd { background: var(--fd-ink); color: var(--fd-paper); font-family: var(--fd-text); font-size: 19px; line-height: 1.6; min-height: 100vh; -webkit-font-smoothing: antialiased; }
 .fd * { box-sizing: border-box; }
-.fd a { color: inherit; }
+:where(.fd) a { color: inherit; }
 .fd :focus-visible { outline: 2px solid var(--fd-lime); outline-offset: 3px; }
 .fd-wrap { max-width: var(--fd-max); margin: 0 auto; padding: 0 var(--fd-gut); }
 .fd-skip { position: absolute; left: -9999px; }

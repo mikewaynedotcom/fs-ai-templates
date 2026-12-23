@@ -1,7 +1,7 @@
 /* Wildly Curious public site. Colors and fonts come from theme.css. Scoped to .wc. */
 .wc { background: var(--wc-paper); color: var(--wc-ink); font-family: var(--wc-text); font-size: 17px; line-height: 1.6; min-height: 100vh; }
 .wc *, .wc *::before, .wc *::after { box-sizing: border-box; }
-.wc a { color: inherit; }
+:where(.wc) a { color: inherit; }
 .wc :focus-visible { outline: 2px solid var(--wc-red); outline-offset: 3px; }
 .wc-skip { position: absolute; left: -999px; top: 8px; background: var(--wc-ink); color: #fff !important; padding: 8px 14px; z-index: 50; }
 .wc-skip:focus { left: 8px; }

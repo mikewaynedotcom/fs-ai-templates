@@ -1,6 +1,6 @@
 .fs { background: var(--paper); color: var(--ink); font-family: var(--text); font-size: 1.0625rem; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
 .fs main { flex: 1; }
-.fs a { color: inherit; }
+:where(.fs) a { color: inherit; }
 .fs :focus-visible { outline: 3px solid var(--slate); outline-offset: 3px; }
 .wrap { width: min(1240px, 100% - 2.5rem); margin-inline: auto; }
 .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--paper); padding: .6rem 1rem; z-index: 50; }

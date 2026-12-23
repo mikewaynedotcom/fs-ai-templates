@@ -1,6 +1,6 @@
 /* Late Bloomers Radio public site. Colors and fonts come from theme.css. Scoped to .lb. */
 .lb { background: var(--lb-paper); color: var(--lb-text); font-family: var(--lb-sans); font-size: 1.0625rem; line-height: 1.6; min-height: 100vh; }
-.lb a { color: inherit; }
+:where(.lb) a { color: inherit; }
 .lb :focus-visible { outline: 2px solid var(--lb-apricot-deep); outline-offset: 3px; }
 .lb-skip { position: absolute; left: -999px; }
 .lb-skip:focus { left: 1rem; top: 1rem; background: var(--lb-ink); color: var(--lb-paper); padding: .5rem 1rem; z-index: 50; }

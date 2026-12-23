@@ -68,7 +68,7 @@
   line-height: 1.65;
   min-height: 100vh;
 }
-.jb a {
+:where(.jb) a {
   color: inherit;
 }
 .jb :focus-visible {

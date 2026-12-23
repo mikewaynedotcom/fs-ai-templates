@@ -2,7 +2,7 @@
 
 .sw { background: var(--sw-bone); color: var(--sw-ink); font-family: var(--sw-text); font-size: 17px; line-height: 1.7; min-height: 100vh; }
 .sw *:focus-visible { outline: 2px solid var(--sw-olive); outline-offset: 3px; }
-.sw a { color: inherit; }
+:where(.sw) a { color: inherit; }
 .sw-skip { position: absolute; left: -9999px; }
 .sw-skip:focus { left: 1rem; top: 1rem; background: var(--sw-olive); color: var(--sw-paper); padding: .5rem 1rem; z-index: 50; }
 

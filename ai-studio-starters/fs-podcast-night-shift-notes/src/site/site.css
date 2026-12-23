@@ -1,6 +1,6 @@
 .ns { background: var(--ns-night); color: var(--ns-moon); font-family: var(--ns-text); font-size: 1.125rem; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
 .ns main { flex: 1; }
-.ns a { color: inherit; }
+:where(.ns) a { color: inherit; }
 .ns :focus-visible { outline: 2px solid var(--ns-coral); outline-offset: 3px; border-radius: 2px; }
 .ns-skip { position: absolute; left: -999px; top: 0; background: var(--ns-coral); color: var(--ns-coral-ink); padding: .5rem 1rem; z-index: 50; }
 .ns-skip:focus { left: 1rem; top: 1rem; }

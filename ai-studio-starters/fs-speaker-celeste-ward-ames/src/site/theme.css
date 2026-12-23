@@ -61,7 +61,7 @@
 .cw *::after {
   box-sizing: border-box;
 }
-.cw a {
+:where(.cw) a {
   color: inherit;
 }
 .cw :focus-visible {

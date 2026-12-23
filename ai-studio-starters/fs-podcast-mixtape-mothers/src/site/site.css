@@ -1,6 +1,6 @@
 .mm { background: var(--mm-paper); color: var(--mm-ink); font-family: var(--mm-text); font-size: 1.125rem; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
 .mm *, .mm *::before, .mm *::after { box-sizing: border-box; }
-.mm a { color: inherit; }
+:where(.mm) a { color: inherit; }
 .mm :focus-visible { outline: 3px solid var(--mm-tomato); outline-offset: 3px; }
 .mm main { flex: 1; }
 .mm-wrap { width: min(1240px, 100% - 2.5rem); margin-inline: auto; }

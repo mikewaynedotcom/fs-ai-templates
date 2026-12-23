@@ -24,7 +24,7 @@
 .ss p {
   text-wrap: pretty;
 }
-.ss a {
+:where(.ss) a {
   color: inherit;
 }
 .ss :focus-visible {
