@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-14",
+  "updated": "2026-12-28",
   "categories": {
     "coaching": "Coaching & Experts",
     "creators": "Creators & Knowledge",
@@ -1401,7 +1401,7 @@
     },
     {
       "id": "priya-anand-consulting",
-      "name": "Priya Anand Consulting",
+      "name": "Safiya Aden Consulting",
       "niche": "Business Coaches & Consultants",
       "category": "coaching",
       "categoryName": "Coaching & Experts",
@@ -1489,7 +1489,7 @@
     },
     {
       "id": "camila-reyes",
-      "name": "Camila Reyes",
+      "name": "Lucía Vega",
       "niche": "Dating & Relationship Coaches",
       "category": "coaching",
       "categoryName": "Coaching & Experts",
@@ -1511,7 +1511,7 @@
     },
     {
       "id": "vivienne-hart",
-      "name": "Vivienne Hart",
+      "name": "Daphne Mercer",
       "niche": "Executive & Leadership Coaches",
       "category": "coaching",
       "categoryName": "Coaching & Experts",
@@ -1533,7 +1533,7 @@
     },
     {
       "id": "elise-whitfield",
-      "name": "Elise Whitfield",
+      "name": "Sofia Bennett",
       "niche": "Financial Coaches & Consultants",
       "category": "coaching",
       "categoryName": "Coaching & Experts",
@@ -1621,7 +1621,7 @@
     },
     {
       "id": "amara-cole-wellness",
-      "name": "Amara Cole Wellness",
+      "name": "Emi Tanaka Wellness",
       "niche": "Health & Wellness Coaches",
       "category": "coaching",
       "categoryName": "Coaching & Experts",
@@ -1643,7 +1643,7 @@
     },
     {
       "id": "margaux-lane",
-      "name": "Margaux Lane",
+      "name": "Maya Reyes",
       "niche": "Image Consultants",
       "category": "coaching",
       "categoryName": "Coaching & Experts",
@@ -1665,7 +1665,7 @@
     },
     {
       "id": "delphine-moreau",
-      "name": "Delphine Moreau",
+      "name": "Anika Rao",
       "niche": "Marketing & Branding Consultants",
       "category": "coaching",
       "categoryName": "Coaching & Experts",
@@ -1753,7 +1753,7 @@
     },
     {
       "id": "hannah-brooks",
-      "name": "Hannah Brooks",
+      "name": "Leila Haddad",
       "niche": "Mindset & Performance Coaches",
       "category": "coaching",
       "categoryName": "Coaching & Experts",
@@ -1863,7 +1863,7 @@
     },
     {
       "id": "soraya-bell",
-      "name": "Soraya Bell",
+      "name": "Mariana Costa",
       "niche": "Personal Growth & Life Coaches",
       "category": "coaching",
       "categoryName": "Coaching & Experts",
@@ -2479,7 +2479,7 @@
     },
     {
       "id": "lena-okafor",
-      "name": "Lena Okafor",
+      "name": "Joana Baptiste",
       "niche": "Public Speakers",
       "category": "creators",
       "categoryName": "Creators & Knowledge",

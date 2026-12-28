@@ -52,7 +52,7 @@ on its private canvas and only works for the canvas owner.
 
 ## Placeholders
 
-Brand names are fictional stand-ins. Older original template files use labeled photo shapes; the newer published demo captures use original illustrative photography. Sample prices, credentials, statistics and testimonials are placeholders for the business owner to verify or replace. The public preview captures do not expose private project source code, live customer data or connected forms.
+Brand names are fictional stand-ins. Every page has real photos and finished copy: no bracketed blanks and no empty photo boxes (the last 16 were finished December 28, 2026, see below). Sample prices, credentials, statistics and testimonials are placeholders for the business owner to verify or replace. The public preview captures do not expose private project source code, live customer data or connected forms.
 
 ## November 29, 2026 Slate additions
 
@@ -109,3 +109,12 @@ Ten `unslop` records with `format: Website` and `pages: 5`, one per podcast show
 One `unslop` record, The Sequence Shelf (`format: Website`): a long-form sales page for a bundle of Claude skills, in a warm paper, ink and highlighter look with hand-lettered SVG illustrations, flip-in skill cards, a "which one fits" matcher, a sticky price bar and a sample Claude conversation that types itself out. Its starter, `ai-studio-starters/fs-skills-sequence-shelf`, is a working AI Studio project with the same plumbing as the local business starters: every buy button opens one name-and-email step that saves a checkout lead to AI Studio Cloud (apply `supabase/migrations/*_leads.sql`) and then sends the buyer to the checkout link set in `src/brand.ts`; `/dashboard` is a buyers board (Started checkout, Following up, Paid, Refunded, Didn't buy) behind `STAFF_PASSCODE`; `HIGHLEVEL_PIT` plus `HIGHLEVEL_LOCATION_ID` optionally send each lead to HighLevel. It also has `/thanks`, `/terms`, `/privacy` and `/refund` pages (the legal text is marked as template text). Without Cloud it runs in sample mode in the browser.
 
 The page structure was studied from a public skills sales page; no copy, code, images, names or brand assets were taken from it. The product, business, founder, prices and contact details are placeholders, there are no testimonials, ratings or statistics (buyer messages, founder numbers and the founder letter are marked placeholders), and there are no photos. `templates/the-sequence-shelf/index.html` is a static preview build (hash routes, `#/dashboard` shows the dashboard) and the thumbnail is a real capture of the top of the page at 1440 px wide, resized to 800 x 500. Checked in a browser at 1440 px and 390 px wide with no sideways scrolling; typecheck, lint and build pass.
+
+## December 28, 2026 unfinished pages finished
+
+Sixteen older records still had bracketed blanks or empty photo boxes. All sixteen are finished, with the same ids and file paths as before.
+
+- Ten `original` coaching pages now match their finished AI Studio sites, photos and copy included, and carry the site's brand name: Safiya Aden Consulting (`priya-anand-consulting`), Lucía Vega (`camila-reyes`), Daphne Mercer (`vivienne-hart`), Sofia Bennett (`elise-whitfield`), Maya Reyes (`margaux-lane`), Anika Rao (`delphine-moreau`), Leila Haddad (`hannah-brooks`), Mariana Costa (`soraya-bell`), Joana Baptiste (`lena-okafor`) and Emi Tanaka Wellness (`amara-cole-wellness`).
+- Six `redesign` pages have photos and finished copy: Braid Theory, Crowned by Kenya, The Loc Lounge, Second Cup, Signal & Story and The Maya Chen Show. Photos are reused from the matching finished sites. Where a fact belongs to the business owner (prices, dates, address, phone, client reviews, episode lists, audience numbers) the page says something true instead, such as "Your quote comes before you book", and nothing was invented.
+
+Each page is one file with its photos inside it. Checked at 360, 390, 768, 1200 and 1440 px wide with no sideways scrolling.
