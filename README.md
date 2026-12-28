@@ -9,6 +9,7 @@ directory (the theme-filter portal) reads `templates.json` from this repo.
 | --- | --- |
 | `templates.json` | One record per template: name, niche, category, palette, colors, fonts and file paths |
 | `thumbnails/<id>.jpg` | 800 x 500 screenshot of the top of each template, rendered at 1440 px wide |
+| `photos/<name>/` | Full size originals of the photos built into the redesigned Braid Theory, Crowned by Kenya and The Loc Lounge pages, made with OpenAI on December 28, 2026. Fictional people |
 | `templates/<id>.html` | Standalone original template or an accurately labeled capture of a published multi-page demo |
 
 Files are named by template name. `Crowned by Kenya` is `crowned-by-kenya`.
